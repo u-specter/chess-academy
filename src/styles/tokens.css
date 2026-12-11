@@ -56,6 +56,11 @@
   --c-locked-edge: #c3cbe3;
   --c-locked-ink: #8b93b3;
 
+  /* Карточки «Решение» и «Подсказка» из Puzzle.dc.html */
+  --c-green-soft-2: #e2f8ec;
+  --c-green-deep: #14713f;
+  --c-yellow-soft-2: #fff8d6;
+
   /* Ссылки */
   --c-link: #4b22d6;
   --c-link-hover: #2e0fa3;
@@ -85,4 +90,61 @@
   --font: 'Nunito', system-ui, sans-serif;
   --fs-base: 17px;
   --fs-small: 14px;
+
+  /* Подсветки на доске (DESIGN.md) */
+  --mark-go: #6c3bff;
+  --mark-hit-bg: #ffb3b6;
+  --mark-hit-ring: #c93338;
+  --mark-hit-tag: #7a1215;
+  --mark-ring: 5px;
+
+  /* Тень у фигур — как text-shadow глифов в макете, без размытия */
+  --piece-shadow: rgba(29, 27, 58, 0.35);
+}
+
+/* Темы доски из theme() в Lesson.dc.html / Puzzle.dc.html. По умолчанию — «Дерево». */
+.board-theme--wood {
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+  --sq-tag-light: #3a2413;
+  --sq-tag-dark: #3a2413;
+  --frame: #6b4526;
+  --frame-edge: #452a14;
+}
+
+.board-theme--green {
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+  --sq-tag-light: #1b2a10;
+  --sq-tag-dark: #1b2a10;
+  --frame: #3e5a2a;
+  --frame-edge: #27391a;
+}
+
+.board-theme--blue {
+  --sq-light: #e3ebf2;
+  --sq-dark: #7396b8;
+  --sq-tag-light: #0f2233;
+  --sq-tag-dark: #0f2233;
+  --frame: #35546f;
+  --frame-edge: #213649;
+}
+
+.board-theme--gray {
+  --sq-light: #eceef5;
+  --sq-dark: #8a8fa3;
+  --sq-tag-light: #1d1b3a;
+  --sq-tag-dark: #1d1b3a;
+  --frame: #4a4f66;
+  --frame-edge: #2f3344;
+}
+
+/* Шашечная доска (DESIGN.md) */
+.board-theme--draughts {
+  --sq-light: #fff6d6;
+  --sq-dark: #2fa866;
+  --sq-tag-light: #5e4700;
+  --sq-tag-dark: #06311b;
+  --frame: #14713f;
+  --frame-edge: #0b4526;
 }

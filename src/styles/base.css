@@ -93,3 +93,9 @@ button {
   color: var(--c-ink);
   box-shadow: 0 var(--edge-button) 0 var(--c-card-line);
 }
+
+.btn--yellow {
+  background: var(--c-yellow);
+  color: var(--c-yellow-ink);
+  box-shadow: 0 var(--edge-button) 0 var(--c-yellow-edge);
+}
