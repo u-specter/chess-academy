@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import { computed, nextTick, ref, watch } from 'vue';
+import BoardGrid from '../../board/BoardGrid.vue';
+import type { BoardMove, Mark } from '../../board/types';
+import { boardSize } from '../board';
+import type { IllegalReason, Move, Position } from '../types';
+import DraughtsPiece from './DraughtsPiece.vue';
+import {
+  boardPieces,
+  currentSquare,
+  ghostSquares,
+  rejectReason,
+  step,
+  targetsFor,
+  type PartialInput,
+} from './input-state';
+
+/**
+ * Шашечная доска 8×8 или 10×10. Взятие вводится по полям: после каждого промежуточного поля
+ * шашка остаётся выбранной, взятые шашки видны «призраками» до конца хода (Минспорт 6.1.5.12; FMJD 4.11).
+ */
+const props = withDefaults(defineProps<{ position: Position; label: string; interactive?: boolean }>(), {
+  interactive: true,
+});
+
+const emit = defineEmits<{
+  played: [move: Move];
+  rejected: [reason: IllegalReason | 'ambiguous'];
+}>();
+
+const board = ref<InstanceType<typeof BoardGrid> | null>(null);
+const partial = ref<PartialInput | null>(null);
+
+watch(
+  () => props.position,
+  () => {
+    partial.value = null;
+    board.value?.clearSelection();
+  },
+);
+
+const n = computed(() => boardSize(props.position.variant));
+const pieces = computed(() => boardPieces(props.position, partial.value));
+const ghosts = computed(() => ghostSquares(props.position, partial.value));
+const marks = computed<Partial<Record<string, Mark>>>(() =>
+  Object.fromEntries(ghosts.value.map((s) => [s, 'hit' as const])),
+);
+
+function targetsOf(square: string): string[] {
+  return targetsFor(props.position, partial.value, square);
+}
+
+async function onMove(m: BoardMove): Promise<void> {
+  const r = step(props.position, partial.value, m.from, m.to);
+  if (r.kind === 'done') {
+    partial.value = null;
+    emit('played', r.move);
+    return;
+  }
+  if (r.kind === 'partial') {
+    partial.value = r.input;
+    await nextTick();
+    const at = currentSquare(props.position, r.input);
+    if (at) board.value?.select(at);
+    return;
+  }
+  if (r.reason) emit('rejected', r.reason);
+}
+
+async function onReject(square: string, selected: string | null): Promise<void> {
+  if (partial.value) {
+    // Начатое взятие нельзя бросить: возвращаем выбор на шашку
+    await nextTick();
+    const at = currentSquare(props.position, partial.value);
+    if (at) board.value?.select(at);
+    return;
+  }
+  const reason = rejectReason(props.position, square, selected);
+  if (reason) emit('rejected', reason);
+}
+
+function piece(code: string, square: string): { code: string; ghost: boolean } {
+  return { code, ghost: ghosts.value.includes(square) };
+}
+</script>
+
+<template>
+  <BoardGrid
+    ref="board"
+    :n="n"
+    :pieces="pieces"
+    :label="label"
+    theme="draughts"
+    :marks="marks"
+    :interactive="interactive"
+    :targets-of="targetsOf"
+    @move="onMove"
+    @reject="onReject"
+  >
+    <template #piece="{ code, square }">
+      <DraughtsPiece v-bind="piece(code, square)" />
+    </template>
+  </BoardGrid>
+</template>

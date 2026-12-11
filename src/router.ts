@@ -8,7 +8,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/puzzles', name: 'puzzles', component: () => import('./views/PuzzlesView.vue') },
   { path: '/library', name: 'library', component: () => import('./views/LibraryView.vue') },
   { path: '/progress', name: 'progress', component: () => import('./views/ProgressView.vue') },
-  { path: '/board', name: 'board', component: () => import('./views/BoardLabView.vue') },
+  { path: '/board', name: 'board', component: () => import('./views/lab/BoardLabView.vue') },
   { path: '/service', name: 'service', component: () => import('./views/ServiceView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

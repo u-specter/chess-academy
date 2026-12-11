@@ -24,7 +24,11 @@ const props = withDefaults(
   { theme: 'wood', orientation: 'white', marks: () => ({}), interactive: false, targetsOf: () => [] },
 );
 
-const emit = defineEmits<{ move: [move: BoardMove] }>();
+const emit = defineEmits<{
+  move: [move: BoardMove];
+  /** Тап, который не стал ходом: по фигуре без ходов или по недоступной клетке при выбранной фигуре. */
+  reject: [square: Square, selected: Square | null];
+}>();
 
 defineSlots<{ piece(props: { code: string; square: Square }): unknown }>();
 
@@ -99,7 +103,9 @@ function onPointerDown(e: PointerEvent): void {
     grid.value?.setPointerCapture?.(e.pointerId);
     return;
   }
+  const prev = selected.value;
   selected.value = null;
+  if (props.pieces[sq] || prev) emit('reject', sq, prev);
 }
 
 function onPointerMove(e: PointerEvent): void {
@@ -133,7 +139,12 @@ function clearSelection(): void {
   drag.value = null;
 }
 
-defineExpose({ clearSelection });
+/** Выбрать фигуру снаружи (например, чтобы продолжить многоходовое взятие без лишнего тапа). */
+function select(square: Square): void {
+  selected.value = square;
+}
+
+defineExpose({ clearSelection, select });
 </script>
 
 <template>

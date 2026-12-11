@@ -98,6 +98,13 @@
   --mark-hit-tag: #7a1215;
   --mark-ring: 5px;
 
+  /* Шашки (Puzzle.dc.html): белая и чёрная, внутренний обод и грань без размытия */
+  --man-white: #ffffff;
+  --man-white-rim: #c9cfe6;
+  --man-black: #1d1b3a;
+  --man-black-rim: #4a4870;
+  --man-edge: rgba(0, 0, 0, 0.3);
+
   /* Тень у фигур — как text-shadow глифов в макете, без размытия */
   --piece-shadow: rgba(29, 27, 58, 0.35);
 }
