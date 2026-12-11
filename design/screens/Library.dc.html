@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Библиотека источников</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B22D6}a:hover{color:#2E0FA3}
+button,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F5FF; color: #1D1B3A; font-family: Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.4; font-weight: 700">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px clamp(16px, 4vw, 48px); background: #FFFFFF; border-bottom: 3px solid #DDE3F5">
+<div style="font-weight: 900; font-size: 26px; color: #6C3BFF">Академия</div>
+<nav aria-label="Разделы" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Сегодня</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Курс</a>
+<a href="Puzzle.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Задачи</a>
+<a href="Library.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; background: #ECE6FF; color: #4B22D6; font-weight: 800">Библиотека</a>
+<a href="Progress.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Прогресс</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFE9CC; color: #7A3E00; font-weight: 900">
+<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 1.5c.5 4-4.5 6-4.5 11a4.5 4.5 0 0 0 9 0c0-2-1-3-1.5-4.5 0 2-1.5 2.5-2 2.5C10.5 8 11 4.5 9 1.5Z"/></svg>
+4 дня подряд
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFF3B0; color: #5E4700; font-weight: 900">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m10 2 2.5 5.2 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7Z"/></svg>
+320 очков
+</div>
+</div>
+</header>
+<main style="max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 72px; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 46px); font-weight: 900; line-height: 1.1">Библиотека</h1>
+<div style="color: #5A5F80; font-size: 18px; max-width: 640px">Книги и сайты, из которых агент собирает уроки и задачи. У каждого урока видно, откуда он взят.</div>
+</div>
+<section style="background: #6C3BFF; color: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 6px 0 #4B22D6; display: flex; flex-direction: column; gap: 14px">
+<label for="agent-task" style="font-weight: 900; font-size: 26px; line-height: 1.15">Задание агенту</label>
+<textarea id="agent-task" rows="3" style="box-sizing: border-box; width: 100%; padding: 14px 16px; border-radius: 16px; border: 3px solid #2E0FA3; background: #FFFFFF; color: #1D1B3A; font-weight: 700; resize: vertical">Найди источники по теме «связка» в русских шашках и собери урок с пятью задачами.</textarea>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<button type="button" style="min-height: 52px; padding: 0 28px; border-radius: 16px; border: 0; background: #2FBF71; color: #06311B; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #14713F">Отправить агента</button>
+<span style="font-size: 16px">Новые уроки попадают в курс только после вашей проверки.</span>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">Источники</h2>
+<span style="font-size: 15px; color: #5A5F80">Примеры. Настоящий список соберёт агент.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<article style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #6C3BFF; color: #FFFFFF; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Шахматы · книга</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">«Учебник шахматной игры»</h3>
+<div style="font-size: 15px; color: #5A5F80">Х. Р. Капабланка</div>
+<div style="font-size: 16px">Взято: простые окончания, базовая тактика.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #D5F5E3; color: #0B4526; font-size: 14px; font-weight: 900">Разобрана</div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #6C3BFF; color: #FFFFFF; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Шахматы · книга</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">«Моя система»</h3>
+<div style="font-size: 15px; color: #5A5F80">А. Нимцович</div>
+<div style="font-size: 16px">Взято: открытые линии, слабые поля.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #FFF3B0; color: #5E4700; font-size: 14px; font-weight: 900">Агент читает</div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #6C3BFF; color: #FFFFFF; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Шахматы · книга</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">«Учебник эндшпиля»</h3>
+<div style="font-size: 15px; color: #5A5F80">М. Дворецкий</div>
+<div style="font-size: 16px">План: ладейные окончания.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #E3E8F7; color: #3B4063; font-size: 14px; font-weight: 900">В очереди</div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #6C3BFF; color: #FFFFFF; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Шахматы · сайт</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">Lichess: база задач</h3>
+<div style="font-size: 15px; color: #5A5F80">Открытая база</div>
+<div style="font-size: 16px">Взято: задачи по темам курса.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #D5F5E3; color: #0B4526; font-size: 14px; font-weight: 900">Подключён</div>
+</div>
+</article>
+<article style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #FFC800; color: #3D2E00; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Русские шашки · книга</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">«Книга о шашках»</h3>
+<div style="font-size: 15px; color: #5A5F80">В. Городецкий</div>
+<div style="font-size: 16px">Взято: тактические приёмы.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #FFF3B0; color: #5E4700; font-size: 14px; font-weight: 900">Агент читает</div>
+</div>
+</article>
+<article style="border: 3px dashed #B9C2E0; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #1D1B3A; color: #FFFFFF; padding: 10px 20px; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">Международные шашки</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.2">[ИСТОЧНИК]</h3>
+<div style="font-size: 15px; color: #5A5F80">[АВТОР]</div>
+<div style="font-size: 16px">Агент ещё не искал. Дайте ему задание выше.</div>
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #E3E8F7; color: #3B4063; font-size: 14px; font-weight: 900">Пусто</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

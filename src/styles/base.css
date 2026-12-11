@@ -1,0 +1,95 @@
+@import '@fontsource/nunito/cyrillic-600.css';
+@import '@fontsource/nunito/cyrillic-700.css';
+@import '@fontsource/nunito/cyrillic-800.css';
+@import '@fontsource/nunito/cyrillic-900.css';
+@import '@fontsource/nunito/latin-600.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/nunito/latin-800.css';
+@import '@fontsource/nunito/latin-900.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-page);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+a {
+  color: var(--c-link);
+}
+
+a:hover {
+  color: var(--c-link-hover);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-purple);
+  outline-offset: 2px;
+}
+
+/* «Толстая» кнопка из DESIGN.md: 52px, КАПС, 900, грань снизу без размытия */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-h);
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--r-button);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 80ms, box-shadow 80ms;
+}
+
+.btn:active {
+  transform: translateY(var(--edge-button));
+  box-shadow: 0 0 0 transparent;
+}
+
+.btn--green {
+  background: var(--c-green);
+  color: var(--c-green-ink);
+  box-shadow: 0 var(--edge-button) 0 var(--c-green-edge);
+}
+
+.btn--purple {
+  background: var(--c-purple);
+  color: var(--c-purple-ink);
+  box-shadow: 0 var(--edge-button) 0 var(--c-purple-edge);
+}
+
+.btn--white {
+  background: var(--c-card);
+  color: var(--c-ink);
+  box-shadow: 0 var(--edge-button) 0 var(--c-card-line);
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сегодня</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B22D6}a:hover{color:#2E0FA3}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F5FF; color: #1D1B3A; font-family: Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.4; font-weight: 700">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px clamp(16px, 4vw, 48px); background: #FFFFFF; border-bottom: 3px solid #DDE3F5">
+<div style="font-weight: 900; font-size: 26px; color: #6C3BFF">Академия</div>
+<nav aria-label="Разделы" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; background: #ECE6FF; color: #4B22D6; font-weight: 800">Сегодня</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Курс</a>
+<a href="Puzzle.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Задачи</a>
+<a href="Library.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Библиотека</a>
+<a href="Progress.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Прогресс</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFE9CC; color: #7A3E00; font-weight: 900">
+<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 1.5c.5 4-4.5 6-4.5 11a4.5 4.5 0 0 0 9 0c0-2-1-3-1.5-4.5 0 2-1.5 2.5-2 2.500C10.5 8 11 4.5 9 1.500Z"/></svg>
+4 дня подряд
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFF3B0; color: #5E4700; font-weight: 900">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m10 2 2.5 5.2 5.5.700-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.700Z"/></svg>
+320 очков
+</div>
+</div>
+</header>
+<main style="max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 16px; text-decoration: none; background: #6C3BFF; color: #FFFFFF; font-weight: 900; box-shadow: 0 4px 0 #4B22D6">Шахматы</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 16px; text-decoration: none; background: #FFFFFF; color: #1D1B3A; font-weight: 900; box-shadow: 0 4px 0 #DDE3F5">Русские шашки</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 16px; text-decoration: none; background: #FFFFFF; color: #1D1B3A; font-weight: 900; box-shadow: 0 4px 0 #DDE3F5">Международные</a>
+</div>
+<div style="background: #6C3BFF; color: #FFFFFF; border-radius: 24px; padding: 22px 26px; box-shadow: 0 6px 0 #4B22D6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div>
+<div style="font-size: 14px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #E2D8FF">Этап 1 из 4</div>
+<h1 style="margin: 0; font-size: clamp(30px, 5vw, 40px); font-weight: 900; line-height: 1.1">Шахматы: тактика</h1>
+</div>
+<div style="font-weight: 900; font-size: 18px">2 из 5 тем</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 4px 0 12px">
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="6">
+<div style="margin-left: {{ n.shift }}; display: flex; align-items: center; gap: 16px">
+<div style="flex: none; width: {{ n.size }}; height: {{ n.size }}; border-radius: 50%; background: {{ n.bg }}; box-shadow: 0 8px 0 {{ n.edge }}; display: grid; place-items: center">
+<sc-if value="{{ n.check }}" hint-placeholder-val="{{ false }}">
+<svg role="img" aria-label="Пройдено" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#06311B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 21 8 8 15-17"/></svg>
+</sc-if>
+<sc-if value="{{ n.piece }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="font-size: {{ n.glyphSize }}; line-height: 1; color: {{ n.ink }}; font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif">{{ n.glyph }}</span>
+</sc-if>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<div style="font-weight: 900; font-size: {{ n.labelSize }}; line-height: 1.15; color: {{ n.labelInk }}">{{ n.label }}</div>
+<div style="font-size: 15px; color: #5A5F80">{{ n.sub }}</div>
+<sc-if value="{{ n.now }}" hint-placeholder-val="{{ false }}">
+<a href="Lesson.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 16px; background: #2FBF71; color: #06311B; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; box-shadow: 0 5px 0 #1E9455">Начать</a>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #4B22D6">Задачи дня</div>
+<h2 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.1">6 задач, +60 очков</h2>
+<div role="img" aria-label="Три шахматные задачи, две на русские шашки, одна на международные" style="display: flex; gap: 8px">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #6C3BFF"></span>
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #6C3BFF"></span>
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #6C3BFF"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FFC800; box-shadow: inset 0 0 0 3px #B38600"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FFC800; box-shadow: inset 0 0 0 3px #B38600"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #1D1B3A"></span>
+</div>
+<div style="font-size: 15px; color: #5A5F80">3 шахматы, 2 русские шашки, 1 международные</div>
+<a href="Puzzle.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 16px; background: #FFC800; color: #3D2E00; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; box-shadow: 0 5px 0 #B38600">Решать</a>
+</div>
+<div style="background: #FFE3E4; border: 3px solid #FFB8BA; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.1; color: #3F0A0C">4 ошибки ждут реванша</h2>
+<div style="font-size: 15px; color: #5E2224">Решите дважды подряд, и они уйдут.</div>
+<a href="Puzzle.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 16px; background: #FF5A5F; color: #3F0A0C; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; box-shadow: 0 5px 0 #C93338">Отыграться</a>
+</div>
+<div style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 900"><span>Цель недели</span><span style="color: #14713F">4 из 5 дней</span></div>
+<div role="img" aria-label="Выполнено 4 дня из 5" style="height: 18px; border-radius: 9px; background: #E3E8F7"><div style="width: 80%; height: 100%; border-radius: 9px; background: #2FBF71"></div></div>
+</div>
+<div style="border: 3px dashed #B9C2E0; border-radius: 24px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 900">Агент принёс 2 новых урока</div>
+<a href="Library.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 900">Посмотреть в библиотеке</a>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = '︎';
+const raw = [
+{ label: 'Связка', sub: 'пройдено', state: 'done', shift: '0%' },
+{ label: 'Двойной удар', sub: 'пройдено', state: 'done', shift: '14%' },
+{ label: 'Вилка конём', sub: 'урок на сегодня, 12 минут', state: 'now', shift: '28%' },
+{ label: 'Вскрытый шах', sub: 'откроется после урока', state: 'lock', shift: '14%' },
+{ label: 'Мат по последней горизонтали', sub: 'закрыто', state: 'lock', shift: '0%' },
+{ label: 'Экзамен по тактике', sub: '10 задач, открывает этап «Дебют»', state: 'boss', shift: '14%' }
+];
+const look = {
+done: { bg: '#2FBF71', edge: '#1E9455', size: '76px', check: true, piece: false, glyph: '', ink: '#06311B', glyphSize: '40px', labelSize: '19px', labelInk: '#1D1B3A' },
+now: { bg: '#FFC800', edge: '#B38600', size: '108px', check: false, piece: true, glyph: '♞' + T, ink: '#3D2E00', glyphSize: '64px', labelSize: '26px', labelInk: '#1D1B3A' },
+lock: { bg: '#E3E8F7', edge: '#C3CBE3', size: '76px', check: false, piece: true, glyph: '♟' + T, ink: '#8B93B3', glyphSize: '40px', labelSize: '19px', labelInk: '#5A5F80' },
+boss: { bg: '#1D1B3A', edge: '#000000', size: '92px', check: false, piece: true, glyph: '♚' + T, ink: '#FFC800', glyphSize: '52px', labelSize: '21px', labelInk: '#1D1B3A' }
+};
+const nodes = raw.map((r) => Object.assign({ now: r.state === 'now' }, r, look[r.state]));
+return { nodes: nodes };
+}
+}
+</script>
+</body>
+</html>

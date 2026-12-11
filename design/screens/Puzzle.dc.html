@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задачи</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B22D6}a:hover{color:#2E0FA3}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F5FF; color: #1D1B3A; font-family: Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.4; font-weight: 700">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px clamp(16px, 4vw, 48px); background: #FFFFFF; border-bottom: 3px solid #DDE3F5">
+<div style="font-weight: 900; font-size: 26px; color: #6C3BFF">Академия</div>
+<nav aria-label="Разделы" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Сегодня</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Курс</a>
+<a href="Puzzle.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; background: #ECE6FF; color: #4B22D6; font-weight: 800">Задачи</a>
+<a href="Library.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Библиотека</a>
+<a href="Progress.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Прогресс</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFE9CC; color: #7A3E00; font-weight: 900">
+<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 1.5c.5 4-4.5 6-4.5 11a4.5 4.5 0 0 0 9 0c0-2-1-3-1.5-4.5 0 2-1.5 2.5-2 2.5C10.5 8 11 4.5 9 1.5Z"/></svg>
+4 дня подряд
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFF3B0; color: #5E4700; font-weight: 900">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m10 2 2.5 5.2 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7Z"/></svg>
+320 очков
+</div>
+</div>
+</header>
+<main style="max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 46px); font-weight: 900; line-height: 1.1">Задачи дня</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 48px; padding: 0 18px; border-radius: 16px; border: 0; background: {{ t.bg }}; color: {{ t.ink }}; font-weight: 900; box-shadow: 0 4px 0 {{ t.edge }}">{{ t.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 540px; padding-bottom: 8px">
+<div style="padding: 10px; border-radius: 24px; background: {{ frame }}; box-shadow: 0 8px 0 {{ frameEdge }}">
+<div role="img" aria-label="{{ boardLabel }}" style="container-type: inline-size; display: grid; grid-template-columns: {{ cols }}; border-radius: 14px; overflow: hidden">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="64">
+<div style="position: relative; aspect-ratio: 1; display: grid; place-items: center; background: {{ c.bg }}; box-shadow: {{ c.ring }}">
+<span aria-hidden="true" style="position: absolute; left: 6%; top: 4%; font-size: max(10px, 2.2cqw); line-height: 1; font-weight: 900; color: {{ c.tagInk }}">{{ c.rank }}</span>
+<span aria-hidden="true" style="position: absolute; right: 7%; bottom: 5%; font-size: max(10px, 2.2cqw); line-height: 1; font-weight: 900; color: {{ c.tagInk }}">{{ c.file }}</span>
+<sc-if value="{{ c.chess }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="font-size: 9.5cqw; line-height: 1; color: {{ c.ink }}; -webkit-text-stroke: {{ c.stroke }}; text-shadow: 0 2px 0 rgba(29,27,58,0.35); font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif">{{ c.glyph }}</span>
+</sc-if>
+<sc-if value="{{ c.man }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="width: 72%; aspect-ratio: 1; border-radius: 50%; background: {{ c.disc }}; box-shadow: {{ c.discEdge }}"></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #ECE6FF; color: #4B22D6; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">{{ counter }}</div>
+<h2 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.15">{{ task }}</h2>
+<div style="font-size: 16px; color: #5A5F80">Тема: {{ theme }}</div>
+<div style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 12px; background: #FFF3B0; color: #5E4700; font-weight: 900">+10 очков с первого раза</div>
+</div>
+<sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}">
+<div style="border: 3px solid #FFC800; background: #FFF8D6; border-radius: 20px; padding: 16px 20px">
+<div style="font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #5E4700">Подсказка</div>
+<div style="font-size: 18px">{{ hint }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ showSolution }}" hint-placeholder-val="{{ false }}">
+<div style="border: 3px solid #2FBF71; background: #E2F8EC; border-radius: 20px; padding: 16px 20px">
+<div style="font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #14713F">Решение</div>
+<div style="font-size: 18px">{{ solution }}</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 6px">
+<button type="button" onClick="{{ toggleHint }}" style="min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0; background: #FFC800; color: #3D2E00; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #B38600">Подсказка</button>
+<button type="button" onClick="{{ toggleSolution }}" style="min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0; background: #FFFFFF; color: #1D1B3A; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #DDE3F5">Решение</button>
+<button type="button" onClick="{{ nextTask }}" style="min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0; background: #2FBF71; color: #06311B; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #1E9455">Следующая</button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5A5F80">Ошиблись — задача уйдёт в «реванш» и вернётся завтра.</p>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"boardTheme":{"editor":"enum","options":["Дерево","Зелёная","Синяя","Серая"],"default":"Дерево"},"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+theme() {
+const all = {
+'Дерево': { light: '#F0D9B5', dark: '#B58863', tag: '#3A2413', frame: '#6B4526', edge: '#452A14' },
+'Зелёная': { light: '#EEEED2', dark: '#769656', tag: '#1B2A10', frame: '#3E5A2A', edge: '#27391A' },
+'Синяя': { light: '#E3EBF2', dark: '#7396B8', tag: '#0F2233', frame: '#35546F', edge: '#213649' },
+'Серая': { light: '#ECEEF5', dark: '#8A8FA3', tag: '#1D1B3A', frame: '#4A4F66', edge: '#2F3344' }
+};
+return all[this.props.boardTheme] || all['Дерево'];
+}
+board(n, pieces, marks, chessBoard) {
+const files = 'abcdefghij';
+const G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+const th = this.theme();
+const sqDark = chessBoard ? th.dark : '#2FA866';
+const sqLight = chessBoard ? th.light : '#FFF6D6';
+const tagDark = chessBoard ? th.tag : '#06311B';
+const tagLight = chessBoard ? th.tag : '#5E4700';
+const out = [];
+for (let r = n; r >= 1; r--) {
+for (let f = 0; f < n; f++) {
+const sq = files[f] + r;
+const dark = (f + r) % 2 === 1;
+const p = pieces[sq] || '';
+const m = marks[sq] || '';
+const white = p[0] === 'w';
+out.push({
+bg: m === 'hit' ? '#FFB3B6' : (dark ? sqDark : sqLight),
+ring: m === 'go' ? 'inset 0 0 0 5px #6C3BFF' : m === 'hit' ? 'inset 0 0 0 5px #C93338' : 'none',
+chess: !!G[p[1]],
+glyph: G[p[1]] ? G[p[1]] + '︎' : '',
+ink: white ? '#FFFFFF' : '#1D1B3A',
+stroke: white ? '1.5px #1D1B3A' : '0',
+man: p[1] === 'm',
+disc: white ? '#FFFFFF' : '#1D1B3A',
+discEdge: white ? 'inset 0 0 0 4px #C9CFE6, 0 4px 0 rgba(0,0,0,0.3)' : 'inset 0 0 0 4px #4A4870, 0 4px 0 rgba(0,0,0,0.3)',
+tagInk: m === 'hit' ? '#7A1215' : (dark ? tagDark : tagLight),
+rank: f === 0 ? String(r) : '',
+file: r === 1 ? files[f] : ''
+});
+}
+}
+return out;
+}
+renderVals() {
+const st = this.state || {};
+const tab = st.tab || 0;
+const sets = [
+{ name: 'Шахматы', n: 8, chessBoard: true, label: 'Шахматная доска с позицией задачи',
+pieces: { g1: 'wK', d1: 'wR', f2: 'wP', g2: 'wP', h2: 'wP', g8: 'bK', b2: 'bQ', f7: 'bP', g7: 'bP', h7: 'bP' },
+task: 'Белые начинают и ставят мат в один ход.', theme: 'слабость последней горизонтали',
+hint: 'Чёрного короля закрывают собственные пешки. Какая фигура даст шах по восьмой горизонтали?',
+solution: '1. Лd8#. Королю некуда уйти, закрыться или взять ладью чёрным нечем.',
+marks: { d1: 'go', d8: 'go', g8: 'hit' } },
+{ name: 'Русские шашки', n: 8, chessBoard: false, label: 'Доска 8 на 8 с позицией задачи',
+pieces: { a1: 'wm', b2: 'wm', c3: 'wm', g1: 'wm', a5: 'bm', e5: 'bm', h6: 'bm' },
+task: 'Белые начинают и выигрывают шашку.', theme: 'жертва ради двойного удара',
+hint: 'Бить обязательно. Отдайте шашку так, чтобы чёрная встала на c3.',
+solution: '1. c3-b4 a5:c3 2. b2:d4:f6. Отдали одну шашку, взяли две.',
+marks: { c3: 'go', b4: 'go', f6: 'go', a5: 'hit', e5: 'hit' } },
+{ name: 'Международные', n: 10, chessBoard: false, label: 'Доска 10 на 10 с позицией задачи',
+pieces: { a1: 'wm', b2: 'wm', c3: 'wm', g1: 'wm', i3: 'wm', a5: 'bm', e5: 'bm', h8: 'bm', j8: 'bm' },
+task: 'Белые начинают и выигрывают шашку.', theme: 'жертва ради двойного удара',
+hint: 'Бить обязательно. Отдайте шашку так, чтобы чёрная встала на c3.',
+solution: 'c3-b4, чёрные бьют a5:c3, затем b2:d4:f6. Отдали одну шашку, взяли две.',
+marks: { c3: 'go', b4: 'go', f6: 'go', a5: 'hit', e5: 'hit' } }
+];
+const cur = sets[tab];
+const showSolution = !!st.solution;
+const tabs = sets.map((s, i) => ({
+name: s.name,
+pressed: i === tab ? 'true' : 'false',
+bg: i === tab ? '#6C3BFF' : '#FFFFFF',
+ink: i === tab ? '#FFFFFF' : '#1D1B3A',
+edge: i === tab ? '#4B22D6' : '#DDE3F5',
+pick: () => this.setState({ tab: i, hint: false, solution: false })
+}));
+return {
+tabs: tabs,
+cols: 'repeat(' + cur.n + ', minmax(0, 1fr))',
+frame: cur.chessBoard ? this.theme().frame : '#14713F',
+frameEdge: cur.chessBoard ? this.theme().edge : '#0B4526',
+boardLabel: cur.label,
+cells: this.board(cur.n, cur.pieces, showSolution ? cur.marks : {}, cur.chessBoard),
+counter: 'Задача ' + (tab + 1) + ' из 3',
+task: cur.task,
+theme: cur.theme,
+hint: cur.hint,
+solution: cur.solution,
+showHint: !!st.hint,
+showSolution: showSolution,
+toggleHint: () => this.setState({ hint: !st.hint }),
+toggleSolution: () => this.setState({ solution: !st.solution }),
+nextTask: () => this.setState({ tab: (tab + 1) % sets.length, hint: false, solution: false })
+};
+}
+}
+</script>
+</body>
+</html>

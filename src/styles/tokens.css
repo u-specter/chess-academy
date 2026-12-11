@@ -1,0 +1,88 @@
+/* Токены из design/DESIGN.md. Значения цветов, скруглений и граней — только здесь. */
+:root {
+  /* Фон и текст */
+  --c-page: #f2f5ff;
+  --c-ink: #1d1b3a;
+  --c-ink-2: #5a5f80;
+  --c-card: #ffffff;
+  --c-card-line: #dde3f5;
+  --c-dash: #b9c2e0;
+
+  /* Фиолетовый — бренд, шахматы */
+  --c-purple: #6c3bff;
+  --c-purple-edge: #4b22d6;
+  --c-purple-ink: #ffffff;
+  --c-purple-soft: #ece6ff;
+  --c-purple-soft-2: #e2d8ff;
+
+  /* Зелёный — готово, главное действие */
+  --c-green: #2fbf71;
+  --c-green-edge: #1e9455;
+  --c-green-ink: #06311b;
+  --c-green-soft: #d5f5e3;
+
+  /* Жёлтый — сейчас, очки, шашки */
+  --c-yellow: #ffc800;
+  --c-yellow-edge: #b38600;
+  --c-yellow-ink: #3d2e00;
+  --c-yellow-soft: #fff3b0;
+  --c-yellow-soft-ink: #5e4700;
+
+  /* Коралловый — ошибки, реванш */
+  --c-coral: #ff5a5f;
+  --c-coral-edge: #c93338;
+  --c-coral-ink: #3f0a0c;
+  --c-coral-soft: #ffe3e4;
+  --c-coral-soft-line: #ffb8ba;
+
+  /* Оранжевый — серия дней */
+  --c-orange: #ff9f1c;
+  --c-orange-edge: #c97600;
+  --c-orange-ink: #3d2300;
+  --c-orange-soft: #ffe9cc;
+  --c-orange-soft-ink: #7a3e00;
+
+  /* Голубой — этап 2 */
+  --c-blue: #8fd3ff;
+  --c-blue-ink: #06304d;
+
+  /* Тёмный — экзамен */
+  --c-dark: #1d1b3a;
+  --c-dark-edge: #000000;
+  --c-dark-ink: #ffc800;
+
+  /* Закрыто */
+  --c-locked: #e3e8f7;
+  --c-locked-edge: #c3cbe3;
+  --c-locked-ink: #8b93b3;
+
+  /* Ссылки */
+  --c-link: #4b22d6;
+  --c-link-hover: #2e0fa3;
+
+  /* Скругления */
+  --r-card: 24px;
+  --r-button: 16px;
+  --r-menu: 14px;
+  --r-tag: 10px;
+
+  /* Рамки */
+  --line: 3px;
+
+  /* «Толстый» объём: высота нижней грани */
+  --edge-button: 5px;
+  --edge-tab: 4px;
+  --edge-tile: 6px;
+  --edge-node: 8px;
+
+  /* Размеры */
+  --tap: 44px;
+  --button-h: 52px;
+  --page-max: 1120px;
+  --page-pad: clamp(16px, 4vw, 48px);
+
+  /* Шрифт */
+  --font: 'Nunito', system-ui, sans-serif;
+  --fs-base: 17px;
+  --fs-small: 14px;
+}

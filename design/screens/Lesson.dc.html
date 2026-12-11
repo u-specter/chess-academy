@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Урок: вилка конём</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B22D6}a:hover{color:#2E0FA3}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F5FF; color: #1D1B3A; font-family: Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.4; font-weight: 700">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px clamp(16px, 4vw, 48px); background: #FFFFFF; border-bottom: 3px solid #DDE3F5">
+<div style="font-weight: 900; font-size: 26px; color: #6C3BFF">Академия</div>
+<nav aria-label="Разделы" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Сегодня</a>
+<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; background: #ECE6FF; color: #4B22D6; font-weight: 800">Курс</a>
+<a href="Puzzle.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Задачи</a>
+<a href="Library.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Библиотека</a>
+<a href="Progress.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; text-decoration: none; color: #5A5F80; font-weight: 800">Прогресс</a>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFE9CC; color: #7A3E00; font-weight: 900">
+<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 1.5c.5 4-4.5 6-4.5 11a4.5 4.5 0 0 0 9 0c0-2-1-3-1.5-4.5 0 2-1.5 2.5-2 2.5C10.5 8 11 4.5 9 1.5Z"/></svg>
+4 дня подряд
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFF3B0; color: #5E4700; font-weight: 900">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m10 2 2.5 5.2 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7Z"/></svg>
+320 очков
+</div>
+</div>
+</header>
+<main style="max-width: 1120px; box-sizing: border-box; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div>
+<div style="font-size: 15px; color: #5A5F80"><a href="Course.dc.html" style="font-weight: 800">Курс</a> · Шахматы · Тактика</div>
+<h1 style="margin: 0; font-size: clamp(32px, 5vw, 44px); font-weight: 900; line-height: 1.1">Вилка конём</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{ s.go }}" aria-label="{{ s.aria }}" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: {{ s.bg }}; color: {{ s.ink }}; font-weight: 900; font-size: 18px; box-shadow: 0 4px 0 {{ s.edge }}">{{ s.n }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 540px">
+<div style="padding: 10px; border-radius: 24px; background: {{ frame }}; box-shadow: 0 8px 0 {{ frameEdge }}">
+<div role="img" aria-label="Шахматная доска с позицией урока" style="container-type: inline-size; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-radius: 14px; overflow: hidden">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="64">
+<div style="position: relative; aspect-ratio: 1; display: grid; place-items: center; background: {{ c.bg }}; box-shadow: {{ c.ring }}">
+<span aria-hidden="true" style="position: absolute; left: 6%; top: 4%; font-size: max(11px, 2.4cqw); line-height: 1; font-weight: 900; color: {{ c.tagInk }}">{{ c.rank }}</span>
+<span aria-hidden="true" style="position: absolute; right: 7%; bottom: 5%; font-size: max(11px, 2.4cqw); line-height: 1; font-weight: 900; color: {{ c.tagInk }}">{{ c.file }}</span>
+<sc-if value="{{ c.chess }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="font-size: 9.5cqw; line-height: 1; color: {{ c.ink }}; -webkit-text-stroke: {{ c.stroke }}; text-shadow: 0 2px 0 rgba(29,27,58,0.35); font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif">{{ c.glyph }}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: #5A5F80; margin-top: 22px">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border: 4px solid #6C3BFF; border-radius: 3px"></span>Ход</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border: 3px solid #C93338; background: #FFB3B6; border-radius: 3px"></span>Под ударом</span>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FFFFFF; border: 3px solid #DDE3F5; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #ECE6FF; color: #4B22D6; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">{{ counter }}</div>
+<h2 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.15">{{ title }}</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; color: #2E2C4D">{{ text }}</p>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #FFF3B0; color: #5E4700; font-weight: 900">Урок пройден: +20 очков</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{ prev }}" style="min-height: 52px; padding: 0 24px; border-radius: 16px; border: 0; background: #FFFFFF; color: #1D1B3A; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #DDE3F5">Назад</button>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ next }}" style="min-height: 52px; padding: 0 32px; border-radius: 16px; border: 0; background: #2FBF71; color: #06311B; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 5px 0 #1E9455">Дальше</button>
+</sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+<a href="Puzzle.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 16px; background: #FFC800; color: #3D2E00; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; box-shadow: 0 5px 0 #B38600">К задачам по теме</a>
+</sc-if>
+</div>
+<div style="border: 3px dashed #B9C2E0; border-radius: 20px; padding: 14px 20px; font-size: 15px; color: #5A5F80">
+<div style="font-weight: 900; color: #1D1B3A">Источник</div>
+<div>[КНИГА И СТРАНИЦА] — подставит агент. <a href="Library.dc.html" style="font-weight: 800">Открыть в библиотеке</a></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"boardTheme":{"editor":"enum","options":["Дерево","Зелёная","Синяя","Серая"],"default":"Дерево"},"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+theme() {
+const all = {
+'Дерево': { light: '#F0D9B5', dark: '#B58863', tag: '#3A2413', frame: '#6B4526', edge: '#452A14' },
+'Зелёная': { light: '#EEEED2', dark: '#769656', tag: '#1B2A10', frame: '#3E5A2A', edge: '#27391A' },
+'Синяя': { light: '#E3EBF2', dark: '#7396B8', tag: '#0F2233', frame: '#35546F', edge: '#213649' },
+'Серая': { light: '#ECEEF5', dark: '#8A8FA3', tag: '#1D1B3A', frame: '#4A4F66', edge: '#2F3344' }
+};
+return all[this.props.boardTheme] || all['Дерево'];
+}
+board(n, pieces, marks) {
+const files = 'abcdefghij';
+const G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+const th = this.theme();
+const out = [];
+for (let r = n; r >= 1; r--) {
+for (let f = 0; f < n; f++) {
+const sq = files[f] + r;
+const dark = (f + r) % 2 === 1;
+const p = pieces[sq] || '';
+const m = marks[sq] || '';
+const white = p[0] === 'w';
+out.push({
+bg: m === 'hit' ? '#FFB3B6' : (dark ? th.dark : th.light),
+ring: m === 'go' ? 'inset 0 0 0 5px #6C3BFF' : m === 'hit' ? 'inset 0 0 0 5px #C93338' : 'none',
+chess: !!G[p[1]],
+glyph: G[p[1]] ? G[p[1]] + '︎' : '',
+ink: white ? '#FFFFFF' : '#1D1B3A',
+stroke: white ? '1.5px #1D1B3A' : '0',
+tagInk: m === 'hit' ? '#7A1215' : th.tag,
+rank: f === 0 ? String(r) : '',
+file: r === 1 ? files[f] : ''
+});
+}
+}
+return out;
+}
+renderVals() {
+const step = (this.state && this.state.step) || 0;
+const base = { g1: 'wK', f2: 'wP', g2: 'wP', h2: 'wP', a7: 'bP', f7: 'bP', g7: 'bP', h7: 'bP' };
+const pos = (extra) => Object.assign({}, base, extra);
+const data = [
+{ title: 'Смотрим на позицию', text: 'Ход белых. Король чёрных стоит на e8, ладья на a8. Есть одно поле, с которого конь достаёт до обоих.', pieces: pos({ d5: 'wN', e8: 'bK', a8: 'bR' }), marks: {} },
+{ title: 'Ищем поле', text: 'С поля c7 конь бьёт и e8, и a8. Чёрные это поле ничем не защищают.', pieces: pos({ d5: 'wN', e8: 'bK', a8: 'bR' }), marks: { c7: 'go', e8: 'hit', a8: 'hit' } },
+{ title: 'Ход Кc7+', text: 'Шах! Взять коня нечем, закрыться от коня нельзя. Королю придётся уйти.', pieces: pos({ c7: 'wN', e8: 'bK', a8: 'bR' }), marks: { d5: 'go', c7: 'go', e8: 'hit', a8: 'hit' } },
+{ title: 'Король уходит', text: 'Например, на e7. Куда бы король ни пошёл, ладья на a8 остаётся под боем.', pieces: pos({ c7: 'wN', e7: 'bK', a8: 'bR' }), marks: { e8: 'go', e7: 'go', a8: 'hit' } },
+{ title: 'Конь берёт ладью', text: 'Кxa8. Ладья выиграна одним приёмом. Правило: ищите поле, с которого конь нападает на две фигуры сразу.', pieces: pos({ a8: 'wN', e7: 'bK' }), marks: { c7: 'go', a8: 'go' } }
+];
+const cur = data[step];
+const last = data.length - 1;
+const steps = data.map((d, i) => ({
+n: i + 1,
+aria: 'Шаг ' + (i + 1) + ': ' + d.title,
+bg: i < step ? '#2FBF71' : i === step ? '#FFC800' : '#FFFFFF',
+ink: i < step ? '#06311B' : i === step ? '#3D2E00' : '#5A5F80',
+edge: i < step ? '#1E9455' : i === step ? '#B38600' : '#DDE3F5',
+go: () => this.setState({ step: i })
+}));
+const th = this.theme();
+return {
+frame: th.frame,
+frameEdge: th.edge,
+cells: this.board(8, cur.pieces, cur.marks),
+steps: steps,
+counter: 'Шаг ' + (step + 1) + ' из ' + data.length,
+title: cur.title,
+text: cur.text,
+notLast: step < last,
+isLast: step === last,
+prev: () => this.setState({ step: Math.max(0, step - 1) }),
+next: () => this.setState({ step: Math.min(last, step + 1) })
+};
+}
+}
+</script>
+</body>
+</html>
