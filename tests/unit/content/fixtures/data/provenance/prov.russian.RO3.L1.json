@@ -1,0 +1,11 @@
+{
+  "id": "prov.russian.RO3.L1",
+  "lessonId": "russian.RO3.L1",
+  "createdBy": "claude",
+  "sources": ["src.design-mockup"],
+  "positions": [{ "step": 1, "from": "design/screens/Lesson.dc.html" }],
+  "quotes": [{ "text": "Отдай одну — возьми две.", "sourceId": "src.design-mockup", "locator": "Lesson.dc.html" }],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

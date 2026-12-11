@@ -1,0 +1,89 @@
+{
+  "id": "chess.T06.L1",
+  "topic": "chess.T06",
+  "game": "chess",
+  "title": "Мат по последней горизонтали",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Смотрим на позицию",
+      "text": "Ход белых. Чёрного короля на g8 закрывают его же пешки f7, g7 и h7. Ладья идёт на d8 и даёт шах по восьмой горизонтали. Уйти королю некуда, закрыться нечем, взять ладью тоже нечем — это мат. Сделайте ход Лd8#.",
+      "position": { "format": "fen", "value": "6k1/5ppp/8/8/8/8/1q3PPP/3R2K1 w - - 0 1" },
+      "marks": { "d1": "go", "d8": "go", "g8": "hit" },
+      "expected": [{ "line": ["d1d8"] }],
+      "mistakes": [
+        {
+          "move": "d1d7",
+          "reply": "b2a1",
+          "text": "Ладья ушла с первой горизонтали — и теперь мат грозит уже белым: Фa1+. Ваш король тоже заперт своими пешками."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Та же картина",
+      "text": "Ход белых. Король чёрных снова заперт пешками f7, g7 и h7. Какая ладья дотянется до восьмой горизонтали?",
+      "position": { "format": "fen", "value": "6k1/p4ppp/4p3/3P4/8/1r2Q3/1q3PPP/2R3K1 w - - 1 22" },
+      "marks": { "c1": "go", "c8": "go" },
+      "expected": [{ "line": ["c1c8"] }],
+      "mistakes": [
+        {
+          "move": "e3b3",
+          "reply": "b2c1",
+          "text": "Ладью вы взяли, но первая горизонталь осталась без защиты: Фxc1+, и через ход мат получают белые."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Мат ферзём",
+      "text": "Ход белых. По последней горизонтали матует не только ладья. Подсвечена фигура, которая это сделает.",
+      "position": { "format": "fen", "value": "6k1/1p3ppp/p1p1p3/8/q1P5/6QP/PP3PPK/8 w - - 4 27" },
+      "marks": { "g3": "go" },
+      "expected": [{ "line": ["g3b8"] }],
+      "mistakes": [
+        {
+          "move": "g3g7",
+          "reply": "g8g7",
+          "text": "Шах, но ферзя просто забирают: Крxg7."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: мат в 2 хода",
+      "text": "Ход белых, мат в 2 хода. Чёрные могут закрыться от шаха. Подумайте, что будет после этого.",
+      "position": { "format": "fen", "value": "b5k1/3r1ppp/p7/8/p3P3/7P/5PP1/1R4K1 w - - 0 33" },
+      "expected": [{ "line": ["b1b8", "d7d8", "b8d8"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 2 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: две ладьи",
+      "text": "Ход белых, мат в 2 хода. Совет на будущее: чтобы так не попасться самому, заранее дайте своему королю «форточку» — сдвиньте пешку перед ним.",
+      "position": { "format": "fen", "value": "2r2r1k/p5pp/4P3/5R2/8/P5qP/1P6/5R1K w - - 0 32" },
+      "expected": [{ "line": ["f5f8", "c8f8", "f1f8"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 2 }, { "kind": "only-move" }]
+    }
+  ],
+  "sources": [
+    { "sourceId": "src.design-mockup", "locator": "Puzzle.dc.html:146-151" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:3Lr2z" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:2cGjV" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:4hxAK" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:1m8ps" },
+    { "sourceId": "src.fide-laws", "locator": "E01, определение мата (пересказ, номер статьи не сверен)" }
+  ],
+  "provenanceId": "prov.chess.T06.L1",
+  "status": "approved"
+}

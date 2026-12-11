@@ -1,0 +1,32 @@
+{
+  "id": "chess.T06.L1",
+  "topic": "chess.T06",
+  "game": "chess",
+  "title": "Мат по последней горизонтали",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Смотрим на позицию",
+      "text": "Чёрного короля закрывают собственные пешки.",
+      "position": { "format": "fen", "value": "6k1/5ppp/8/8/8/8/1q3PPP/3R2K1 w - - 0 1" },
+      "marks": { "d1": "go", "d8": "go", "g8": "hit" },
+      "expected": [{ "line": ["d1d8"], "acceptAnyMate": true }],
+      "mistakes": [{ "move": "d1d2", "reply": "b2d2", "text": "Ладья уходит с линии, и ферзь её забирает." }],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Найди мат сам",
+      "text": "Тот же мотив: ладья на последнюю горизонталь.",
+      "position": { "format": "fen", "value": "6k1/5ppp/8/8/8/8/1q3PPP/3R2K1 w - - 0 1" },
+      "expected": [{ "line": ["d1d8"] }],
+      "mistakes": [],
+      "claims": []
+    }
+  ],
+  "sources": [{ "sourceId": "src.design-mockup", "locator": "Puzzle.dc.html:145-151" }],
+  "provenanceId": "prov.chess.T06.L1",
+  "status": "approved"
+}

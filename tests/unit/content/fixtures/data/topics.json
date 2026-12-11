@@ -1,0 +1,25 @@
+[
+  {
+    "id": "chess.T06",
+    "game": "chess",
+    "stage": "chess.tactics",
+    "title": "Мат по последней горизонтали",
+    "goal": "ставить такой мат и защищаться от него",
+    "level": "У1",
+    "circle": 1,
+    "lessonIds": ["chess.T06.L1"],
+    "practice": { "source": "lichess", "motifs": ["backRankMate"], "ratingMax": 774, "size": 12 },
+    "status": "draft"
+  },
+  {
+    "id": "russian.RO3",
+    "game": "russian",
+    "stage": "russian.tactics",
+    "title": "Жертва ради двойного удара",
+    "goal": "видеть жертву, после которой бьёшь две шашки",
+    "level": "L1",
+    "requires": ["chess.T06"],
+    "lessonIds": ["russian.RO3.L1"],
+    "status": "draft"
+  }
+]

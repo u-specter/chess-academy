@@ -1,0 +1,121 @@
+[
+  {
+    "id": "src.lichess-puzzles",
+    "title": "База задач Lichess (lichess_db_puzzle.csv.zst)",
+    "author": "lichess.org",
+    "game": "chess",
+    "type": "database",
+    "url": "https://database.lichess.org/#puzzles",
+    "processing": "done",
+    "evidence": "read",
+    "license": {
+      "light": "green",
+      "basis": "CC0: «Use them for research, commercial purpose, publication, anything you like» (database.lichess.org; research/08 §4). Выгрузка от 01.12.2026, та же, что для пакета задач (src/puzzles/data/SOURCES.md)"
+    },
+    "taken": [
+      "позиции задач (FEN после первого хода соперника) и их решения для уроков chess.T06.L1, chess.R05.L1, chess.T02.L1; номера задач — в журналах происхождения",
+      "ключи тегов (backRankMate, mateIn1, fork, hangingPiece) и медианы рейтинга для блоков практики в topics.json (через research/CURRICULUM.md §3.1–3.2)"
+    ]
+  },
+  {
+    "id": "src.design-mockup",
+    "title": "Макеты экранов приложения (design/screens/*.dc.html)",
+    "author": "владелец проекта",
+    "game": "all",
+    "type": "design",
+    "processing": "done",
+    "evidence": "read",
+    "license": {
+      "light": "green",
+      "basis": "свои макеты проекта; позиции перенесены из демо-данных (research/07-design-audit.md §5.1–5.2)"
+    },
+    "taken": [
+      "Puzzle.dc.html:146-151 — позиция задачи на мат Лd8# (шаг 1 урока chess.T06.L1)",
+      "Lesson.dc.html:138-146 — урок «Вилка конём»: позиции, тексты и пометки без изменений (chess.T02.mockup, приёмочный случай валидатора)"
+    ]
+  },
+  {
+    "id": "src.draughts-core",
+    "title": "Позиции, построенные вручную и проверенные ядром правил шашек (src/draughts)",
+    "author": "проект (Claude Code)",
+    "game": "all",
+    "type": "generated",
+    "processing": "done",
+    "evidence": "read",
+    "license": {
+      "light": "green",
+      "basis": "свои позиции: расставлены вручную под нужный пункт правил, ходы и взятия проверены ядром src/draughts и перебором src/content/validate/draughts-search.ts"
+    },
+    "taken": [
+      "все позиции уроков russian.RO3.L1 и international.MO3.L1"
+    ]
+  },
+  {
+    "id": "src.fide-laws",
+    "title": "Правила игры в шахматы ФИДЕ (Handbook E01, редакция с 01.01.2023)",
+    "author": "ФИДЕ",
+    "game": "chess",
+    "type": "rules",
+    "url": "https://handbook.fide.com/chapter/E012023",
+    "processing": "done",
+    "evidence": "known",
+    "license": {
+      "light": "yellow",
+      "basis": "отдельного вердикта о текстах правил в research/08 нет. По 08 §3.1 и §8 сами правила как система игры не охраняются (ГК РФ 1259 п. 5), а текст документа — да; по светофору 08 §7.2 это «только идеи»: пересказываем правила своими словами, текст и позиции не берём"
+    },
+    "taken": [
+      "определение шаха и мата своими словами (уроки chess.R05.L1, chess.T06.L1); номера статей не цитируются"
+    ]
+  },
+  {
+    "id": "src.minsport-2022",
+    "title": "Правила вида спорта «шашки» (приказ Минспорта России № 201 от 17.03.2022), раздел 6.1 «Русские шашки»",
+    "author": "Минспорт России",
+    "game": "russian",
+    "type": "rules",
+    "url": "https://legalacts.ru/doc/pravila-vida-sporta-shashki-utv-prikazom-minsporta-rossii-ot_1/",
+    "processing": "done",
+    "evidence": "known",
+    "license": {
+      "light": "yellow",
+      "basis": "отдельного вердикта о текстах правил в research/08 нет; держим как «только идеи» (08 §7.2): правила пересказаны своими словами, указаны только номера пунктов (6.1.4.3, 6.1.5.1, 6.1.5.3 — по research/02 и research/05). Возможно, это зелёный источник как официальный документ госоргана (ГК РФ 1259 п. 6), но 08 этого не разбирал — решает владелец"
+    },
+    "taken": [
+      "правила хода и взятия простой своими словами, с номерами пунктов (урок russian.RO3.L1); позиций нет"
+    ]
+  },
+  {
+    "id": "src.fmjd-rules",
+    "title": "Официальные правила FMJD по международным шашкам (FMJD Annexes, Annex 1, редакция 21.08.2024)",
+    "author": "FMJD",
+    "game": "international",
+    "type": "rules",
+    "url": "https://fmjd.org/downloads/FMJD_Annexes_2024_8-sig.pdf",
+    "processing": "done",
+    "evidence": "known",
+    "license": {
+      "light": "yellow",
+      "basis": "отдельного вердикта о текстах правил в research/08 нет; держим как «только идеи» (08 §7.2): правило большинства пересказано своими словами со ссылкой на статьи 4.13–4.14 (формулировки — по research/03 §1.3); позиций нет"
+    },
+    "taken": [
+      "правило большинства и выбор при равенстве своими словами (урок international.MO3.L1)"
+    ]
+  },
+  {
+    "id": "src.chess-steps",
+    "title": "Метод шагов (Steps Method), ступени 1–2: оглавления уроков",
+    "author": "R. Brunia, C. van Wijgerden",
+    "game": "chess",
+    "type": "book",
+    "url": "https://www.chess-steps.com/books-step-1.php",
+    "processing": "done",
+    "evidence": "known",
+    "license": {
+      "light": "yellow",
+      "basis": "охраняемые платные книги: только порядок тем по оглавлениям, как их прочитала research/CURRICULUM.md §3.0; книги не открывались, позиций и текста нет"
+    },
+    "taken": [
+      "порядок тем этапа 0 и тактики (мат, двойной удар, вилка конём) — через research/CURRICULUM.md §3.1–3.2"
+    ]
+  }
+]

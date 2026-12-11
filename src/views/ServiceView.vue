@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { RouterLink } from 'vue-router';
 import PageShell from '../components/PageShell.vue';
 import ProgressTools from './service/ProgressTools.vue';
 import { isStandalone, readStorageStatus, requestPersist, type StorageStatus } from '../lib/storage';
@@ -68,6 +69,8 @@ onMounted(refresh);
     </section>
     <ProgressTools />
     <p class="licenses">
+      <RouterLink to="/report">Отчёт проверки контента</RouterLink>
+      ·
       <a href="./LICENSES.txt" target="_blank" rel="noopener">Лицензии и источники</a>
     </p>
   </PageShell>

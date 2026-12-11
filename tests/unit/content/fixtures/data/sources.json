@@ -1,0 +1,36 @@
+[
+  {
+    "id": "src.design-mockup",
+    "title": "Макеты экранов приложения",
+    "author": "владелец проекта",
+    "game": "all",
+    "type": "design",
+    "processing": "done",
+    "evidence": "read",
+    "license": { "light": "green", "basis": "свои материалы проекта" },
+    "taken": ["Puzzle.dc.html: задача Лd8#", "Lesson.dc.html: шашечная комбинация"]
+  },
+  {
+    "id": "src.yellow-book",
+    "title": "Купленная книга по тактике",
+    "author": "автор книги",
+    "game": "chess",
+    "type": "book",
+    "processing": "done",
+    "evidence": "read",
+    "license": { "light": "yellow", "basis": "охраняемая книга: только идеи" },
+    "taken": ["порядок объяснения темы"]
+  },
+  {
+    "id": "src.red-site",
+    "title": "Сайт без разрешения",
+    "author": "неизвестен",
+    "game": "chess",
+    "type": "site",
+    "url": "https://example.org/",
+    "processing": "queued",
+    "evidence": "known",
+    "license": { "light": "red", "basis": "условия запрещают перепечатку" },
+    "taken": []
+  }
+]

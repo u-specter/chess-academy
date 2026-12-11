@@ -1,0 +1,83 @@
+{
+  "id": "chess.T02.L1",
+  "topic": "chess.T02",
+  "game": "chess",
+  "title": "Вилка конём",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Конь бьёт двоих",
+      "text": "Ход белых. Вилка — это ход, после которого одна фигура нападает сразу на две. Конь прыгает с b3 на c5: шах королю на d3 и нападение на ферзя a6. Король обязан уйти от шаха, и конь заберёт ферзя. Сделайте ход Кc5+.",
+      "position": { "format": "fen", "value": "8/8/q7/P7/1K6/1N1k4/8/8 w - - 1 59" },
+      "marks": { "b3": "go", "c5": "go", "d3": "hit", "a6": "hit" },
+      "expected": [{ "line": ["b3c5", "d3d4", "c5a6"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "only-move" }, { "kind": "material", "side": "w", "atLeast": 9 }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Король и ладья",
+      "text": "Ход белых. Король чёрных на e3, ладья на d4. Найдите поле, с которого конь шахует королю и нападает на ладью. Потом конь возьмёт ладью и останется под защитой своего короля.",
+      "position": { "format": "fen", "value": "8/8/3N4/4K3/3rP3/4k3/8/8 w - - 1 66" },
+      "marks": { "d6": "go", "f5": "go" },
+      "expected": [{ "line": ["d6f5", "e3d3", "f5d4"] }],
+      "mistakes": [
+        {
+          "move": "d6b5",
+          "reply": "d4e4",
+          "text": "Конь напал только на ладью. Она уходит и ещё берёт пешку с шахом: Лxe4+."
+        }
+      ],
+      "claims": [{ "kind": "only-move" }, { "kind": "material", "side": "w", "atLeast": 5 }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Король и ферзь",
+      "text": "Ход белых. Ферзь чёрных на c1, король на f4. Подсвечен только конь — найдите поле для вилки.",
+      "position": { "format": "fen", "value": "8/8/8/8/5k2/5PN1/5K2/2q5 w - - 12 62" },
+      "marks": { "g3": "go" },
+      "expected": [{ "line": ["g3e2", "f4f5", "e2c1"] }],
+      "mistakes": [
+        {
+          "move": "g3h5",
+          "reply": "f4e5",
+          "text": "Шах есть, но на ферзя конь не нападает. Король просто отходит, и ферзь остаётся цел."
+        }
+      ],
+      "claims": [{ "kind": "only-move" }, { "kind": "material", "side": "w", "atLeast": 9 }]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами",
+      "text": "Ход белых. Король чёрных на e5, ладья на b4. Найдите вилку конём и выиграйте ладью.",
+      "position": { "format": "fen", "value": "8/8/7p/1P2kp2/1r1N3P/4K3/8/8 w - - 0 48" },
+      "expected": [{ "line": ["d4c6", "e5d6", "c6b4"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "only-move" }, { "kind": "material", "side": "w", "atLeast": 5 }]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами ещё раз",
+      "text": "Ход белых. Ещё одна вилка с шахом — выиграйте ладью. Правило: ищите поле, с которого конь нападает на две фигуры сразу. Сильнее всего вилка с шахом: соперник спасает короля, а вторую фигуру спасти не успевает. И проверьте, не поймают ли коня после взятия.",
+      "position": { "format": "fen", "value": "8/1p2k3/p6R/8/1r4p1/2N5/3K4/8 w - - 0 51" },
+      "expected": [{ "line": ["c3d5", "e7f7", "d5b4"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "only-move" }, { "kind": "material", "side": "w", "atLeast": 5 }]
+    }
+  ],
+  "sources": [
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:01o70" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0Yyzx" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0o5t5" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0bQAE" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:06Bzf" },
+    { "sourceId": "src.design-mockup", "locator": "Lesson.dc.html:145 (фраза-правило в шаге 5 дословно, см. цитату в журнале)" }
+  ],
+  "provenanceId": "prov.chess.T02.L1",
+  "status": "approved"
+}

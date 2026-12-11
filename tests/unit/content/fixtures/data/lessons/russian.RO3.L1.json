@@ -1,0 +1,22 @@
+{
+  "id": "russian.RO3.L1",
+  "topic": "russian.RO3",
+  "game": "russian",
+  "title": "Отдай шашку — возьми две",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Жертва на b4",
+      "text": "Белые отдают шашку, чтобы потом бить сразу две.",
+      "position": { "format": "pdn-fen", "value": "W:W29,25,22,32:B13,15,12" },
+      "marks": { "c3": "go", "b4": "go", "d6": "hit" },
+      "expected": [{ "line": ["c3-b4", "a5:c3", "b2:d4:f6"] }],
+      "mistakes": [{ "move": "c3-d4", "reply": "e5:c3", "text": "Шашку просто отдали без удара." }],
+      "claims": []
+    }
+  ],
+  "sources": [{ "sourceId": "src.design-mockup", "locator": "Lesson.dc.html" }],
+  "provenanceId": "prov.russian.RO3.L1",
+  "status": "draft"
+}

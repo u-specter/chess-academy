@@ -1,0 +1,34 @@
+{
+  "id": "prov.chess.T02.mockup",
+  "lessonId": "chess.T02.mockup",
+  "createdBy": "claude",
+  "sources": [
+    "src.design-mockup"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "design/screens/Lesson.dc.html:141 (расстановка base + шаг 1; FEN собран chess.js, рокировка «-»)"
+    },
+    {
+      "step": 2,
+      "from": "design/screens/Lesson.dc.html:142"
+    },
+    {
+      "step": 3,
+      "from": "design/screens/Lesson.dc.html:143 (очередь хода — чёрные, после Кc7+)"
+    },
+    {
+      "step": 4,
+      "from": "design/screens/Lesson.dc.html:144"
+    },
+    {
+      "step": 5,
+      "from": "design/screens/Lesson.dc.html:145 (очередь хода — чёрные, после Кxa8)"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

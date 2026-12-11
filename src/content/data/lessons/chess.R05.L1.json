@@ -1,0 +1,83 @@
+{
+  "id": "chess.R05.L1",
+  "topic": "chess.R05",
+  "game": "chess",
+  "title": "Мат в один ход",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Что такое мат",
+      "text": "Мат — это шах, от которого нет защиты: королю некуда уйти, закрыться нечем и шахующую фигуру не взять. Ход белых. Ладья идёт на a1 и шахует по первой горизонтали. Поля e2, f2 и g2 держит белый король, а ладья h1 не может закрыть шах — между ней и ладьёй a1 стоит король. Сделайте ход Лa1#.",
+      "position": { "format": "fen", "value": "R7/8/8/8/8/5K2/8/5k1r w - - 68 85" },
+      "marks": { "a8": "go", "a1": "go", "f1": "hit" },
+      "expected": [{ "line": ["a8a1"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Шах по вертикали",
+      "text": "Ход белых. Король чёрных на h6. Поля g5 и g7 держит белый король, на g6 и h5 стоят свои пешки. Остаётся дать шах по вертикали h.",
+      "position": { "format": "fen", "value": "R7/8/5Kpk/5p1p/P6P/2r5/8/8 w - - 2 45" },
+      "marks": { "a8": "go", "h8": "go", "h6": "hit" },
+      "expected": [{ "line": ["a8h8"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Мат конём",
+      "text": "Ход белых. Мат может поставить и конь: от шаха конём нельзя закрыться. Посмотрите, какие поля вокруг короля уже заняты или под ударом.",
+      "position": { "format": "fen", "value": "4N1k1/p5P1/6K1/1Pr5/8/8/8/8 w - - 2 66" },
+      "marks": { "e8": "go" },
+      "expected": [{ "line": ["e8f6"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами",
+      "text": "Ход белых. Мат в один ход.",
+      "position": { "format": "fen", "value": "3q3k/1Q4pp/1p6/2b5/K2B4/2P5/PP6/8 w - - 1 39" },
+      "expected": [{ "line": ["b7g7"] }],
+      "mistakes": [
+        {
+          "move": "d4g7",
+          "reply": "h8g8",
+          "text": "Шах, но не мат: король уходит на g8."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами ещё раз",
+      "text": "Ход белых. Мат в один ход.",
+      "position": { "format": "fen", "value": "5k2/8/3K4/3B2R1/1p4p1/2b1r3/P7/8 w - - 2 58" },
+      "expected": [{ "line": ["g5g8"] }],
+      "mistakes": [
+        {
+          "move": "g5f5",
+          "reply": "f8g7",
+          "text": "Шах, но не мат: король уходит на g7."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    }
+  ],
+  "sources": [
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0pkR7" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:1cP6D" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0wqe3" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:0L1tK" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:1TqEI" },
+    { "sourceId": "src.fide-laws", "locator": "E01, определение шаха и мата (пересказ, номер статьи не сверен)" }
+  ],
+  "provenanceId": "prov.chess.R05.L1",
+  "status": "approved"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "prov.chess.T06.L1",
+  "lessonId": "chess.T06.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.design-mockup",
+    "src.lichess-puzzles",
+    "src.fide-laws"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "design/screens/Puzzle.dc.html:146-151 (FEN по research/07 §5.5, проверен chess.js)"
+    },
+    {
+      "step": 2,
+      "from": "lichess:3Lr2z"
+    },
+    {
+      "step": 3,
+      "from": "lichess:2cGjV"
+    },
+    {
+      "step": 4,
+      "from": "lichess:4hxAK"
+    },
+    {
+      "step": 5,
+      "from": "lichess:1m8ps"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

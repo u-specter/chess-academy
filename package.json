@@ -13,7 +13,9 @@
     "licenses": "node scripts/check-licenses.mjs",
     "check": "npm run typecheck && npm test && npm run licenses",
     "build:chess-pack": "node scripts/build-chess-pack.mjs",
-    "build:draughts-pack": "tsx scripts/build-draughts-pack.ts"
+    "build:draughts-pack": "tsx scripts/build-draughts-pack.ts",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "verify:chess-pack": "node scripts/verify-chess-pack.mjs"
   },
   "dependencies": {
     "@fontsource/nunito": "^5.3.1",

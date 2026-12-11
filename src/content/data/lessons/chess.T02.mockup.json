@@ -1,0 +1,66 @@
+{
+  "id": "chess.T02.mockup",
+  "topic": "chess.T02",
+  "game": "chess",
+  "title": "Вилка конём (макет, на проверку)",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Смотрим на позицию",
+      "text": "Ход белых. Король чёрных стоит на e8, ладья на a8. Есть одно поле, с которого конь достаёт до обоих.",
+      "position": { "format": "fen", "value": "r3k3/p4ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" },
+      "marks": {},
+      "expected": [{ "line": ["d5c7"] }],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Ищем поле",
+      "text": "С поля c7 конь бьёт и e8, и a8. Чёрные это поле ничем не защищают.",
+      "position": { "format": "fen", "value": "r3k3/p4ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" },
+      "marks": { "c7": "go", "e8": "hit", "a8": "hit" },
+      "expected": [{ "line": ["d5c7"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "material", "side": "w", "atLeast": 5 }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Ход Кc7+",
+      "text": "Шах! Взять коня нечем, закрыться от коня нельзя. Королю придётся уйти.",
+      "position": { "format": "fen", "value": "r3k3/p1N2ppp/8/8/8/8/5PPP/6K1 b - - 0 1" },
+      "marks": { "d5": "go", "c7": "go", "e8": "hit", "a8": "hit" },
+      "expected": [],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Король уходит",
+      "text": "Например, на e7. Куда бы король ни пошёл, ладья на a8 остаётся под боем.",
+      "position": { "format": "fen", "value": "r7/p1N1kppp/8/8/8/8/5PPP/6K1 w - - 0 1" },
+      "marks": { "e8": "go", "e7": "go", "a8": "hit" },
+      "expected": [{ "line": ["c7a8"] }],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Конь берёт ладью",
+      "text": "Кxa8. Ладья выиграна одним приёмом. Правило: ищите поле, с которого конь нападает на две фигуры сразу.",
+      "position": { "format": "fen", "value": "N7/p3kppp/8/8/8/8/5PPP/6K1 b - - 0 1" },
+      "marks": { "c7": "go", "a8": "go" },
+      "expected": [],
+      "mistakes": [],
+      "claims": []
+    }
+  ],
+  "sources": [{ "sourceId": "src.design-mockup", "locator": "Lesson.dc.html:138-146" }],
+  "provenanceId": "prov.chess.T02.mockup",
+  "status": "draft"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "prov.chess.T02.L1",
+  "lessonId": "chess.T02.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.lichess-puzzles",
+    "src.design-mockup"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "lichess:01o70"
+    },
+    {
+      "step": 2,
+      "from": "lichess:0Yyzx"
+    },
+    {
+      "step": 3,
+      "from": "lichess:0o5t5"
+    },
+    {
+      "step": 4,
+      "from": "lichess:0bQAE"
+    },
+    {
+      "step": 5,
+      "from": "lichess:06Bzf"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Правило: ищите поле, с которого конь нападает на две фигуры сразу.",
+      "sourceId": "src.design-mockup",
+      "locator": "Lesson.dc.html:145"
+    }
+  ],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}
