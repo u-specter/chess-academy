@@ -11,6 +11,8 @@ export interface PlayedMove {
   readonly to: Square;
   readonly san: string;
   readonly ru: string;
+  /** Ход в UCI: 'e2e4', 'e7e8q'. */
+  readonly uci: string;
   readonly position: ChessPosition;
 }
 
@@ -73,10 +75,24 @@ export class ChessPosition {
     const game = this.game();
     try {
       const move = game.move({ from, to, promotion });
-      return { from, to, san: move.san, ru: sanToRu(move.san), position: new ChessPosition(game.fen()) };
+      const uci = `${from}${to}${move.promotion ?? ''}`;
+      return { from, to, san: move.san, ru: sanToRu(move.san), uci, position: new ChessPosition(game.fen()) };
     } catch {
       return null;
     }
+  }
+
+  /** Сделать ход в UCI ('e2e4', 'e7e8q'). null — нелегален. */
+  playUci(uci: string): PlayedMove | null {
+    const from = uci.slice(0, 2) as Square;
+    const to = uci.slice(2, 4) as Square;
+    const promo = uci.slice(4, 5);
+    return this.play(from, to, promo ? (promo as PromotionPiece) : undefined);
+  }
+
+  /** Номер хода из FEN (шестое поле). */
+  moveNumber(): number {
+    return this.game().moveNumber();
   }
 
   isCheck(): boolean {

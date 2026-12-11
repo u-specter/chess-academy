@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import BoardGrid from '../../board/BoardGrid.vue';
-import type { BoardMove, Mark } from '../../board/types';
+import type { BoardMove, Mark, Orientation } from '../../board/types';
 import { boardSize } from '../board';
 import type { IllegalReason, Move, Position } from '../types';
 import DraughtsPiece from './DraughtsPiece.vue';
@@ -19,9 +19,17 @@ import {
  * Шашечная доска 8×8 или 10×10. Взятие вводится по полям: после каждого промежуточного поля
  * шашка остаётся выбранной, взятые шашки видны «призраками» до конца хода (Минспорт 6.1.5.12; FMJD 4.11).
  */
-const props = withDefaults(defineProps<{ position: Position; label: string; interactive?: boolean }>(), {
-  interactive: true,
-});
+const props = withDefaults(
+  defineProps<{
+    position: Position;
+    label: string;
+    interactive?: boolean;
+    orientation?: Orientation;
+    /** Дополнительные отметки (подсказка, решение); «призраки» взятия поверх них. */
+    marks?: Partial<Record<string, Mark>>;
+  }>(),
+  { interactive: true, orientation: 'white', marks: () => ({}) },
+);
 
 const emit = defineEmits<{
   played: [move: Move];
@@ -42,9 +50,10 @@ watch(
 const n = computed(() => boardSize(props.position.variant));
 const pieces = computed(() => boardPieces(props.position, partial.value));
 const ghosts = computed(() => ghostSquares(props.position, partial.value));
-const marks = computed<Partial<Record<string, Mark>>>(() =>
-  Object.fromEntries(ghosts.value.map((s) => [s, 'hit' as const])),
-);
+const allMarks = computed<Partial<Record<string, Mark>>>(() => ({
+  ...props.marks,
+  ...Object.fromEntries(ghosts.value.map((s) => [s, 'hit' as const])),
+}));
 
 function targetsOf(square: string): string[] {
   return targetsFor(props.position, partial.value, square);
@@ -91,7 +100,8 @@ function piece(code: string, square: string): { code: string; ghost: boolean } {
     :pieces="pieces"
     :label="label"
     theme="draughts"
-    :marks="marks"
+    :marks="allMarks"
+    :orientation="orientation"
     :interactive="interactive"
     :targets-of="targetsOf"
     @move="onMove"

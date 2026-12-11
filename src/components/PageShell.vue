@@ -5,7 +5,11 @@ defineProps<{ title: string }>();
 
 <template>
   <main class="page">
-    <h1 class="page__title">{{ title }}</h1>
+    <div v-if="$slots.actions" class="page__head">
+      <h1 class="page__title">{{ title }}</h1>
+      <slot name="actions" />
+    </div>
+    <h1 v-else class="page__title">{{ title }}</h1>
     <slot />
   </main>
 </template>
@@ -20,6 +24,14 @@ defineProps<{ title: string }>();
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
 .page__title {

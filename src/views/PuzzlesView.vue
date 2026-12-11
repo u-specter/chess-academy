@@ -1,22 +1,181 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router';
+import { computed, onMounted } from 'vue';
 import PageShell from '../components/PageShell.vue';
 import EmptyState from '../components/EmptyState.vue';
+import ChessBoard from '../chess/ChessBoard.vue';
+import DraughtsBoard from '../draughts/ui/DraughtsBoard.vue';
+import type { Mark } from '../board/types';
+import { hintSquare, nextMoveSquares } from '../puzzles/runner';
+import type { GameId } from '../puzzles/types';
+import PuzzlePanel from './puzzles/PuzzlePanel.vue';
+import { usePuzzleSession } from './puzzles/usePuzzleSession';
+
+/** Экран «Задачи»: серия из реванша и новых задач по выбранной игре. Разметка — design/screens/Puzzle.dc.html. */
+const GAMES: readonly { id: GameId; label: string; board: string }[] = [
+  { id: 'chess', label: 'Шахматы', board: 'Шахматная доска с позицией задачи' },
+  { id: 'russian', label: 'Русские шашки', board: 'Доска 8 на 8 с позицией задачи' },
+  { id: 'international', label: 'Международные', board: 'Доска 10 на 10 с позицией задачи' },
+];
+
+const s = usePuzzleSession();
+const { game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished } = s;
+
+onMounted(() => void s.select('chess'));
+
+const boardLabel = computed(() => GAMES.find((g) => g.id === game.value)?.board ?? '');
+const orientation = computed(() => (run.value?.side === 'b' ? 'black' : 'white'));
+
+const counter = computed(() => {
+  const n = `Задача ${index.value + 1} из ${queue.value.length}`;
+  return item.value?.context === 'revanche' ? `Реванш · ${n}` : n;
+});
+
+/** Подсказка 2 — обвести фигуру; решение — показать ход ученика. */
+const marks = computed<Partial<Record<string, Mark>>>(() => {
+  const r = run.value;
+  if (!r) return {};
+  if (hintLevel.value === 3) return Object.fromEntries(nextMoveSquares(r).map((sq) => [sq, 'go' as const]));
+  const from = hintLevel.value === 2 ? hintSquare(r) : null;
+  return from ? { [from]: 'go' } : {};
+});
+
+const interactive = computed(() => !finished.value && !replying.value);
+
+const summary = computed(() => {
+  const clean = results.value.filter((o) => o === 'clean').length;
+  const failed = results.value.filter((o) => o === 'failed').length;
+  return { clean, failed, total: results.value.length };
+});
 </script>
 
 <template>
-  <PageShell title="Задачи">
+  <PageShell title="Задачи дня">
+    <template #actions>
+      <div class="tabs" role="group" aria-label="Игра">
+        <button
+          v-for="g in GAMES"
+          :key="g.id"
+          type="button"
+          class="tab-btn"
+          :aria-pressed="g.id === game"
+          @click="s.select(g.id)"
+        >
+          {{ g.label }}
+        </button>
+      </div>
+    </template>
+
+    <p v-if="status === 'loading'" class="muted" role="status">Загружаем задачи…</p>
+
+    <EmptyState v-else-if="status === 'error'" title="Задачи не открылись" :text="error" />
+
     <EmptyState
-      title="Задач пока нет"
-      text="Первый набор — шахматные задачи из открытой базы Lichess. А пока можно проверить доску."
+      v-else-if="status === 'empty'"
+      title="Задачи этой игры закончились"
+      text="Все задачи пакета уже решены, а реванш на сегодня пуст. Новые задачи появятся со следующим пакетом."
+    />
+
+    <EmptyState
+      v-else-if="status === 'finished'"
+      title="Серия пройдена"
+      :text="`Решено с первого раза: ${summary.clean} из ${summary.total}. В реванш ушло: ${summary.failed}.`"
     >
-      <RouterLink to="/board" class="btn btn--purple try">Проверить доску</RouterLink>
+      <button type="button" class="btn btn--green again" @click="s.select(game)">Ещё задачи</button>
     </EmptyState>
+
+    <div v-else-if="run" class="layout">
+      <div class="board-col">
+        <ChessBoard
+          v-if="run.game === 'chess'"
+          :position="run.position"
+          :orientation="orientation"
+          :marks="marks"
+          :interactive="interactive"
+          :label="boardLabel"
+          @played="s.onChessPlayed"
+        />
+        <DraughtsBoard
+          v-else
+          :position="run.position"
+          :orientation="orientation"
+          :marks="marks"
+          :interactive="interactive"
+          :label="boardLabel"
+          @played="s.onDraughtsPlayed"
+          @rejected="s.onRejected"
+        />
+      </div>
+
+      <PuzzlePanel
+        :run="run"
+        :counter="counter"
+        :revanche="item?.context === 'revanche'"
+        :hint-level="hintLevel"
+        :wrong-text="wrongText"
+        :rule-message="ruleMessage"
+        :replying="replying"
+        :recorded="recorded"
+        :finished="finished"
+        @hint="s.hint"
+        @solution="s.showSolution"
+        @next="s.next"
+      />
+    </div>
+    <p v-if="status === 'ready' && error" class="error" role="alert">{{ error }}</p>
   </PageShell>
 </template>
 
 <style scoped>
-.try {
+/* Вкладки игр и раскладка — из design/screens/Puzzle.dc.html */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-button);
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-weight: 900;
+  box-shadow: 0 var(--edge-tab) 0 var(--c-card-line);
+  cursor: pointer;
+}
+
+.tab-btn[aria-pressed='true'] {
+  background: var(--c-purple);
+  color: var(--c-purple-ink);
+  box-shadow: 0 var(--edge-tab) 0 var(--c-purple-edge);
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.board-col {
+  flex: 1 1 380px;
+  min-width: 0;
+  max-width: 540px;
+  padding-bottom: 8px;
+}
+
+.muted {
+  font-size: 16px;
+  color: var(--c-ink-2);
+}
+
+.again {
   margin-top: 16px;
+}
+
+.error {
+  margin: 0;
+  color: var(--c-coral-edge);
 }
 </style>

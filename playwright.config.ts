@@ -13,7 +13,15 @@ export default defineConfig({
     hasTouch: true,
     locale: 'ru-RU',
   },
-  projects: [{ name: 'chromium-phone', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }],
+  projects: [
+    { name: 'chromium-phone', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
+    // WebKit (движок Safari): задачи, реванш и IndexedDB — план M3 требует проверки в WebKit
+    {
+      name: 'webkit-phone',
+      testMatch: /puzzles\.spec\.ts/,
+      use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
+    },
+  ],
   webServer: {
     command: 'npm run build && npm run preview',
     url: 'http://localhost:4173/',

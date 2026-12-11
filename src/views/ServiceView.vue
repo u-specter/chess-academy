@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import PageShell from '../components/PageShell.vue';
+import ProgressTools from './service/ProgressTools.vue';
 import { isStandalone, readStorageStatus, requestPersist, type StorageStatus } from '../lib/storage';
 
 const status = ref<StorageStatus | null>(null);
@@ -65,6 +66,7 @@ onMounted(refresh);
         Защитить данные
       </button>
     </section>
+    <ProgressTools />
   </PageShell>
 </template>
 

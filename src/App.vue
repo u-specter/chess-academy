@@ -3,6 +3,13 @@ import { RouterView } from 'vue-router';
 import AppHeader from './components/AppHeader.vue';
 import TabBar from './components/TabBar.vue';
 import UpdateBanner from './components/UpdateBanner.vue';
+import { onMounted } from 'vue';
+import { refreshStats } from './lib/progress';
+
+// Если хранилище недоступно, в шапке остаются нули; саму ошибку показывает экран «Задачи».
+onMounted(() => {
+  refreshStats().catch(() => undefined);
+});
 </script>
 
 <template>

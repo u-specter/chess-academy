@@ -11,11 +11,15 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "licenses": "node scripts/check-licenses.mjs",
-    "check": "npm run typecheck && npm test && npm run licenses"
+    "check": "npm run typecheck && npm test && npm run licenses",
+    "build:chess-pack": "node scripts/build-chess-pack.mjs",
+    "build:draughts-pack": "tsx scripts/build-draughts-pack.ts"
   },
   "dependencies": {
     "@fontsource/nunito": "^5.3.1",
     "chess.js": "^1.4.0",
+    "idb": "8.0.4",
+    "ts-fsrs": "5.4.2",
     "vue": "^3.5.47",
     "vue-router": "^5.7.0",
     "workbox-window": "^7.4.1"
@@ -27,7 +31,9 @@
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.6.0",
     "draughts.js": "0.1.0",
+    "fake-indexeddb": "^6.2.9",
     "jsdom": "^29.1.1",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",

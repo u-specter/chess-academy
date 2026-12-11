@@ -27,7 +27,8 @@ test.describe('шапка и вкладки', () => {
     const tabbar = page.getByRole('navigation', { name: 'Разделы' });
     for (const label of SECTIONS.slice(1)) {
       await tabbar.getByRole('link', { name: label }).click();
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(label);
+      // Заголовок экрана начинается с названия вкладки («Задачи» → «Задачи дня», как в макете)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(`^${label}`));
       await expect(tabbar.getByRole('link', { name: label })).toHaveClass(/tab--active/);
       await noHorizontalScroll(page);
     }
