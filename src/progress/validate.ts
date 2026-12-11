@@ -1,5 +1,6 @@
 /** Проверка файла прогресса перед импортом: формат, версия и тип каждого поля. */
 import type { GameId } from '../puzzles/types';
+import { RATING_LIMITS } from './glicko2';
 import type { Attempt, ProgressFile, Rating, ReviewCard, StoredFsrsCard } from './types';
 
 const GAMES: readonly GameId[] = ['chess', 'russian', 'international'];
@@ -9,6 +10,10 @@ const STATUSES = ['active', 'cleared'] as const;
 const HINT_LEVELS = [0, 1, 2, 3] as const;
 const FSRS_STATES = [0, 1, 2, 3] as const;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+/** Предел ms, который ещё помещается в Date. */
+const MAX_TIME = 8.64e15;
+const FSRS_NEW = 0;
+const DIFFICULTY = { min: 1, max: 10 } as const;
 
 type Obj = Record<string, unknown>;
 
@@ -32,9 +37,16 @@ function nonNeg(v: unknown, path: string): number {
   const n = num(v, path);
   return n >= 0 ? n : fail(path, 'неотрицательное число');
 }
-function positive(v: unknown, path: string): number {
+function inRange(v: unknown, lo: number, hi: number, path: string): number {
   const n = num(v, path);
-  return n > 0 ? n : fail(path, 'положительное число');
+  return n >= lo && n <= hi ? n : fail(path, `число от ${lo} до ${hi}`);
+}
+function positiveUpTo(v: unknown, hi: number, path: string): number {
+  const n = num(v, path);
+  return n > 0 && n <= hi ? n : fail(path, `число больше 0 и не больше ${hi}`);
+}
+function time(v: unknown, path: string): number {
+  return inRange(v, -MAX_TIME, MAX_TIME, path);
 }
 function str(v: unknown, path: string): string {
   if (typeof v !== 'string' || v.length === 0) fail(path, 'непустая строка');
@@ -70,20 +82,34 @@ function parseAttempt(v: unknown, path: string): Attempt {
   };
 }
 
+/** У новой карточки (state New) stability и difficulty равны 0; у остальных — рабочие значения FSRS. */
+function checkMemory(card: StoredFsrsCard, path: string): StoredFsrsCard {
+  if (card.state === FSRS_NEW) return card;
+  if (card.stability <= 0) fail(`${path}.stability`, 'число больше 0');
+  inRange(card.difficulty, DIFFICULTY.min, DIFFICULTY.max, `${path}.difficulty`);
+  return card;
+}
+
 function parseFsrs(v: unknown, path: string): StoredFsrsCard {
   const o = obj(v, path);
+  const card = parseFsrsFields(o, path);
+  if (card.last_review !== null && card.last_review > card.due) fail(`${path}.last_review`, 'время не позже due');
+  return checkMemory(card, path);
+}
+
+function parseFsrsFields(o: Obj, path: string): StoredFsrsCard {
   const last = o.last_review;
   return {
-    due: num(o.due, `${path}.due`),
+    due: time(o.due, `${path}.due`),
     stability: nonNeg(o.stability, `${path}.stability`),
-    difficulty: nonNeg(o.difficulty, `${path}.difficulty`),
+    difficulty: inRange(o.difficulty, 0, DIFFICULTY.max, `${path}.difficulty`),
     elapsed_days: nonNeg(o.elapsed_days, `${path}.elapsed_days`),
     scheduled_days: nonNeg(o.scheduled_days, `${path}.scheduled_days`),
     learning_steps: nonNeg(o.learning_steps, `${path}.learning_steps`),
     reps: nonNeg(o.reps, `${path}.reps`),
     lapses: nonNeg(o.lapses, `${path}.lapses`),
     state: oneOf(o.state, FSRS_STATES, `${path}.state`),
-    last_review: last === null ? null : num(last, `${path}.last_review`),
+    last_review: last === null ? null : time(last, `${path}.last_review`),
   };
 }
 
@@ -120,7 +146,11 @@ function parseCard(v: unknown, path: string): ReviewCard {
 
 export function parseRating(v: unknown, path: string): Rating {
   const o = obj(v, path);
-  return { rating: num(o.rating, `${path}.rating`), rd: positive(o.rd, `${path}.rd`), vol: positive(o.vol, `${path}.vol`) };
+  return {
+    rating: num(o.rating, `${path}.rating`),
+    rd: positiveUpTo(o.rd, RATING_LIMITS.maxRd, `${path}.rd`),
+    vol: inRange(o.vol, RATING_LIMITS.minVol, RATING_LIMITS.maxVol, `${path}.vol`),
+  };
 }
 
 function parseRatings(v: unknown): ProgressFile['ratings'] {
@@ -135,6 +165,14 @@ function assertUnique<T>(items: readonly T[], key: (x: T) => unknown, path: stri
   if (new Set(keys).size !== keys.length) fail(path, 'без повторяющихся id');
 }
 
+/** Смесь попыток с id и без id может перезаписать попытки при импорте. */
+function assertIdsAllOrNone(attempts: readonly Attempt[]): void {
+  const withId = attempts.filter((a) => a.id !== undefined).length;
+  if (withId !== 0 && withId !== attempts.length) {
+    throw new Error('Файл прогресса не подходит: у одних попыток есть id, у других нет — нужно одно из двух.');
+  }
+}
+
 /** Разбирает неизвестные данные; при любой ошибке бросает Error с русским текстом. */
 export function parseProgressFile(data: unknown): ProgressFile {
   const o = obj(data, 'файл');
@@ -142,6 +180,7 @@ export function parseProgressFile(data: unknown): ProgressFile {
   if (o.version !== 1) throw new Error(`Версия файла прогресса ${String(o.version)} не поддерживается (нужна 1).`);
   const attempts = arr(o.attempts, 'attempts').map((a, i) => parseAttempt(a, `attempts[${i}]`));
   const cards = arr(o.cards, 'cards').map((c, i) => parseCard(c, `cards[${i}]`));
+  assertIdsAllOrNone(attempts);
   assertUnique(attempts, (a) => a.id, 'attempts');
   assertUnique(cards, (c) => c.id, 'cards');
   return {

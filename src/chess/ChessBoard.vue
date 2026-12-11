@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import BoardGrid from '../board/BoardGrid.vue';
 import type { BoardMove, Mark, Orientation, Square } from '../board/types';
 import type { ChessTheme } from '../board/themes';
@@ -26,6 +26,15 @@ const pending = ref<BoardMove | null>(null);
 const board = ref<InstanceType<typeof BoardGrid> | null>(null);
 
 const pieces = computed(() => props.position.pieces());
+
+// Новая позиция или доска стала неактивной (решение, ответ соперника) — снять выбор фигуры.
+watch(
+  () => [props.position, props.interactive] as const,
+  () => {
+    pending.value = null;
+    board.value?.clearSelection();
+  },
+);
 
 const allMarks = computed<Partial<Record<Square, Mark>>>(() => {
   const king = props.position.checkedKing();

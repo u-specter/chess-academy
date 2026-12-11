@@ -39,12 +39,19 @@ async function refresh(): Promise<void> {
   }
 }
 
+function clearNotes(): void {
+  message.value = '';
+  error.value = '';
+}
+
 async function shift(days: number): Promise<void> {
+  clearNotes();
   setClockOffset(days === 0 ? 0 : getClockOffset() + days);
   await refresh();
 }
 
 async function exportFile(): Promise<void> {
+  clearNotes();
   try {
     const store = await progressStore();
     const data = await store.exportFile();
@@ -65,6 +72,7 @@ async function importFile(event: Event): Promise<void> {
   const file = input.files?.[0];
   input.value = '';
   if (!file) return;
+  clearNotes();
   if (!window.confirm('Текущий прогресс будет заменён прогрессом из файла. Продолжить?')) return;
   try {
     const data: unknown = JSON.parse(await file.text());
@@ -187,6 +195,12 @@ onMounted(refresh);
 .file {
   position: relative;
   cursor: pointer;
+}
+
+/* Поле выбора файла спрятано — видимый фокус рисуем на подписи, как :focus-visible в base.css */
+.file:focus-within {
+  outline: 3px solid var(--c-purple);
+  outline-offset: 2px;
 }
 
 .ok {

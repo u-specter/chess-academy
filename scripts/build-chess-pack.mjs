@@ -54,6 +54,41 @@ const MOTIF_PRIORITY = [
   'sacrifice', 'advancedPawn', 'exposedKing', 'kingsideAttack', 'queensideAttack',
 ];
 
+/**
+ * Теги, которые засчитываются мотивом, только если они описывают ПЕРВЫЙ ход ученика (moves[1]).
+ * Иначе подсказка первого уровня («ищите рокировку», «ищите тихий ход») уведёт ученика
+ * в сторону от верного первого хода. Не подошёл — берётся следующий тег по списку.
+ */
+const FIRST_MOVE_CONDITIONS = {
+  enPassant: (m) => m.isEnPassant(),
+  underPromotion: (m) => m.isPromotion() && m.promotion !== 'q',
+  castling: (m) => m.isKingsideCastle() || m.isQueensideCastle(),
+  quietMove: (m) => !m.isCapture() && !m.isEnPassant() && !/[+#]/.test(m.san),
+};
+
+function toMove(uci) {
+  return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] };
+}
+
+/** Первый ход ученика (объект Move из chess.js) или null, если линия не играется. */
+function studentFirstMove(fen, moves) {
+  try {
+    const game = new Chess(fen);
+    game.move(toMove(moves[0]));
+    return game.move(toMove(moves[1]));
+  } catch {
+    return null;
+  }
+}
+
+/** Теги задачи из списка приоритета, по порядку; условные проверяются по первому ходу ученика. */
+function motifChain(row) {
+  const tags = MOTIF_PRIORITY.filter((m) => row.themes.includes(m));
+  if (!tags.some((m) => m in FIRST_MOVE_CONDITIONS)) return tags;
+  const first = studentFirstMove(row.fen, row.moves);
+  return tags.filter((m) => !(m in FIRST_MOVE_CONDITIONS) || (first !== null && FIRST_MOVE_CONDITIONS[m](first)));
+}
+
 /** Тег означает мат на последнем ходу: `mate`, `mateInN`, `…Mate`. */
 function isMateTag(tag) {
   return tag === 'mate' || /^mateIn\d$/.test(tag) || /Mate$/.test(tag);
@@ -120,9 +155,12 @@ function consumeLine(line, counts, reservoirs) {
   const failed = failedFilter(row);
   if (failed) { counts[failed] += 1; return; }
   counts.passed += 1;
-  const first = MOTIF_PRIORITY.find((m) => row.themes.includes(m));
-  if (!first) { counts.noMotif += 1; return; }
-  addToReservoir(reservoirs, `${first}|${bucketOf(row.rating)}`, { ...row, sortKey: hashKey(row.id) });
+  const chain = motifChain(row);
+  for (const tag of Object.keys(FIRST_MOVE_CONDITIONS)) {
+    if (row.themes.includes(tag) && !chain.includes(tag)) counts.notFirstMove[tag] = (counts.notFirstMove[tag] ?? 0) + 1;
+  }
+  if (chain.length === 0) { counts.noMotif += 1; return; }
+  addToReservoir(reservoirs, `${chain[0]}|${bucketOf(row.rating)}`, { ...row, chain, sortKey: hashKey(row.id) });
 }
 
 /** Читает дамп потоком через zstd; возвращает кандидатов из резервуаров и счётчики. */
@@ -135,6 +173,7 @@ async function readCandidates(zstPath) {
   child.stderr.on('data', (d) => process.stderr.write(d));
   const counts = {
     total: 0, popularity: 0, plays: 0, ratingDeviation: 0, rating: 0, length: 0, malformed: 0, passed: 0, noMotif: 0,
+    notFirstMove: {},
   };
   const reservoirs = new Map();
   let header = null;
@@ -151,15 +190,16 @@ async function readCandidates(zstPath) {
   return { candidates: [...reservoirs.values()].flat(), counts };
 }
 
-function motifOf(themes, allowed) {
-  return MOTIF_PRIORITY.find((m) => allowed.has(m) && themes.includes(m)) ?? null;
+/** Главный мотив: первый разрешённый тег из уже проверенной цепочки `chain`. */
+function motifOf(chain, allowed) {
+  return chain.find((m) => allowed.has(m)) ?? null;
 }
 
 /** Таблица «мотив → массив длиной в число корзин» с числом кандидатов. */
 function availability(candidates, allowed) {
   const table = new Map();
   for (const c of candidates) {
-    const motif = motifOf(c.themes, allowed);
+    const motif = motifOf(c.chain, allowed);
     if (!motif) continue;
     const row = table.get(motif) ?? new Array(BUCKET_WEIGHTS.length).fill(0);
     row[bucketOf(c.rating)] += 1;
@@ -185,7 +225,7 @@ function chooseMotifs(candidates) {
 function groupCells(candidates, allowed) {
   const cells = new Map();
   for (const c of candidates) {
-    const motif = motifOf(c.themes, allowed);
+    const motif = motifOf(c.chain, allowed);
     if (!motif) continue;
     const key = `${motif}|${bucketOf(c.rating)}`;
     if (!cells.has(key)) cells.set(key, []);
@@ -220,7 +260,7 @@ function validateLine(fen, moves, themes) {
   }
   for (const uci of moves) {
     try {
-      game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      game.move(toMove(uci));
     } catch {
       return 'illegal';
     }
@@ -283,6 +323,7 @@ function report(counts, candidates, result, json) {
     `Всего строк: ${counts.total}; отсеяно — популярность: ${counts.popularity}, решений: ${counts.plays}, ` +
       `RD: ${counts.ratingDeviation}, рейтинг: ${counts.rating}, длина: ${counts.length}, битых: ${counts.malformed}`,
     `Прошли фильтры: ${counts.passed}; без тактического тега: ${counts.noMotif}; в резервуарах: ${candidates.length}`,
+    `Условные теги не засчитаны (не первый ход ученика): ${JSON.stringify(counts.notFirstMove)}`,
     `Отбраковано chess.js: ${JSON.stringify(result.rejects)}; выброшено клеток: ${result.droppedCells.join(', ') || 'нет'}`,
     `Задач в пакете: ${result.picked.length}; размер ${json.length} Б, gzip ${gzipSync(json, { level: 9 }).length} Б`,
     `Мотивы (${ordered.length}): ${ordered.join(', ')}`,

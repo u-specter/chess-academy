@@ -39,8 +39,9 @@ const emit = defineEmits<{
 const board = ref<InstanceType<typeof BoardGrid> | null>(null);
 const partial = ref<PartialInput | null>(null);
 
+// Новая позиция или доска стала неактивной (решение посреди взятия) — бросить начатый ввод.
 watch(
-  () => props.position,
+  () => [props.position, props.interactive] as const,
   () => {
     partial.value = null;
     board.value?.clearSelection();

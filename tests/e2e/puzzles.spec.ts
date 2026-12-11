@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { Chess } from 'chess.js';
+import { algToSquare, parseFen, squareToAlg } from '../../src/draughts/index';
 
 /** Пакеты задач читаем прямо из репозитория: тест знает решения и играет их тапами. */
 interface PackItem {
@@ -101,13 +102,54 @@ test('ошибка уходит в реванш и возвращается на
   await expect(page.getByTestId('solved')).toContainText('+2');
 });
 
-test('русские шашки: задача из макета, обязательное взятие объясняется', async ({ page }) => {
+test('русские шашки: задача на обязательное взятие — объяснение правила и решение', async ({ page }) => {
+  // Рейтинг по русским шашкам 900 → задачи около 600, это упражнения «бить обязательно»
+  await page.goto('./#/service');
+  const file = {
+    format: 'chess-academy-progress', version: 1, exportedAt: Date.now(), attempts: [], cards: [], points: 0,
+    ratings: { russian: { rating: 900, rd: 350, vol: 0.06 } },
+  };
+  page.once('dialog', (d) => void d.accept());
+  await page.locator('input[type="file"]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  await expect(page.getByText('Прогресс загружен из файла.')).toBeVisible();
+
   await openPuzzles(page);
   await page.getByRole('button', { name: 'Русские шашки' }).click();
-  await expect(card(page)).toHaveAttribute('data-puzzle-id', /.+/);
+  await expect(card(page)).toHaveAttribute('data-puzzle-id', /^gen:russian:must-capture:/);
+  const id = (await card(page).getAttribute('data-puzzle-id'))!;
+  const item = RUSSIAN.get(id) as PackItem & { fen: string };
+  // Шашка, которая может только тихо ходить: тап по ней объясняет правило
+  const quiet = quietPiece(item.fen, item.solution![0]!);
+  await tap(page, quiet);
+  await expect(page.getByTestId('message')).toContainText('Бить обязательно');
   await solveCurrent(page, RUSSIAN);
   await expect(page.locator('[data-square]')).toHaveCount(64);
 });
+
+/** Белая шашка, у которой есть только ход без взятия (не та, что бьёт по решению). */
+function quietPiece(fen: string, solution: string): string {
+  const pos = parseFen('russian', fen);
+  const capturer = solution.split(/[-:]/)[0];
+  for (const [n, p] of pos.pieces) {
+    const sq = squareToAlg('russian', n);
+    if (p.color !== 'white' || sq === capturer) continue;
+    const free = legalMovesIgnoringCapture(pos, n);
+    if (free) return sq;
+  }
+  throw new Error(`В задаче ${fen} нет шашки с тихим ходом`);
+}
+
+/** Есть ли у шашки на поле n простой ход вперёд на пустое поле. */
+function legalMovesIgnoringCapture(pos: ReturnType<typeof parseFen>, n: number): boolean {
+  const sq = squareToAlg('russian', n);
+  const file = sq.charCodeAt(0);
+  const rank = Number(sq.slice(1));
+  return [-1, 1].some((df) => {
+    const f = String.fromCharCode(file + df);
+    if (f < 'a' || f > 'h' || rank + 1 > 8) return false;
+    return !pos.pieces.has(algToSquare('russian', `${f}${rank + 1}`));
+  });
+}
 
 test('неверный ход: «Не то», задача остаётся на доске и решается дальше', async ({ page }) => {
   await openPuzzles(page);

@@ -70,6 +70,9 @@
   --r-button: 16px;
   --r-menu: 14px;
   --r-tag: 10px;
+  /* Плашка «+10 очков» и карточки подсказки/решения — из Puzzle.dc.html */
+  --r-chip: 12px;
+  --r-note: 20px;
 
   /* Рамки */
   --line: 3px;

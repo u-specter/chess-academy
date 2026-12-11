@@ -67,6 +67,9 @@ onMounted(refresh);
       </button>
     </section>
     <ProgressTools />
+    <p class="licenses">
+      <a href="./LICENSES.txt" target="_blank" rel="noopener">Лицензии и источники</a>
+    </p>
   </PageShell>
 </template>
 
@@ -96,6 +99,10 @@ onMounted(refresh);
   margin: 0;
   font-weight: 900;
   text-align: right;
+}
+
+.licenses {
+  margin: 0;
 }
 
 .error {

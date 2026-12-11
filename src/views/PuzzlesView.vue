@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import PageShell from '../components/PageShell.vue';
 import EmptyState from '../components/EmptyState.vue';
 import ChessBoard from '../chess/ChessBoard.vue';
@@ -18,7 +18,7 @@ const GAMES: readonly { id: GameId; label: string; board: string }[] = [
 ];
 
 const s = usePuzzleSession();
-const { game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished } = s;
+const { game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished, busy } = s;
 
 onMounted(() => void s.select('chess'));
 
@@ -37,6 +37,14 @@ const marks = computed<Partial<Record<string, Mark>>>(() => {
   if (hintLevel.value === 3) return Object.fromEntries(nextMoveSquares(r).map((sq) => [sq, 'go' as const]));
   const from = hintLevel.value === 2 ? hintSquare(r) : null;
   return from ? { [from]: 'go' } : {};
+});
+
+// Серия закончилась или началась новая — фокус на итог или на условие, чтобы он не терялся на <body>.
+const summaryEl = ref<HTMLElement | null>(null);
+watch(status, async (now, before) => {
+  await nextTick();
+  if (now === 'finished') summaryEl.value?.focus();
+  else if (now === 'ready' && before === 'loading') document.querySelector<HTMLElement>('[data-testid="task"]')?.focus({ preventScroll: true });
 });
 
 const interactive = computed(() => !finished.value && !replying.value);
@@ -75,13 +83,14 @@ const summary = computed(() => {
       text="Все задачи пакета уже решены, а реванш на сегодня пуст. Новые задачи появятся со следующим пакетом."
     />
 
-    <EmptyState
-      v-else-if="status === 'finished'"
-      title="Серия пройдена"
-      :text="`Решено с первого раза: ${summary.clean} из ${summary.total}. В реванш ушло: ${summary.failed}.`"
-    >
-      <button type="button" class="btn btn--green again" @click="s.select(game)">Ещё задачи</button>
-    </EmptyState>
+    <div v-else-if="status === 'finished'" ref="summaryEl" tabindex="-1" role="status" class="summary">
+      <EmptyState
+        title="Серия пройдена"
+        :text="`Решено с первого раза: ${summary.clean} из ${summary.total}. В реванш ушло: ${summary.failed}.`"
+      >
+        <button type="button" class="btn btn--green again" @click="s.select(game)">Ещё задачи</button>
+      </EmptyState>
+    </div>
 
     <div v-else-if="run" class="layout">
       <div class="board-col">
@@ -116,6 +125,7 @@ const summary = computed(() => {
         :replying="replying"
         :recorded="recorded"
         :finished="finished"
+        :busy="busy"
         @hint="s.hint"
         @solution="s.showSolution"
         @next="s.next"
@@ -168,6 +178,10 @@ const summary = computed(() => {
 .muted {
   font-size: 16px;
   color: var(--c-ink-2);
+}
+
+.summary:focus {
+  outline: none;
 }
 
 .again {

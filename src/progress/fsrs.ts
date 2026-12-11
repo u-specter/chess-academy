@@ -1,6 +1,9 @@
 /** Обёртка над ts-fsrs 5.4.2: хранимая карточка (ms) ↔ Card (Date), оценка по итогу задачи. */
 import { createEmptyCard, fsrs, generatorParameters, Rating as FsrsRating, type Card, type Grade } from 'ts-fsrs';
+import { addDays, dayKey, dayStart } from './clock';
 import type { Outcome, StoredFsrsCard } from './types';
+
+const MS_PER_DAY = 86_400_000;
 
 // В 5.4.2 работает только snake_case-ключ (research/09 §1): без коротких шагов доучивания.
 const scheduler = fsrs(generatorParameters({ enable_short_term: false, enable_fuzz: false }));
@@ -41,9 +44,17 @@ export function newFsrsCard(now: Date): StoredFsrsCard {
   return toStored(createEmptyCard(now));
 }
 
-/** Оценка FSRS; срок никогда не раньше начала следующего локального дня. */
+/**
+ * Срок FSRS в целых календарных днях: локальная полночь через max(1, round(интервал / сутки)) дней.
+ * Так переход на летнее/зимнее время не сдвигает срок на день вперёд или назад.
+ */
+function calendarDue(due: number, now: Date): number {
+  const days = Math.max(1, Math.round((due - now.getTime()) / MS_PER_DAY));
+  return dayStart(addDays(dayKey(now), days)).getTime();
+}
+
+/** Оценка FSRS; срок — полночь, не раньше начала следующего локального дня. */
 export function reviewFsrs(card: StoredFsrsCard, outcome: Outcome, now: Date): StoredFsrsCard {
   const next = toStored(scheduler.next(fromStored(card), now, GRADE[outcome]).card);
-  const earliest = startOfNextDay(now).getTime();
-  return next.due >= earliest ? next : { ...next, due: earliest };
+  return { ...next, due: calendarDue(next.due, now) };
 }

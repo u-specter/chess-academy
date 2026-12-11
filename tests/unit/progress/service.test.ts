@@ -175,6 +175,29 @@ describe('buildQueue', () => {
     expect(q1).toHaveLength(10);
   });
 
+  it('лимит 10 реваншей — на день: после 10 сегодняшних реваншей новых в очереди нет', async () => {
+    const s = await freshStore();
+    const many = Array.from({ length: 14 }, (_, i) => chess(`f${String(i).padStart(2, '0')}`, 1000 + i * 10, i % 2 ? 'fork' : 'pin'));
+    for (const p of many) await solve(s, daily(p), 'failed', at(1, 12));
+    const first = await buildQueue(s, many, 'chess', at(2, 9), 10);
+    expect(first.filter((i) => i.context === 'revanche')).toHaveLength(10);
+    for (const item of first) await solve(s, item, 'failed', at(2, 10));
+    const second = await buildQueue(s, many, 'chess', at(2, 11), 10);
+    expect(second.filter((i) => i.context === 'revanche')).toEqual([]);
+    const tomorrow = await buildQueue(s, many, 'chess', at(3, 9), 10);
+    expect(tomorrow.filter((i) => i.context === 'revanche')).toHaveLength(10);
+  });
+
+  it('частично сделанные сегодня реванши уменьшают остаток лимита', async () => {
+    const s = await freshStore();
+    const many = Array.from({ length: 14 }, (_, i) => chess(`g${String(i).padStart(2, '0')}`, 1000 + i * 10, 'fork'));
+    for (const p of many) await solve(s, daily(p), 'failed', at(1, 12));
+    const first = await buildQueue(s, many, 'chess', at(2, 9), 10);
+    for (const item of first.slice(0, 4)) await solve(s, item, 'clean', at(2, 10));
+    const second = await buildQueue(s, many, 'chess', at(2, 11), 10);
+    expect(second.filter((i) => i.context === 'revanche')).toHaveLength(6);
+  });
+
   it('карточка без задачи в пуле не занимает место реванша', async () => {
     const s = await freshStore();
     const gone = chess('gone', 1200, 'pin');

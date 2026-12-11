@@ -111,7 +111,7 @@ const showSolution = defineModel<boolean>('solution', { default: false });
 .note {
   padding: 16px 20px;
   border: var(--line) solid;
-  border-radius: 20px;
+  border-radius: var(--r-note);
 }
 
 .note__head {

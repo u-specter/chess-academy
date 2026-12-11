@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import raw from '../../../src/puzzles/data/chess.json?raw';
 import { CHESS_MOTIFS } from '../../../src/puzzles/motifs-chess';
@@ -34,6 +34,25 @@ function replay(p: ChessPuzzle): Chess | string {
   }
   return game;
 }
+
+/** Первый ход ученика (moves[1]) и позиция после него. */
+function firstStudentMove(p: ChessPuzzle): { move: Move; after: Chess } {
+  const game = new Chess(p.fen);
+  for (const uci of p.moves.slice(0, 1)) {
+    game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+  }
+  const uci = p.moves[1] ?? '';
+  const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+  return { move, after: game };
+}
+
+/** Условие мотива на первом ходе ученика: подсказка первого уровня не должна уводить в сторону. */
+const FIRST_MOVE_RULES: Readonly<Record<string, (move: Move, after: Chess) => boolean>> = {
+  enPassant: (m) => m.isEnPassant(),
+  underPromotion: (m) => m.isPromotion() && m.promotion !== 'q',
+  castling: (m) => m.isKingsideCastle() || m.isQueensideCastle(),
+  quietMove: (m, after) => !m.isCapture() && !m.isEnPassant() && !after.inCheck(),
+};
 
 describe('пакет шахматных задач Lichess', () => {
   it('около 1500 задач', () => {
@@ -77,6 +96,17 @@ describe('пакет шахматных задач Lichess', () => {
       else if (p.themes.some(isMateTag) && !result.isCheckmate()) errors.push(`${p.id}: нет мата`);
     }
     expect(errors).toEqual([]);
+  });
+
+  it.each(Object.keys(FIRST_MOVE_RULES))('мотив %s — это первый ход ученика', (motif) => {
+    const puzzles = PACK.filter((p) => p.motif === motif);
+    const rule = FIRST_MOVE_RULES[motif];
+    expect(rule).toBeDefined();
+    const wrong = puzzles.filter((p) => {
+      const { move, after } = firstStudentMove(p);
+      return !rule?.(move, after);
+    });
+    expect(wrong.map((p) => p.id)).toEqual([]);
   });
 
   it('в каждой непустой клетке «мотив × корзина 200» не меньше трёх задач', () => {

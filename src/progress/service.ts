@@ -27,7 +27,8 @@ export interface ResultSummary {
   readonly rated: boolean;
 }
 
-const MAX_REVANCHES = 10;
+/** Не больше 10 реваншей в день на игру (research/06 §4.1, п. 5). */
+const MAX_REVANCHES_PER_DAY = 10;
 /** RD задачи для Glicko-2: у Lichess рейтинг задач точнее, у шашечных — оценка вручную. */
 const PUZZLE_RD: Readonly<Record<GameId, number>> = { chess: 80, russian: 100, international: 100 };
 
@@ -45,7 +46,7 @@ function revancheItems(cards: readonly ReviewCard[], pool: readonly Puzzle[], se
   ).items;
 }
 
-/** Сначала просроченные реванши этой игры (не больше 10), затем новые задачи около «рейтинг − 300»; size — длина всей очереди. */
+/** Сначала просроченные реванши этой игры (не больше 10 за день), затем новые задачи около «рейтинг − 300»; size — длина всей очереди. */
 export async function buildQueue(
   store: ProgressStore,
   pool: readonly Puzzle[],
@@ -56,9 +57,12 @@ export async function buildQueue(
   const [attempts, cards, rating] = await Promise.all([store.attempts(game), store.cards(game), store.rating(game)]);
   const gamePool = pool.filter((p) => p.game === game);
   const seen = new Set(attempts.map((a) => a.puzzleId));
+  const today = dayKey(now);
+  const doneToday = attempts.filter((a) => a.context === 'revanche' && a.day === today).length;
+  const revancheCap = Math.min(Math.max(0, MAX_REVANCHES_PER_DAY - doneToday), size);
   // Сначала подбираем задачи всем просроченным: карточка, чьей задачи нет в пуле, не занимает место.
   const due = dueCards(cards, now, cards.length);
-  const revanches = revancheItems(due, gamePool, seen).slice(0, Math.min(MAX_REVANCHES, size));
+  const revanches = revancheItems(due, gamePool, seen).slice(0, revancheCap);
   const taken = new Set([...seen, ...revanches.map((i) => i.puzzle.id)]);
   const fresh = pickNew(gamePool, rating.rating, taken, Math.max(0, size - revanches.length));
   return [...revanches, ...fresh.map((puzzle): QueueItem => ({ puzzle, context: 'daily' }))];

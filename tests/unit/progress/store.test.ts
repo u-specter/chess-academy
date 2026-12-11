@@ -163,6 +163,23 @@ describe('ProgressStore: экспорт и импорт', () => {
     expect(new Set(ids).size).toBe(3);
   });
 
+  it('импорт попыток без id выдаёт новые id и не теряет ни одной', async () => {
+    const s = await freshStore();
+    await seed(s);
+    const file = await s.exportFile();
+    const noIds = { ...file, attempts: file.attempts.map(({ id: _id, ...rest }) => rest) };
+    await s.importFile(noIds);
+    expect(await s.attempts()).toHaveLength(2);
+  });
+
+  it('новая карточка (state New, difficulty 0) проходит проверку', async () => {
+    const s = await freshStore();
+    const file = await s.exportFile();
+    const fresh = { ...card(), fsrs: { ...card().fsrs, state: 0, difficulty: 0, stability: 0, reps: 0, last_review: null } };
+    await s.importFile({ ...file, cards: [fresh] });
+    expect(await s.cards()).toHaveLength(1);
+  });
+
   it('успешный импорт заменяет весь прогресс', async () => {
     const source = await freshStore();
     await source.addAttempt(attempt({ puzzleId: 'only' }));
@@ -195,6 +212,12 @@ describe('ProgressStore: экспорт и импорт', () => {
   const arr = (f: Record<string, unknown>, key: string) => f[key] as Record<string, unknown>[];
   const first = (f: Record<string, unknown>, key: string) => arr(f, key)[0] as Record<string, unknown>;
 
+  const fsrsOf = (f: Record<string, unknown>) => first(f, 'cards').fsrs as Record<string, unknown>;
+  const withFsrs = (f: Record<string, unknown>, patch: Record<string, unknown>) => ({
+    ...f,
+    cards: [{ ...first(f, 'cards'), fsrs: { ...fsrsOf(f), ...patch } }],
+  });
+
   const cases: [string, (f: Record<string, unknown>) => unknown][] = [
     ['не объект', () => 'привет'],
     ['null', () => null],
@@ -226,6 +249,17 @@ describe('ProgressStore: экспорт и импорт', () => {
     ['рейтинг неизвестной игры', (f) => ({ ...f, ratings: { go: { rating: 1500, rd: 350, vol: 0.06 } } })],
     ['рейтинг с rd = 0', (f) => ({ ...f, ratings: { chess: { rating: 1500, rd: 0, vol: 0.06 } } })],
     ['ratings массив', (f) => ({ ...f, ratings: [] })],
+    ['рейтинг с rd > 350', (f) => ({ ...f, ratings: { chess: { rating: 1500, rd: 351, vol: 0.06 } } })],
+    ['рейтинг с vol слишком мал', (f) => ({ ...f, ratings: { chess: { rating: 1500, rd: 300, vol: 1e-6 } } })],
+    ['рейтинг с vol > 1', (f) => ({ ...f, ratings: { chess: { rating: 1500, rd: 300, vol: 2 } } })],
+    ['fsrs.due за пределами Date', (f) => withFsrs(f, { due: 9e15 })],
+    ['fsrs.last_review за пределами Date', (f) => withFsrs(f, { last_review: -9e15 })],
+    ['fsrs.last_review позже due', (f) => withFsrs(f, { last_review: (fsrsOf(f).due as number) + 1 })],
+    ['fsrs.difficulty 0 у повторяемой', (f) => withFsrs(f, { difficulty: 0 })],
+    ['fsrs.difficulty 11', (f) => withFsrs(f, { difficulty: 11 })],
+    ['fsrs.stability 0 у повторяемой', (f) => withFsrs(f, { stability: 0 })],
+    ['fsrs.stability отрицательная', (f) => withFsrs(f, { stability: -1 })],
+    ['попытки с id и без id вперемешку', (f) => ({ ...f, attempts: [first(f, 'attempts'), { ...arr(f, 'attempts')[1], id: undefined }] })],
   ];
 
   it.each(cases)('отвергает: %s — и ничего не меняет', async (_name, mutate) => {

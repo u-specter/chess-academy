@@ -30,6 +30,31 @@ describe('Glicko-2', () => {
     expect(result.rd).toBeGreaterThan(200);
   });
 
+  it('без партий RD не превышает 350', () => {
+    expect(updateRating(DEFAULT_RATING, []).rd).toBe(350);
+    expect(updateRating({ rating: 1500, rd: 349.9, vol: 0.06 }, []).rd).toBeLessThanOrEqual(350);
+  });
+
+  it('результат всегда в допустимых границах: rd (0, 350], vol [1e-4, 1]', () => {
+    const extremes = [
+      { rating: 1500, rd: 30, vol: 1e-4 },
+      { rating: 1500, rd: 350, vol: 1 },
+      { rating: 3000, rd: 1, vol: 1e-4 },
+    ];
+    for (const player of extremes) {
+      for (const score of [0, 0.5, 1] as const) {
+        for (let i = 0, r = player; i < 30; i += 1) {
+          r = updateRating(r, [{ rating: 800, rd: 30, score }]);
+          expect(Number.isFinite(r.rating)).toBe(true);
+          expect(r.rd).toBeGreaterThan(0);
+          expect(r.rd).toBeLessThanOrEqual(350);
+          expect(r.vol).toBeGreaterThanOrEqual(1e-4);
+          expect(r.vol).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+  });
+
   it('победа над сильным соперником поднимает рейтинг, поражение от слабого — опускает', () => {
     const up = updateRating(DEFAULT_RATING, [{ rating: 1700, rd: 80, score: 1 }]);
     const down = updateRating(DEFAULT_RATING, [{ rating: 1300, rd: 80, score: 0 }]);

@@ -1,4 +1,4 @@
-import { computed, onUnmounted, ref, shallowRef } from 'vue';
+import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import type { PlayedMove } from '../../chess/position';
 import type { IllegalReason, Move } from '../../draughts/types';
 import { reasonText } from '../../draughts/ui/reasons';
@@ -23,7 +23,15 @@ export interface Recorded {
   readonly cleared: boolean;
 }
 
-/** Серия задач одной игры: очередь (реванш + новые), ход решения, подсказки, запись результата. */
+/**
+ * Серия задач одной игры: очередь (реванш + новые), ход решения, подсказки, запись результата.
+ *
+ * Правила записи (06 §4.1, §4.5):
+ * - неверный ход или открытое решение — провал, он записывается сразу, чтобы его не потерять при уходе;
+ * - подсказка без решения записывается провалом, когда ученик уходит с задачи (следующая, другая игра,
+ *   другой экран, приложение свёрнуто);
+ * - каждая задача записывается один раз; записи идут строго по очереди.
+ */
 export function usePuzzleSession() {
   const game = ref<GameId>('chess');
   const status = ref<SessionStatus>('loading');
@@ -38,6 +46,13 @@ export function usePuzzleSession() {
   const replying = ref(false);
   const recorded = shallowRef<Recorded | null>(null);
   const results = ref<Outcome[]>([]);
+  const busy = ref(false);
+
+  /** Номер текущей задачи в сессии: защищает от ответов, пришедших после ухода с задачи. */
+  let seq = 0;
+  const recordedSeqs = new Set<number>();
+  let writes: Promise<void> = Promise.resolve();
+  let request = 0;
   let startedAt = Date.now();
   let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -47,6 +62,7 @@ export function usePuzzleSession() {
 
   function startItem(): void {
     stopTimer();
+    seq += 1;
     const current = item.value;
     run.value = current ? startRun(current.puzzle) : null;
     hintLevel.value = 0;
@@ -55,21 +71,28 @@ export function usePuzzleSession() {
     ruleMessage.value = '';
     replying.value = false;
     recorded.value = null;
+    error.value = '';
     startedAt = Date.now();
   }
 
   async function select(next: GameId): Promise<void> {
+    abandon();
+    const id = ++request;
     game.value = next;
     status.value = 'loading';
+    error.value = '';
     try {
       const [store, pack] = await Promise.all([progressStore(), loadPack(next)]);
-      if (game.value !== next) return;
-      queue.value = await buildQueue(store, pack, next, now(), QUEUE_SIZE);
+      await writes;
+      const built = await buildQueue(store, pack, next, now(), QUEUE_SIZE);
+      if (id !== request) return;
+      queue.value = built;
       index.value = 0;
       results.value = [];
-      status.value = queue.value.length ? 'ready' : 'empty';
+      status.value = built.length ? 'ready' : 'empty';
       startItem();
     } catch (e) {
+      if (id !== request) return;
       error.value = e instanceof Error ? e.message : String(e);
       status.value = 'error';
     }
@@ -80,31 +103,35 @@ export function usePuzzleSession() {
     if (result.kind === 'wrong') {
       wrongText.value = result.text;
       hadWrong.value = true;
+      record('failed');
       return;
     }
     wrongText.value = '';
     run.value = result.run;
-    if (result.run.done) void finish();
+    if (result.run.done) record(outcomeNow());
     else if (result.reply) scheduleReply();
   }
 
   function scheduleReply(): void {
     replying.value = true;
-    timer = setTimeout(() => {
-      timer = null;
-      replying.value = false;
-      if (run.value) run.value = applyReply(run.value);
-    }, REPLY_DELAY_MS);
+    timer = setTimeout(applyPendingReply, REPLY_DELAY_MS);
+  }
+
+  function applyPendingReply(): void {
+    stopTimer();
+    if (!replying.value) return;
+    replying.value = false;
+    if (run.value) run.value = applyReply(run.value);
   }
 
   function onChessPlayed(move: PlayedMove): void {
     const r = run.value;
-    if (r?.game === 'chess' && !finished.value) onUser(playChess(r, move));
+    if (r?.game === 'chess' && !finished.value && !replying.value) onUser(playChess(r, move));
   }
 
   function onDraughtsPlayed(move: Move): void {
     const r = run.value;
-    if (r && r.game !== 'chess' && !finished.value) onUser(playDraughts(r, move));
+    if (r && r.game !== 'chess' && !finished.value && !replying.value) onUser(playDraughts(r, move));
   }
 
   function onRejected(reason: IllegalReason | 'ambiguous'): void {
@@ -113,16 +140,16 @@ export function usePuzzleSession() {
   }
 
   function hint(): void {
-    if (finished.value) return;
+    if (finished.value || replying.value) return;
     hintLevel.value = hintLevel.value === 0 ? 1 : 2;
   }
 
   function showSolution(): void {
     if (finished.value) return;
-    stopTimer();
-    replying.value = false;
+    // Ответ соперника, который ещё не показан, сначала доигрываем — решение начинается с хода ученика.
+    applyPendingReply();
     hintLevel.value = 3;
-    void finish();
+    record('failed');
   }
 
   function outcomeNow(): Outcome {
@@ -130,31 +157,49 @@ export function usePuzzleSession() {
     return hintLevel.value > 0 ? 'hinted' : 'clean';
   }
 
-  async function finish(outcome: Outcome = outcomeNow()): Promise<void> {
+  /** Записать итог текущей задачи (один раз). Записи выстраиваются в очередь. */
+  function record(outcome: Outcome): void {
     const current = item.value;
-    if (!current || recorded.value) return;
+    const mine = seq;
+    if (!current || recordedSeqs.has(mine)) return;
+    recordedSeqs.add(mine);
     recorded.value = { outcome, points: 0, cleared: false };
     results.value = [...results.value, outcome];
-    try {
-      const store = await progressStore();
-      const r = await recordResult(store, { item: current, outcome, hintLevel: hintLevel.value, durationMs: Date.now() - startedAt }, now());
-      recorded.value = { outcome, points: r.points, cleared: r.cleared };
-      await refreshStats();
-    } catch (e) {
-      error.value = `Не удалось сохранить результат: ${e instanceof Error ? e.message : String(e)}`;
-    }
+    const input = { item: current, outcome, hintLevel: hintLevel.value, durationMs: Date.now() - startedAt };
+    writes = writes.then(async () => {
+      try {
+        const store = await progressStore();
+        const r = await recordResult(store, input, now());
+        if (mine === seq) recorded.value = { outcome, points: r.points, cleared: r.cleared };
+        await refreshStats();
+      } catch (e) {
+        if (mine === seq) error.value = `Не удалось сохранить результат: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    });
+  }
+
+  /** Уход с задачи: открытая подсказка без решения — провал (06 §4.5). */
+  function abandon(): void {
+    if (run.value && !recordedSeqs.has(seq) && hintLevel.value > 0) record('failed');
   }
 
   async function next(): Promise<void> {
-    // Ушли, ошибившись или открыв подсказку, — задача считается нерешённой и уходит в реванш.
-    if (!recorded.value && (hadWrong.value || hintLevel.value > 0)) await finish('failed');
-    if (index.value + 1 >= queue.value.length) {
-      stopTimer();
-      status.value = 'finished';
-      return;
+    if (busy.value) return;
+    busy.value = true;
+    try {
+      abandon();
+      const target = index.value + 1;
+      if (target >= queue.value.length) {
+        stopTimer();
+        await writes;
+        status.value = 'finished';
+        return;
+      }
+      index.value = target;
+      startItem();
+    } finally {
+      busy.value = false;
     }
-    index.value += 1;
-    startItem();
   }
 
   function stopTimer(): void {
@@ -162,10 +207,21 @@ export function usePuzzleSession() {
     timer = null;
   }
 
-  onUnmounted(stopTimer);
+  function onHidden(): void {
+    if (document.visibilityState === 'hidden') abandon();
+  }
+
+  onMounted(() => document.addEventListener('visibilitychange', onHidden));
+  onUnmounted(() => {
+    document.removeEventListener('visibilitychange', onHidden);
+    abandon();
+    stopTimer();
+  });
 
   return {
-    game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results,
+    game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, busy,
     finished, solutionShown, select, next, hint, showSolution, onChessPlayed, onDraughtsPlayed, onRejected,
+    /** Для тестов: дождаться окончания всех записей. */
+    settled: (): Promise<void> => writes,
   };
 }

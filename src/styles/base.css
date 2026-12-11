@@ -99,3 +99,16 @@ button {
   color: var(--c-yellow-ink);
   box-shadow: 0 var(--edge-button) 0 var(--c-yellow-edge);
 }
+
+/* Текст только для экранного диктора */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

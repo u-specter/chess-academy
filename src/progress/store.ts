@@ -100,7 +100,8 @@ async function clearAll(tx: WriteTx): Promise<void> {
 
 async function replaceAll(tx: WriteTx, file: ProgressFile): Promise<void> {
   await clearAll(tx);
-  for (const a of file.attempts) await tx.objectStore('attempts').put(attemptValue(a));
+  // add, а не put: совпадение ключей прерывает транзакцию, а не перезаписывает попытку.
+  for (const a of file.attempts) await tx.objectStore('attempts').add(attemptValue(a));
   for (const c of file.cards) await tx.objectStore('cards').put(c);
   for (const [game, r] of Object.entries(file.ratings) as [GameId, Rating][]) {
     await tx.objectStore('ratings').put(r, game);

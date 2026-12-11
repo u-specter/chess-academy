@@ -3,6 +3,9 @@ import type { Rating } from './types';
 
 export const DEFAULT_RATING: Rating = { rating: 1500, rd: 350, vol: 0.06 };
 
+/** Допустимые границы: RD не больше стартового, волатильность в разумных пределах. Их же проверяет импорт. */
+export const RATING_LIMITS = { maxRd: 350, minVol: 1e-4, maxVol: 1 } as const;
+
 export interface GameResult {
   readonly rating: number;
   readonly rd: number;
@@ -56,7 +59,22 @@ function newVolatility(phi: number, sigma: number, delta: number, v: number): nu
   return Math.exp(lo / 2);
 }
 
+const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
+
+/** Ограничивает результат, чтобы допустимый рейтинг никогда не давал недопустимый. */
+function bounded(r: Rating): Rating {
+  return {
+    rating: r.rating,
+    rd: Math.min(RATING_LIMITS.maxRd, r.rd),
+    vol: clamp(r.vol, RATING_LIMITS.minVol, RATING_LIMITS.maxVol),
+  };
+}
+
 export function updateRating(player: Rating, games: readonly GameResult[]): Rating {
+  return bounded(rawUpdate(player, games));
+}
+
+function rawUpdate(player: Rating, games: readonly GameResult[]): Rating {
   const mu = (player.rating - 1500) / SCALE;
   const phi = player.rd / SCALE;
   if (games.length === 0) {
