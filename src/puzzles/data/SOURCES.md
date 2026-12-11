@@ -25,13 +25,13 @@
 4. `600 ≤ Rating < 2200` (1 644 594).
 5. Не больше 4 ходов ученика: `Moves` ≤ 8 полуходов (1 620 027).
 
-Прошли фильтры: 1 620 027. Из них без тактического тега из списка приоритета — 403 099 (не берутся).
+Прошли фильтры: 1 620 027. Из них без тактического тега из списка приоритета — 403 380 (не берутся).
 
 ### Главный мотив
 
 Первый тег задачи из списка приоритета (`MOTIF_PRIORITY` в сборщике): известные матовые картины (`smotheredMate`, `backRankMate`, `anastasiaMate`, `arabianMate`, `bodenMate`, `epauletteMate`, `hookMate`, `dovetailMate`, `doubleBishopMate`) → `mateIn1` → особые ходы (`enPassant`, `underPromotion`, `castling`) → узкие приёмы (`doubleCheck`, `discoveredCheck`, `discoveredAttack`, `interference`, `clearance`, `xRayAttack`, `skewer`, `deflection`, `attraction`, `capturingDefender`, `intermezzo`) → широкие (`fork`, `pin`, `trappedPiece`, `promotion`, `zugzwang`, `quietMove`, `defensiveMove`, `attackingF2F7`, `hangingPiece`) → `mateIn2`, `mateIn3`, `mateIn4` → `sacrifice`, `advancedPawn`, `exposedKing`, `kingsideAttack`, `queensideAttack`.
 
-Теги `enPassant`, `underPromotion`, `castling` и `quietMove` засчитываются, только если описывают **первый ход ученика** (`moves[1]`, проверка в chess.js): взятие на проходе; превращение не в ферзя; рокировка; ход без взятия и без шаха. Иначе подсказка первого уровня увела бы ученика от верного хода, и задача получает следующий тег по списку. На этой выгрузке так не засчитано: `quietMove` 10 808, `enPassant` 1 494, `castling` 258, `underPromotion` 202.
+Теги `enPassant`, `underPromotion`, `castling`, `quietMove`, `doubleCheck` и `discoveredCheck` засчитываются, только если описывают **первый ход ученика** (`moves[1]`, проверка в chess.js): взятие на проходе; превращение не в ферзя; рокировка; ход без взятия и без шаха; после хода шах дают не меньше двух фигур; после хода шах даёт фигура, которая не ходила (при рокировке ходившими считаются король и ладья). Иначе подсказка первого уровня увела бы ученика от верного хода, и задача получает следующий тег по списку. На этой выгрузке так не засчитано: `discoveredCheck` 17 575, `quietMove` 10 808, `doubleCheck` 4 095, `enPassant` 1 494, `castling` 258, `underPromotion` 202.
 
 Мотивом никогда не бывают мета-теги длины, фазы, оценки и уровня (`short`, `long`, `veryLong`, `oneMove`, `opening`, `middlegame`, `endgame`, `*Endgame`, `advantage`, `crushing`, `equality`, `master`, `masterVsMaster`, `superGM`, `mate`). Не берутся и малоизвестные картины мата (`pillsburysMate`, `operaMate`, `cornerMate`, `triangleMate`, `blindSwineMate`, `morphysMate`, `killBoxMate`, `vukovicMate`, `balestraMate`, `swallowstailMate`) и тег `collinearMove`: такие задачи получают следующий тег по списку. Мотив, которого хватает (≥ 3 задачи) меньше чем на 3 корзины рейтинга, сборщик выбрасывает автоматически; на этой выгрузке выброшенных нет.
 

@@ -173,4 +173,49 @@ describe('сессия задач', () => {
     expect(s.game.value).toBe('international');
     expect(s.item.value!.puzzle.game).toBe('international');
   });
+
+  it('подсказка, приложение свёрнуто и снова открыто, задача решена — hinted, не провал', async () => {
+    const { session: s, store } = await setup();
+    await s.select('chess');
+    await waitReady(s);
+    s.hint();
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await solve(s);
+    expect((await store.attempts('chess')).map((a) => a.outcome)).toEqual(['hinted']);
+    expect(await store.cards('chess')).toHaveLength(0);
+  });
+
+  it('закрытие страницы после подсказки — провал', async () => {
+    const { session: s, store } = await setup();
+    await s.select('chess');
+    await waitReady(s);
+    s.hint();
+    window.dispatchEvent(new Event('pagehide'));
+    await s.settled();
+    expect((await store.attempts('chess')).map((a) => a.outcome)).toEqual(['failed']);
+  });
+
+  it('ошибка записи видна и после перехода к следующей задаче', async () => {
+    const { session: s, store } = await setup();
+    await s.select('chess');
+    await waitReady(s);
+    vi.spyOn(store, 'commit').mockRejectedValue(new Error('диск полон'));
+    s.hint();
+    await s.next();
+    await s.settled();
+    expect(s.index.value).toBe(1);
+    expect(s.saveError.value).toContain('диск полон');
+  });
+
+  it('подсказка убирает старое «Не то»', async () => {
+    const { session: s } = await setup();
+    await s.select('chess');
+    await waitReady(s);
+    playWrong(s);
+    s.hint();
+    expect(s.wrongText.value).toBe('');
+  });
 });

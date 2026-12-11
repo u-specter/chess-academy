@@ -29,7 +29,7 @@ export interface Recorded {
  * Правила записи (06 §4.1, §4.5):
  * - неверный ход или открытое решение — провал, он записывается сразу, чтобы его не потерять при уходе;
  * - подсказка без решения записывается провалом, когда ученик уходит с задачи (следующая, другая игра,
- *   другой экран, приложение свёрнуто);
+ *   другой экран, закрытие страницы). Свернуть приложение — не уход: вернувшись, задачу можно решить;
  * - каждая задача записывается один раз; записи идут строго по очереди.
  */
 export function usePuzzleSession() {
@@ -47,6 +47,8 @@ export function usePuzzleSession() {
   const recorded = shallowRef<Recorded | null>(null);
   const results = ref<Outcome[]>([]);
   const busy = ref(false);
+  /** Ошибка сохранения: живёт до следующей удачной записи, не зависит от текущей задачи. */
+  const saveError = ref('');
 
   /** Номер текущей задачи в сессии: защищает от ответов, пришедших после ухода с задачи. */
   let seq = 0;
@@ -103,6 +105,7 @@ export function usePuzzleSession() {
     if (result.kind === 'wrong') {
       wrongText.value = result.text;
       hadWrong.value = true;
+      // Пишем сразу, чтобы провал не потерялся при уходе; уровень подсказки и время — на момент ошибки.
       record('failed');
       return;
     }
@@ -141,6 +144,9 @@ export function usePuzzleSession() {
 
   function hint(): void {
     if (finished.value || replying.value) return;
+    // Свежее событие важнее старого сообщения «Не то»: на экране и у диктора — подсказка.
+    wrongText.value = '';
+    ruleMessage.value = '';
     hintLevel.value = hintLevel.value === 0 ? 1 : 2;
   }
 
@@ -170,10 +176,11 @@ export function usePuzzleSession() {
       try {
         const store = await progressStore();
         const r = await recordResult(store, input, now());
+        saveError.value = '';
         if (mine === seq) recorded.value = { outcome, points: r.points, cleared: r.cleared };
         await refreshStats();
       } catch (e) {
-        if (mine === seq) error.value = `Не удалось сохранить результат: ${e instanceof Error ? e.message : String(e)}`;
+        saveError.value = `Не удалось сохранить результат задачи: ${e instanceof Error ? e.message : String(e)}`;
       }
     });
   }
@@ -191,8 +198,10 @@ export function usePuzzleSession() {
       const target = index.value + 1;
       if (target >= queue.value.length) {
         stopTimer();
+        const id = request;
         await writes;
-        status.value = 'finished';
+        // Пока шла запись, ученик мог выбрать другую игру — тогда итог старой серии не показываем.
+        if (id === request && status.value === 'ready') status.value = 'finished';
         return;
       }
       index.value = target;
@@ -207,19 +216,16 @@ export function usePuzzleSession() {
     timer = null;
   }
 
-  function onHidden(): void {
-    if (document.visibilityState === 'hidden') abandon();
-  }
-
-  onMounted(() => document.addEventListener('visibilitychange', onHidden));
+  // Закрытие или перезагрузка страницы — уход с задачи (pagehide, а не visibilitychange: свернуть ≠ уйти).
+  onMounted(() => window.addEventListener('pagehide', abandon));
   onUnmounted(() => {
-    document.removeEventListener('visibilitychange', onHidden);
+    window.removeEventListener('pagehide', abandon);
     abandon();
     stopTimer();
   });
 
   return {
-    game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, busy,
+    game, status, error, saveError, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, busy,
     finished, solutionShown, select, next, hint, showSolution, onChessPlayed, onDraughtsPlayed, onRejected,
     /** Для тестов: дождаться окончания всех записей. */
     settled: (): Promise<void> => writes,

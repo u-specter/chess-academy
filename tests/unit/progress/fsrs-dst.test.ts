@@ -28,21 +28,21 @@ describe('FSRS и переход на летнее/зимнее время (Euro
   it('весна (ночь на 29 марта короче): Again в 23:30 → ровно завтра, не послезавтра', () => {
     const t = new Date(2026, 2, 28, 23, 30);
     const c = reviewFsrs(newFsrsCard(t), 'failed', t);
-    expect(c.due).toBe(new Date(2026, 2, 29).getTime());
+    expect(c.due).toBe(new Date(2026, 2, 29, 12).getTime());
     expect(dayKey(new Date(c.due))).toBe('2026-03-29');
   });
 
   it('осень (ночь на 25 октября длиннее): Again в 00:30 → завтра, а не тот же день', () => {
     const t = new Date(2026, 9, 25, 0, 30);
     const c = reviewFsrs(newFsrsCard(t), 'failed', t);
-    expect(c.due).toBe(new Date(2026, 9, 26).getTime());
+    expect(c.due).toBe(new Date(2026, 9, 26, 12).getTime());
   });
 
-  it('Good на новой карточке через переход — целые календарные дни', () => {
+  it('Good на новой карточке через переход — целые календарные дни, полдень', () => {
     const t = new Date(2026, 2, 27, 22, 0);
     const c = reviewFsrs(newFsrsCard(t), 'clean', t);
     expect(dayKey(new Date(c.due))).toBe('2026-03-30');
-    expect(new Date(c.due).getHours()).toBe(0);
+    expect(new Date(c.due).getHours()).toBe(12);
   });
 
   it('реванш после ошибки накануне перехода возвращается утром следующего дня', () => {

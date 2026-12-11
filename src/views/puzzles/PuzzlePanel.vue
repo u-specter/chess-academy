@@ -38,6 +38,10 @@ const reward = computed(() =>
   props.revanche ? `+${POINTS.revancheOnTime} за реванш, +${POINTS.revancheCleared} если отыгран` : `+${POINTS.clean} очков с первого раза`,
 );
 
+const circledText = computed(() =>
+  props.run.game === 'chess' ? 'Фигура, которой нужно ходить, обведена на доске.' : 'Шашка, которой нужно ходить, обведена на доске.',
+);
+
 const solutionButton = ref<HTMLButtonElement | null>(null);
 const nextButton = ref<HTMLButtonElement | null>(null);
 
@@ -66,7 +70,8 @@ const announcement = computed(() => {
   if (props.replying) return 'Верно! Соперник отвечает.';
   if (props.wrongText && !props.finished) return `Не то. Ход ${props.wrongText} не решает задачу.`;
   if (props.ruleMessage) return props.ruleMessage;
-  if (props.hintLevel > 0) return `Подсказка: ${hintText.value}`;
+  if (props.hintLevel === 2) return `Подсказка: ${hintText.value} ${circledText.value}`;
+  if (props.hintLevel === 1) return `Подсказка: ${hintText.value}`;
   return '';
 });
 
@@ -117,9 +122,7 @@ const pointsText = computed(() => {
     <div v-if="hintLevel > 0 && hintLevel < 3 && !finished" class="note note--yellow" data-testid="hint">
       <div class="note__head">Подсказка</div>
       <div class="note__text">{{ hintText }}</div>
-      <div v-if="hintLevel === 2" class="note__text note__extra">
-        {{ run.game === 'chess' ? 'Фигура, которой нужно ходить, обведена на доске.' : 'Шашка, которой нужно ходить, обведена на доске.' }}
-      </div>
+      <div v-if="hintLevel === 2" class="note__text note__extra">{{ circledText }}</div>
     </div>
 
     <div v-if="hintLevel === 3" class="note note--green" data-testid="solution">

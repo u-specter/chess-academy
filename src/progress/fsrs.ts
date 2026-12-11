@@ -44,17 +44,38 @@ export function newFsrsCard(now: Date): StoredFsrsCard {
   return toStored(createEmptyCard(now));
 }
 
-/**
- * Срок FSRS в целых календарных днях: локальная полночь через max(1, round(интервал / сутки)) дней.
- * Так переход на летнее/зимнее время не сдвигает срок на день вперёд или назад.
- */
-function calendarDue(due: number, now: Date): number {
-  const days = Math.max(1, Math.round((due - now.getTime()) / MS_PER_DAY));
-  return dayStart(addDays(dayKey(now), days)).getTime();
+/** Час, к которому привязан срок: полдень даёт запас ±12 ч при смене часового пояса и переходе на летнее время. */
+const DUE_HOUR = 12;
+
+/** Момент → «местное время, записанное как UTC»: ts-fsrs считает дни по UTC-суткам. */
+function toWallClock(ms: number): number {
+  return ms - new Date(ms).getTimezoneOffset() * 60_000;
 }
 
-/** Оценка FSRS; срок — полночь, не раньше начала следующего локального дня. */
+function toSchedulerCard(card: StoredFsrsCard): Card {
+  const shifted: StoredFsrsCard = {
+    ...card,
+    due: toWallClock(card.due),
+    last_review: card.last_review === null ? null : toWallClock(card.last_review),
+  };
+  return fromStored(shifted);
+}
+
+/** Срок — местный полдень через max(1, round(интервал / сутки)) календарных дней. */
+function calendarDue(intervalMs: number, now: Date): number {
+  const days = Math.max(1, Math.round(intervalMs / MS_PER_DAY));
+  const day = dayStart(addDays(dayKey(now), days));
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), DUE_HOUR).getTime();
+}
+
+/** Оценка FSRS по местным дням; хранятся настоящие моменты, срок — полдень, не раньше завтрашнего дня. */
 export function reviewFsrs(card: StoredFsrsCard, outcome: Outcome, now: Date): StoredFsrsCard {
-  const next = toStored(scheduler.next(fromStored(card), now, GRADE[outcome]).card);
-  return { ...next, due: calendarDue(next.due, now) };
+  const wallNow = toWallClock(now.getTime());
+  const next = toStored(scheduler.next(toSchedulerCard(card), new Date(wallNow), GRADE[outcome]).card);
+  const shift = wallNow - now.getTime();
+  return {
+    ...next,
+    due: calendarDue(next.due - wallNow, now),
+    last_review: next.last_review === null ? null : next.last_review - shift,
+  };
 }

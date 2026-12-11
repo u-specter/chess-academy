@@ -56,26 +56,43 @@ const MOTIF_PRIORITY = [
 
 /**
  * Теги, которые засчитываются мотивом, только если они описывают ПЕРВЫЙ ход ученика (moves[1]).
- * Иначе подсказка первого уровня («ищите рокировку», «ищите тихий ход») уведёт ученика
+ * Иначе подсказка первого уровня («ищите рокировку», «ищите двойной шах») уведёт ученика
  * в сторону от верного первого хода. Не подошёл — берётся следующий тег по списку.
  */
 const FIRST_MOVE_CONDITIONS = {
   enPassant: (m) => m.isEnPassant(),
   underPromotion: (m) => m.isPromotion() && m.promotion !== 'q',
   castling: (m) => m.isKingsideCastle() || m.isQueensideCastle(),
-  quietMove: (m) => !m.isCapture() && !m.isEnPassant() && !/[+#]/.test(m.san),
+  quietMove: (m, after) => !m.isCapture() && !m.isEnPassant() && !after.inCheck(),
+  doubleCheck: (_m, after) => checkers(after).length >= 2,
+  discoveredCheck: (m, after) => checkers(after).some((sq) => !movedSquares(m).includes(sq)),
 };
+
+/** Поля фигур, которые дают шах королю стороны, чей ход. */
+function checkers(game) {
+  const color = game.turn();
+  const [king] = game.findPiece({ type: 'k', color });
+  return king ? game.attackers(king, color === 'w' ? 'b' : 'w') : [];
+}
+
+/** Куда встали фигуры, сделавшие ход (при рокировке — король и ладья). */
+function movedSquares(m) {
+  const rank = m.to[1];
+  if (m.isKingsideCastle()) return [m.to, `f${rank}`];
+  if (m.isQueensideCastle()) return [m.to, `d${rank}`];
+  return [m.to];
+}
 
 function toMove(uci) {
   return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] };
 }
 
-/** Первый ход ученика (объект Move из chess.js) или null, если линия не играется. */
+/** Первый ход ученика (Move из chess.js) и позиция после него; null, если линия не играется. */
 function studentFirstMove(fen, moves) {
   try {
-    const game = new Chess(fen);
-    game.move(toMove(moves[0]));
-    return game.move(toMove(moves[1]));
+    const after = new Chess(fen);
+    after.move(toMove(moves[0]));
+    return { move: after.move(toMove(moves[1])), after };
   } catch {
     return null;
   }
@@ -86,7 +103,7 @@ function motifChain(row) {
   const tags = MOTIF_PRIORITY.filter((m) => row.themes.includes(m));
   if (!tags.some((m) => m in FIRST_MOVE_CONDITIONS)) return tags;
   const first = studentFirstMove(row.fen, row.moves);
-  return tags.filter((m) => !(m in FIRST_MOVE_CONDITIONS) || (first !== null && FIRST_MOVE_CONDITIONS[m](first)));
+  return tags.filter((m) => !(m in FIRST_MOVE_CONDITIONS) || (first !== null && FIRST_MOVE_CONDITIONS[m](first.move, first.after)));
 }
 
 /** Тег означает мат на последнем ходу: `mate`, `mateInN`, `…Mate`. */

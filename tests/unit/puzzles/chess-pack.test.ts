@@ -46,12 +46,29 @@ function firstStudentMove(p: ChessPuzzle): { move: Move; after: Chess } {
   return { move, after: game };
 }
 
+/** Поля фигур, которые дают шах королю стороны, чей ход. */
+function checkers(game: Chess): string[] {
+  const color = game.turn();
+  const [king] = game.findPiece({ type: 'k', color });
+  return king ? game.attackers(king, color === 'w' ? 'b' : 'w') : [];
+}
+
+/** Куда встали фигуры, сделавшие ход (при рокировке — король и ладья). */
+function movedSquares(m: Move): string[] {
+  const rank = m.to[1] ?? '';
+  if (m.isKingsideCastle()) return [m.to, `f${rank}`];
+  if (m.isQueensideCastle()) return [m.to, `d${rank}`];
+  return [m.to];
+}
+
 /** Условие мотива на первом ходе ученика: подсказка первого уровня не должна уводить в сторону. */
 const FIRST_MOVE_RULES: Readonly<Record<string, (move: Move, after: Chess) => boolean>> = {
   enPassant: (m) => m.isEnPassant(),
   underPromotion: (m) => m.isPromotion() && m.promotion !== 'q',
   castling: (m) => m.isKingsideCastle() || m.isQueensideCastle(),
   quietMove: (m, after) => !m.isCapture() && !m.isEnPassant() && !after.inCheck(),
+  doubleCheck: (_m, after) => checkers(after).length >= 2,
+  discoveredCheck: (m, after) => checkers(after).some((sq) => !movedSquares(m).includes(sq)),
 };
 
 describe('пакет шахматных задач Lichess', () => {

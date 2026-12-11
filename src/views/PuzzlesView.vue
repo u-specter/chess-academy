@@ -18,7 +18,7 @@ const GAMES: readonly { id: GameId; label: string; board: string }[] = [
 ];
 
 const s = usePuzzleSession();
-const { game, status, error, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished, busy } = s;
+const { game, status, error, saveError, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished, busy } = s;
 
 onMounted(() => void s.select('chess'));
 
@@ -41,10 +41,17 @@ const marks = computed<Partial<Record<string, Mark>>>(() => {
 
 // Серия закончилась или началась новая — фокус на итог или на условие, чтобы он не терялся на <body>.
 const summaryEl = ref<HTMLElement | null>(null);
+// Фокус переводим, только когда исчезает элемент, на котором он был (итог серии → новая серия).
+// При переключении вкладки игры фокус остаётся на вкладке.
+let fromSummary = false;
 watch(status, async (now, before) => {
+  if (before === 'finished') fromSummary = true;
   await nextTick();
   if (now === 'finished') summaryEl.value?.focus();
-  else if (now === 'ready' && before === 'loading') document.querySelector<HTMLElement>('[data-testid="task"]')?.focus({ preventScroll: true });
+  else if (now === 'ready' && fromSummary) {
+    fromSummary = false;
+    document.querySelector<HTMLElement>('[data-testid="task"]')?.focus({ preventScroll: true });
+  }
 });
 
 const interactive = computed(() => !finished.value && !replying.value);
@@ -132,6 +139,7 @@ const summary = computed(() => {
       />
     </div>
     <p v-if="status === 'ready' && error" class="error" role="alert">{{ error }}</p>
+    <p v-if="saveError" class="error" role="alert" data-testid="save-error">{{ saveError }}</p>
   </PageShell>
 </template>
 
