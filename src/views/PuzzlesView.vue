@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import PageShell from '../components/PageShell.vue';
 import EmptyState from '../components/EmptyState.vue';
 import ChessBoard from '../chess/ChessBoard.vue';
 import DraughtsBoard from '../draughts/ui/DraughtsBoard.vue';
 import type { Mark } from '../board/types';
+import { motifName } from '../puzzles/motifs';
 import { hintSquare, nextMoveSquares } from '../puzzles/runner';
 import type { GameId } from '../puzzles/types';
 import PuzzlePanel from './puzzles/PuzzlePanel.vue';
@@ -18,9 +20,31 @@ const GAMES: readonly { id: GameId; label: string; board: string }[] = [
 ];
 
 const s = usePuzzleSession();
-const { game, status, error, saveError, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished, busy } = s;
+const { game, status, error, saveError, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, finished, busy, motifs } = s;
 
-onMounted(() => void s.select('chess'));
+const route = useRoute();
+const router = useRouter();
+
+/** Пришли из урока («К задачам по теме»): ?game=russian&motif=must-capture. */
+function fromQuery(): { game: GameId; motifs: string[] } {
+  const q = route.query;
+  const g = typeof q.game === 'string' ? GAMES.find((x) => x.id === q.game)?.id : undefined;
+  const m = typeof q.motif === 'string' ? q.motif.split(',').filter(Boolean) : [];
+  return { game: g ?? 'chess', motifs: m };
+}
+
+onMounted(() => {
+  const q = fromQuery();
+  void s.select(q.game, q.motifs);
+});
+
+/** Вкладка игры или «Все задачи» — обычная серия без подборки; адрес очищается. */
+function selectGame(id: GameId): void {
+  if (Object.keys(route.query).length) void router.replace({ path: '/puzzles' });
+  void s.select(id);
+}
+
+const topicText = computed(() => motifs.value.map(motifName).join(', '));
 
 const boardLabel = computed(() => GAMES.find((g) => g.id === game.value)?.board ?? '');
 const orientation = computed(() => (run.value?.side === 'b' ? 'black' : 'white'));
@@ -73,12 +97,17 @@ const summary = computed(() => {
           type="button"
           class="tab-btn"
           :aria-pressed="g.id === game"
-          @click="s.select(g.id)"
+          @click="selectGame(g.id)"
         >
           {{ g.label }}
         </button>
       </div>
     </template>
+
+    <div v-if="motifs.length" class="topic" data-testid="topic-filter">
+      <span>Подборка по теме: <strong>{{ topicText }}</strong></span>
+      <button type="button" class="btn btn--white topic__all" @click="selectGame(game)">Все задачи</button>
+    </div>
 
     <p v-if="status === 'loading'" class="muted" role="status">Загружаем задачи…</p>
 
@@ -86,8 +115,12 @@ const summary = computed(() => {
 
     <EmptyState
       v-else-if="status === 'empty'"
-      title="Задачи этой игры закончились"
-      text="Все задачи пакета уже решены, а реванш на сегодня пуст. Новые задачи появятся со следующим пакетом."
+      :title="motifs.length ? 'Задачи по этой теме закончились' : 'Задачи этой игры закончились'"
+      :text="
+        motifs.length
+          ? 'Все задачи темы из пакета уже решены. Нажмите «Все задачи» — там остальные темы этой игры.'
+          : 'Все задачи пакета уже решены, а реванш на сегодня пуст. Новые задачи появятся со следующим пакетом.'
+      "
     />
 
     <div v-else-if="status === 'finished'" ref="summaryEl" tabindex="-1" role="status" class="summary">
@@ -95,7 +128,7 @@ const summary = computed(() => {
         title="Серия пройдена"
         :text="`Решено с первого раза: ${summary.clean} из ${summary.total}. В реванш ушло: ${summary.failed}.`"
       >
-        <button type="button" class="btn btn--green again" @click="s.select(game)">Ещё задачи</button>
+        <button type="button" class="btn btn--green again" @click="s.select(game, motifs)">Ещё задачи</button>
       </EmptyState>
     </div>
 
@@ -181,6 +214,22 @@ const summary = computed(() => {
   min-width: 0;
   max-width: 540px;
   padding-bottom: 8px;
+}
+
+.topic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 16px 16px;
+  border-radius: var(--r-note);
+  background: var(--c-purple-soft);
+  color: var(--c-ink);
+}
+
+.topic__all {
+  min-height: var(--tap);
+  padding: 0 18px;
 }
 
 .muted {

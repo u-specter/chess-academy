@@ -1,0 +1,125 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Уроки читаем прямо из репозитория: тест знает линии и играет их тапами. */
+interface StepData {
+  n: number;
+  expected: { line: string[] }[];
+  mistakes: { move: string; reply?: string }[];
+}
+function lesson(id: string): { game: string; steps: StepData[] } {
+  return JSON.parse(readFileSync(new URL(`../../src/content/data/lessons/${id}.json`, import.meta.url), 'utf8'));
+}
+
+async function tap(page: Page, square: string): Promise<void> {
+  await page.locator(`[data-square="${square}"]`).tap();
+}
+
+async function play(page: Page, chess: boolean, text: string): Promise<void> {
+  const squares = chess ? [text.slice(0, 2), text.slice(2, 4)] : text.split(/[-:]/);
+  for (const sq of squares) await tap(page, sq);
+}
+
+const stepCard = (page: Page) => page.getByTestId('step');
+
+/** Пройти урок по первой линии каждого шага. */
+async function playLesson(page: Page, id: string): Promise<void> {
+  const data = lesson(id);
+  const chess = data.game === 'chess';
+  for (const [i, step] of data.steps.entries()) {
+    await expect(stepCard(page)).toHaveAttribute('data-step', String(step.n));
+    const line = step.expected[0]?.line ?? [];
+    for (let k = 0; k < line.length; k += 2) {
+      await expect(stepCard(page)).toHaveAttribute('data-ply', String(k));
+      await play(page, chess, line[k]!);
+    }
+    await expect(page.getByTestId('solved')).toBeVisible();
+    if (i < data.steps.length - 1) await page.getByRole('button', { name: 'Дальше' }).click();
+  }
+}
+
+async function points(page: Page): Promise<string> {
+  return (await page.locator('header .chip--points').getAttribute('aria-label')) ?? '';
+}
+
+test('шахматный урок: ошибка опровергается, урок пройден, +20 очков один раз', async ({ page }) => {
+  await page.goto('./#/course');
+  await page.locator('[data-lesson="chess.T06.L1"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Мат по последней горизонтали');
+  await expect(page.getByTestId('draft')).toBeVisible();
+  // В фокус-режиме нижних вкладок нет.
+  await expect(page.getByRole('navigation', { name: 'Разделы' })).toHaveCount(0);
+
+  // «Дальше» закрыт, пока шаг не пройден; шаги впереди закрыты.
+  await expect(page.getByRole('button', { name: 'Дальше' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Шаг 2:/ })).toBeDisabled();
+
+  // Типичная ошибка: Лd7 — ответ Фa1+ и объяснение.
+  await play(page, true, 'd1d7');
+  const mistake = page.getByTestId('mistake');
+  await expect(mistake).toContainText('Лd7?');
+  await expect(mistake).toContainText('Фa1+');
+  await page.getByRole('button', { name: 'Ещё раз' }).click();
+  await expect(mistake).toHaveCount(0);
+
+  await playLesson(page, 'chess.T06.L1');
+  await expect(page.getByTestId('lesson-done')).toHaveText('Урок пройден: +20 очков');
+  await expect.poll(() => points(page)).toBe('20 очков');
+
+  // «К задачам по теме» — подборка мотива темы в шахматах.
+  await page.getByTestId('practice').click();
+  await expect(page.getByTestId('topic-filter')).toContainText('мат по последней горизонтали');
+  await expect(page.getByTestId('puzzle')).toBeVisible();
+
+  // Повтор урока: все шаги открыты, очков больше нет.
+  await page.goto('./#/lesson/chess.T06.L1');
+  await expect(page.getByRole('button', { name: /^Шаг 5:/ })).toBeEnabled();
+  await page.getByRole('button', { name: /^Шаг 5:/ }).click();
+  await play(page, true, 'f5f8');
+  await expect(stepCard(page)).toHaveAttribute('data-ply', '2');
+  await play(page, true, 'f1f8');
+  await expect(page.getByTestId('lesson-done')).toHaveText('Урок пройден');
+  await expect.poll(() => points(page)).toBe('20 очков');
+});
+
+test('ход не из урока: «Не то», затем «Показать ход» обводит поля', async ({ page }) => {
+  await page.goto('./#/lesson/chess.T06.L1');
+  await play(page, true, 'g1f1');
+  await expect(page.getByTestId('wrong')).toContainText('Крf1');
+  await page.getByRole('button', { name: 'Показать ход' }).click();
+  await expect(page.getByTestId('reveal')).toBeVisible();
+  await expect(page.locator('[data-square="d1"]')).toHaveAttribute('data-mark', 'go');
+});
+
+test('русские шашки: урок проходится, линия кончается ответом соперника', async ({ page }) => {
+  await page.goto('./#/lesson/russian.RO3.L1');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('бить обязательно');
+  await playLesson(page, 'russian.RO3.L1');
+  await expect(page.getByTestId('lesson-done')).toContainText('+20');
+  await page.getByTestId('practice').click();
+  await expect(page.getByRole('button', { name: 'Русские шашки' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('topic-filter')).toBeVisible();
+});
+
+test('международные шашки: доска 10×10 почти во всю ширину телефона', async ({ page }) => {
+  await page.goto('./#/lesson/international.MO3.L1');
+  const cell = await page.locator('[data-square="a1"]').boundingBox();
+  expect(cell?.width ?? 0).toBeGreaterThanOrEqual(35);
+  await playLesson(page, 'international.MO3.L1');
+  await expect(page.getByTestId('lesson-done')).toBeVisible();
+});
+
+test('урок, не прошедший проверку, не открывается', async ({ page }) => {
+  await page.goto('./#/lesson/chess.T02.mockup');
+  await expect(page.getByRole('heading', { name: 'Урок не открылся' })).toBeVisible();
+  await page.goto('./#/course');
+  await expect(page.locator('[data-lesson="chess.T02.mockup"]')).toContainText('Не прошёл проверку');
+});
+
+test('липкий ряд кнопок виден без прокрутки, доска 8×8 — клетка не меньше 44px', async ({ page }) => {
+  await page.goto('./#/lesson/chess.R05.L1');
+  const back = page.getByRole('button', { name: 'Назад' });
+  await expect(back).toBeInViewport();
+  const cell = await page.locator('[data-square="a1"]').boundingBox();
+  expect(cell?.width ?? 0).toBeGreaterThanOrEqual(44);
+});

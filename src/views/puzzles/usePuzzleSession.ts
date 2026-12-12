@@ -34,6 +34,8 @@ export interface Recorded {
  */
 export function usePuzzleSession() {
   const game = ref<GameId>('chess');
+  /** Подборка по теме урока: только эти мотивы. Пусто — все задачи игры. */
+  const motifs = ref<readonly string[]>([]);
   const status = ref<SessionStatus>('loading');
   const error = ref('');
   const queue = shallowRef<readonly QueueItem[]>([]);
@@ -77,16 +79,18 @@ export function usePuzzleSession() {
     startedAt = Date.now();
   }
 
-  async function select(next: GameId): Promise<void> {
+  async function select(next: GameId, only: readonly string[] = []): Promise<void> {
     abandon();
     const id = ++request;
     game.value = next;
+    motifs.value = only;
     status.value = 'loading';
     error.value = '';
     try {
       const [store, pack] = await Promise.all([progressStore(), loadPack(next)]);
       await writes;
-      const built = await buildQueue(store, pack, next, now(), QUEUE_SIZE);
+      const pool = only.length ? pack.filter((p) => only.includes(p.motif)) : pack;
+      const built = await buildQueue(store, pool, next, now(), QUEUE_SIZE);
       if (id !== request) return;
       queue.value = built;
       index.value = 0;
@@ -226,7 +230,7 @@ export function usePuzzleSession() {
 
   return {
     game, status, error, saveError, queue, index, item, run, hintLevel, wrongText, ruleMessage, replying, recorded, results, busy,
-    finished, solutionShown, select, next, hint, showSolution, onChessPlayed, onDraughtsPlayed, onRejected,
+    finished, solutionShown, select, motifs, next, hint, showSolution, onChessPlayed, onDraughtsPlayed, onRejected,
     /** Для тестов: дождаться окончания всех записей. */
     settled: (): Promise<void> => writes,
   };

@@ -173,6 +173,20 @@ function assertIdsAllOrNone(attempts: readonly Attempt[]): void {
   }
 }
 
+const LESSON_ID_RE = /^[a-z]+\.[A-Za-z0-9]+\.[A-Za-z0-9]+$/;
+
+/** Пройденные уроки (с вехи M5). В старых файлах поля нет — это пустой список. */
+function parseLessons(v: unknown): Record<string, number> {
+  if (v === undefined) return {};
+  const o = obj(v, 'lessons');
+  return Object.fromEntries(
+    Object.entries(o).map(([id, at]) => {
+      if (!LESSON_ID_RE.test(id)) fail(`lessons.${id}`, 'id урока вида «chess.T06.L1»');
+      return [id, time(at, `lessons.${id}`)];
+    }),
+  );
+}
+
 /** Разбирает неизвестные данные; при любой ошибке бросает Error с русским текстом. */
 export function parseProgressFile(data: unknown): ProgressFile {
   const o = obj(data, 'файл');
@@ -191,5 +205,6 @@ export function parseProgressFile(data: unknown): ProgressFile {
     cards,
     ratings: parseRatings(o.ratings),
     points: nonNeg(o.points, 'points'),
+    lessons: parseLessons(o.lessons),
   };
 }

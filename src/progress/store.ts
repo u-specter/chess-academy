@@ -7,6 +7,8 @@ import { parseProgressFile, parseRating } from './validate';
 
 const DB_VERSION = 1;
 const POINTS_KEY = 'points';
+/** Пройденный урок хранится в meta: ключ `lesson:<id>`, значение — когда пройден (ms). Новая версия базы не нужна. */
+const LESSON_PREFIX = 'lesson:';
 
 interface AcademyDB extends DBSchema {
   attempts: { key: number; value: Attempt; indexes: { game: GameId } };
@@ -39,6 +41,13 @@ export interface ProgressStore {
   putRating(game: GameId, r: Rating): Promise<void>;
   points(): Promise<number>;
   addPoints(n: number): Promise<void>;
+  /**
+   * Отметить урок пройденным и начислить очки — одной транзакцией.
+   * false — урок уже был пройден: ничего не меняется, очков нет.
+   */
+  completeLesson(id: string, points: number, at: number): Promise<boolean>;
+  /** Пройденные уроки: id → когда пройден (ms). */
+  lessons(): Promise<Record<string, number>>;
   exportFile(): Promise<ProgressFile>;
   importFile(data: unknown): Promise<void>;
   clear(): Promise<void>;
@@ -87,6 +96,25 @@ async function addPointsIn(tx: WriteTx, n: number): Promise<void> {
   await meta.put(current + n, POINTS_KEY);
 }
 
+async function completeLessonIn(tx: WriteTx, id: string, points: number, at: number): Promise<boolean> {
+  const meta = tx.objectStore('meta');
+  const key = LESSON_PREFIX + id;
+  if ((await meta.get(key)) !== undefined) return false;
+  await meta.put(at, key);
+  if (points) await addPointsIn(tx, points);
+  return true;
+}
+
+async function lessonsFrom(meta: {
+  getAllKeys(): Promise<string[]>;
+  getAll(): Promise<number[]>;
+}): Promise<Record<string, number>> {
+  const [keys, values] = await Promise.all([meta.getAllKeys(), meta.getAll()]);
+  return Object.fromEntries(
+    keys.flatMap((k, i) => (k.startsWith(LESSON_PREFIX) && values[i] !== undefined ? [[k.slice(LESSON_PREFIX.length), values[i]]] : [])),
+  );
+}
+
 async function applyChange(tx: WriteTx, change: ProgressChange): Promise<void> {
   await tx.objectStore('attempts').add(attemptValue(change.attempt));
   if (change.card) await tx.objectStore('cards').put(change.card);
@@ -107,20 +135,22 @@ async function replaceAll(tx: WriteTx, file: ProgressFile): Promise<void> {
     await tx.objectStore('ratings').put(r, game);
   }
   await tx.objectStore('meta').put(file.points, POINTS_KEY);
+  for (const [id, at] of Object.entries(file.lessons ?? {})) await tx.objectStore('meta').put(at, LESSON_PREFIX + id);
 }
 
 async function exportFrom(db: Db): Promise<ProgressFile> {
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [attempts, cards, ratingKeys, ratingValues, points] = await Promise.all([
+  const [attempts, cards, ratingKeys, ratingValues, points, lessons] = await Promise.all([
     tx.objectStore('attempts').getAll(),
     tx.objectStore('cards').getAll(),
     tx.objectStore('ratings').getAllKeys(),
     tx.objectStore('ratings').getAll(),
     tx.objectStore('meta').get(POINTS_KEY),
+    lessonsFrom(tx.objectStore('meta')),
   ]);
   await tx.done;
   const ratings = Object.fromEntries(ratingKeys.map((k, i) => [k, ratingValues[i]]));
-  return { format: 'chess-academy-progress', version: 1, exportedAt: Date.now(), attempts, cards, ratings, points: points ?? 0 };
+  return { format: 'chess-academy-progress', version: 1, exportedAt: Date.now(), attempts, cards, ratings, points: points ?? 0, lessons };
 }
 
 function createStore(db: Db): ProgressStore {
@@ -147,6 +177,16 @@ function createStore(db: Db): ProgressStore {
       checkPoints(n);
       await writeTx(db, (tx) => addPointsIn(tx, n));
     },
+    async completeLesson(id, points, at) {
+      checkPoints(points);
+      if (!id) throw new Error('Нет id урока.');
+      let done = false;
+      await writeTx(db, async (tx) => {
+        done = await completeLessonIn(tx, id, points, at);
+      });
+      return done;
+    },
+    lessons: () => lessonsFrom(db.transaction('meta').objectStore('meta')),
     exportFile: () => exportFrom(db),
     async importFile(data) {
       const file = parseProgressFile(data);

@@ -18,7 +18,8 @@ export default defineConfig({
     // WebKit (движок Safari): задачи, реванш и IndexedDB — план M3 требует проверки в WebKit
     {
       name: 'webkit-phone',
-      testMatch: /puzzles\.spec\.ts/,
+      // M5: урок — липкий ряд кнопок и отступы под «чёлку» в Safari ведут себя иначе
+      testMatch: /(puzzles|lesson)\.spec\.ts/,
       use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
     },
   ],

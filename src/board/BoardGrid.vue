@@ -171,6 +171,7 @@ defineExpose({ clearSelection, select });
           'cell--hit': c.mark === 'hit',
         }"
         :data-square="c.square"
+        :data-mark="c.mark ?? undefined"
       >
         <span v-if="c.rankTag" class="tag tag--rank" aria-hidden="true">{{ c.rankTag }}</span>
         <span v-if="c.fileTag" class="tag tag--file" aria-hidden="true">{{ c.fileTag }}</span>

@@ -50,6 +50,26 @@ async function solveCurrent(page: Page, packs: Map<string, PackItem>): Promise<v
   await expect(page.getByTestId('solved')).toBeVisible();
 }
 
+/** Сколько карточек реванша записано в базе `academy`. */
+function cardCount(page: Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve, reject) => {
+        const open = indexedDB.open('academy');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const req = db.transaction('cards').objectStore('cards').count();
+          req.onsuccess = () => {
+            resolve(req.result);
+            db.close();
+          };
+          req.onerror = () => reject(req.error);
+        };
+      }),
+  );
+}
+
 async function openPuzzles(page: Page): Promise<void> {
   await page.goto('./#/puzzles');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Задачи дня');
@@ -84,6 +104,8 @@ test('ошибка уходит в реванш и возвращается на
   await expect(page.getByTestId('theme')).toContainText('Тема:');
   await page.getByRole('button', { name: 'Решение' }).click();
   await expect(page.getByTestId('solution')).toBeVisible();
+  // Запись в IndexedDB асинхронная: перезагрузка до её конца под нагрузкой теряла карточку реванша.
+  await expect.poll(() => cardCount(page)).toBe(1);
 
   // В тот же день реванша нет: первая задача — новая
   await page.reload();

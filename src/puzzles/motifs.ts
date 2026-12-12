@@ -8,3 +8,8 @@ const ALL: Readonly<Record<string, Motif>> = { ...CHESS_MOTIFS, ...DRAUGHTS_MOTI
 export function motifOf(puzzle: Puzzle): Motif {
   return ALL[puzzle.motif] ?? { ru: 'тактика', hint: 'Сначала посмотрите на все взятия и шахи.' };
 }
+
+/** Название мотива по ключу: «вилка», «мат в 1 ход». */
+export function motifName(key: string): string {
+  return ALL[key]?.ru ?? key;
+}

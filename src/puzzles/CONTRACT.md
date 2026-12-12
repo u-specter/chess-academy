@@ -69,7 +69,7 @@
 - `streakDays(days: readonly DayKey[], today: DayKey): number` — дни подряд с хотя бы одной попыткой, заканчивая сегодня или вчера.
 
 `src/progress/points.ts`
-- `POINTS = { clean: 10, revancheCleared: 10, revancheOnTime: 2 } as const`.
+- `POINTS = { clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20 } as const`. `lesson` — за первое прохождение урока (M5), начисляется вместе с отметкой урока в `completeLesson` одной транзакцией.
 
 `src/progress/store.ts` (IndexedDB через `idb`, база `academy`, версия 1)
 - `openProgressStore(dbName = 'academy'): Promise<ProgressStore>`.

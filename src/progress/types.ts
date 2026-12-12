@@ -80,4 +80,6 @@ export interface ProgressFile {
   readonly cards: readonly ReviewCard[];
   readonly ratings: Partial<Record<GameId, Rating>>;
   readonly points: number;
+  /** Пройденные уроки: id урока → когда пройден (ms). В файлах до вехи M5 поля нет. */
+  readonly lessons?: Readonly<Record<string, number>>;
 }
