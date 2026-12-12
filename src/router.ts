@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
 import TodayView from './views/TodayView.vue';
+import { needsOnboarding } from './lib/onboarding';
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -20,6 +21,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/lesson/:id', name: 'lesson', component: () => import('./views/LessonView.vue'), meta: { focus: true } },
   // Экзамен этапа — тоже без нижних вкладок.
   { path: '/exam/:id', name: 'exam', component: () => import('./views/ExamView.vue'), meta: { focus: true } },
+  // Знакомство при первом запуске — тоже без вкладок.
+  { path: '/welcome', name: 'welcome', component: () => import('./views/WelcomeView.vue'), meta: { focus: true } },
   { path: '/report', name: 'report', component: () => import('./views/report/ReportView.vue') },
   { path: '/service', name: 'service', component: () => import('./views/ServiceView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },
@@ -29,4 +32,12 @@ export const router = createRouter({
   history: createWebHashHistory(),
   routes,
   scrollBehavior: () => ({ top: 0 }),
+});
+
+// Первый вход на «Сегодня» без пройденного знакомства ведёт на него. Проверяем один раз за запуск.
+let onboardingChecked = false;
+router.beforeEach(async (to) => {
+  if (onboardingChecked || to.name !== 'today') return true;
+  onboardingChecked = true;
+  return (await needsOnboarding()) ? { name: 'welcome' } : true;
 });

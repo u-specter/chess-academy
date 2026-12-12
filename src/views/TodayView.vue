@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import EmptyState from '../components/EmptyState.vue';
 import GameTabs from '../components/GameTabs.vue';
 import type { Topic } from '../content/types';
@@ -11,7 +11,7 @@ import { plural } from '../lib/plural';
 import { progressStore } from '../lib/progress';
 import { activeDays, weekProgress } from '../progress/activity';
 import { dayKey, now } from '../progress/clock';
-import type { Attempt, ExamRecord, ReviewCard } from '../progress/types';
+import type { Attempt, ExamRecord, Profile, ReviewCard } from '../progress/types';
 import type { GameId } from '../puzzles/types';
 import TodayPath from './today/TodayPath.vue';
 import TodaySide from './today/TodaySide.vue';
@@ -30,6 +30,7 @@ const completed = ref<Readonly<Record<string, number>>>({});
 const exams = ref<Readonly<Record<string, ExamRecord>>>({});
 const attempts = shallowRef<readonly Attempt[]>([]);
 const cards = shallowRef<readonly ReviewCard[]>([]);
+const profile = shallowRef<Profile | null>(null);
 const moment = ref(now());
 const status = ref<'loading' | 'ready' | 'error'>('loading');
 const error = ref('');
@@ -39,11 +40,12 @@ async function load(): Promise<void> {
   try {
     [topics.value, catalog.value] = await Promise.all([loadTopics(), loadCatalog()]);
     const store = await progressStore();
-    [completed.value, exams.value, attempts.value, cards.value] = await Promise.all([
+    [completed.value, exams.value, attempts.value, cards.value, profile.value] = await Promise.all([
       store.lessons(),
       store.exams(),
       store.attempts(),
       store.cards(),
+      store.profile(),
     ]);
     moment.value = now();
     status.value = 'ready';
@@ -65,14 +67,21 @@ onUnmounted(() => document.removeEventListener('visibilitychange', onVisible));
 
 const GAME_IDS: readonly GameId[] = ['chess', 'russian', 'international'];
 
-/** Последняя игра, в которой решали задачи или проходили урок. */
+/** Игры из знакомства; без него — все три. */
+const myGames = computed<readonly GameId[]>(() => profile.value?.games ?? GAME_IDS);
+
+/** Последняя из выбранных игр, в которой решали задачи или проходили урок; иначе — первая выбранная. */
 const lastGame = computed<GameId>(() => {
   const fromAttempts = attempts.value.map((a) => ({ game: a.game, at: a.at }));
   const fromLessons = Object.entries(completed.value).map(([id, at]) => ({ game: id.split('.')[0], at }));
-  const latest = [...fromAttempts, ...fromLessons].sort((a, b) => b.at - a.at)[0];
-  return GAME_IDS.find((g) => g === latest?.game) ?? 'chess';
+  const latest = [...fromAttempts, ...fromLessons]
+    .filter((x) => myGames.value.some((g) => g === x.game))
+    .sort((a, b) => b.at - a.at)[0];
+  return myGames.value.find((g) => g === latest?.game) ?? myGames.value[0] ?? 'chess';
 });
+// Ссылка с другой игрой (?game=) открывает её, даже если её нет среди выбранных.
 const game = computed<GameId>(() => GAME_IDS.find((g) => g === route.query.game) ?? lastGame.value);
+const tabGames = computed<readonly GameId[]>(() => (myGames.value.includes(game.value) ? myGames.value : [...myGames.value, game.value]));
 
 function selectGame(id: GameId): void {
   if (id !== game.value || route.query.game !== id) void router.replace({ path: '/', query: { game: id } });
@@ -104,9 +113,18 @@ const stageCount = computed(() => {
   return c.stage.exam?.status === 'passed' ? `${head} · экзамен сдан` : head;
 });
 
+/** «Правила знаю» при знакомстве: на этапе 0 предлагаем сразу экзамен — тест на пропуск (06 §4.4). */
+const rulesExam = computed(() => {
+  const c = current.value;
+  const exam = c?.stage.exam;
+  if (!c || c.stage.n !== 0 || !exam || exam.status !== 'open') return null;
+  const mine = myGames.value.includes(game.value);
+  return mine && profile.value?.levels[game.value] === 'rules' ? exam.id : null;
+});
+
 const daily = computed(() => dailyProgress(attempts.value, game.value, today.value));
 const revanche = computed(() => revancheSummary(cards.value, attempts.value, game.value, moment.value));
-const week = computed(() => weekProgress(activeDays(attempts.value, completed.value), today.value));
+const week = computed(() => weekProgress(activeDays(attempts.value, completed.value), today.value, profile.value?.weekGoal));
 
 // Тема «сейчас» на телефоне оказывается ниже края экрана — прокручиваем к ней (07 П-6).
 // Отступ от нижней панели вкладок — scroll-margin-bottom узла «сейчас» (TodayPath.vue).
@@ -135,7 +153,7 @@ watch([status, game], async ([s]) => {
 
     <template v-else>
       <div ref="pathEl" class="main-col">
-        <GameTabs :value="game" @select="selectGame" />
+        <GameTabs v-if="tabGames.length > 1" :value="game" :games="tabGames" @select="selectGame" />
 
         <section class="stage" aria-labelledby="today-title">
           <div class="banner" data-testid="today-banner">
@@ -144,6 +162,11 @@ watch([status, game], async ([s]) => {
               <h1 id="today-title" class="banner__title">{{ title }}</h1>
             </div>
             <div v-if="stageCount" class="banner__count">{{ stageCount }}</div>
+          </div>
+
+          <div v-if="rulesExam" class="skip" data-testid="today-skip">
+            <p class="skip__text">Правила уже знаете? Сдайте экзамен — 10 задач, и путь перейдёт к следующему этапу.</p>
+            <RouterLink :to="`/exam/${rulesExam}`" class="btn btn--purple">Сдать экзамен</RouterLink>
           </div>
 
           <TodayPath v-if="current" :game="game" :stage="current.stage" :steps="steps" />
@@ -182,6 +205,25 @@ watch([status, game], async ([s]) => {
   display: flex;
   flex-direction: column;
   gap: inherit;
+}
+
+/* «Правила знаю» — светло-фиолетовая карточка этапа 0 (как шапка этапа 0 на карте курса) */
+.skip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 22px;
+  border-radius: var(--r-card);
+  background: var(--c-purple-soft);
+  border: var(--line) solid var(--c-purple-soft-2);
+}
+
+.skip__text {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: 16px;
 }
 
 .muted {

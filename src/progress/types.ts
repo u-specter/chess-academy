@@ -84,6 +84,20 @@ export interface ExamRecord {
   readonly passed: boolean;
 }
 
+/** С чего начинать игру: с правил или правила уже знакомы (тогда «Сегодня» предложит экзамен этапа 0). */
+export type StartLevel = 'new' | 'rules';
+
+/** Выбор при первом запуске (веха M6, онбординг). */
+export interface Profile {
+  /** Игры по порядку выбора, хотя бы одна. */
+  readonly games: readonly GameId[];
+  readonly levels: Readonly<Partial<Record<GameId, StartLevel>>>;
+  /** Цель недели: учебных дней из 7. */
+  readonly weekGoal: number;
+  /** ms с эпохи. */
+  readonly at: number;
+}
+
 /** Файл экспорта прогресса. */
 export interface ProgressFile {
   readonly format: 'chess-academy-progress';
@@ -97,4 +111,6 @@ export interface ProgressFile {
   readonly lessons?: Readonly<Record<string, number>>;
   /** Экзамены: id экзамена («chess.c1.s0») → последняя попытка. В файлах до вехи M6 поля нет. */
   readonly exams?: Readonly<Record<string, ExamRecord>>;
+  /** Выбор при первом запуске. В файлах до онбординга (M6) поля нет. */
+  readonly profile?: Profile;
 }

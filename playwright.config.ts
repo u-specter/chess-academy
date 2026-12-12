@@ -12,6 +12,11 @@ export default defineConfig({
     isMobile: true,
     hasTouch: true,
     locale: 'ru-RU',
+    // Знакомство при первом запуске пройдено: остальные проверки начинают сразу с экранов (его проверяет welcome.spec.ts)
+    storageState: {
+      cookies: [],
+      origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'academy.onboarded', value: '1' }] }],
+    },
   },
   projects: [
     { name: 'chromium-phone', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
@@ -19,7 +24,7 @@ export default defineConfig({
     {
       name: 'webkit-phone',
       // M5: урок — липкий ряд кнопок и отступы под «чёлку» в Safari ведут себя иначе
-      testMatch: /(puzzles|lesson|exam|today)\.spec\.ts/,
+      testMatch: /(puzzles|lesson|exam|today|welcome)\.spec\.ts/,
       use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
     },
   ],

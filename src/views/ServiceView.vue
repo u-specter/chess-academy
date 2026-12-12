@@ -71,6 +71,8 @@ onMounted(refresh);
     <p class="licenses">
       <RouterLink to="/report">Отчёт проверки контента</RouterLink>
       ·
+      <RouterLink to="/welcome">Пройти знакомство заново</RouterLink>
+      ·
       <a href="./LICENSES.txt" target="_blank" rel="noopener">Лицензии и источники</a>
     </p>
   </PageShell>

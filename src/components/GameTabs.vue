@@ -2,7 +2,10 @@
 /** Вкладки игр: «толстые» кнопки 48px с aria-pressed, как в Course.dc.html и Puzzle.dc.html. */
 import type { GameId } from '../puzzles/types';
 
-defineProps<{ value: GameId }>();
+import { computed } from 'vue';
+
+/** `games` — какие вкладки показать (на «Сегодня» — выбранные при знакомстве); без него — все три. */
+const props = defineProps<{ value: GameId; games?: readonly GameId[] }>();
 const emit = defineEmits<{ select: [game: GameId] }>();
 
 const GAMES: readonly { id: GameId; label: string }[] = [
@@ -10,12 +13,13 @@ const GAMES: readonly { id: GameId; label: string }[] = [
   { id: 'russian', label: 'Русские шашки' },
   { id: 'international', label: 'Международные' },
 ];
+const shown = computed(() => (props.games?.length ? GAMES.filter((g) => props.games!.includes(g.id)) : GAMES));
 </script>
 
 <template>
   <div class="tabs" role="group" aria-label="Игра">
     <button
-      v-for="g in GAMES"
+      v-for="g in shown"
       :key="g.id"
       type="button"
       class="tab-btn"

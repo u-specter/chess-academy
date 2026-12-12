@@ -1,7 +1,7 @@
 /** Проверка файла прогресса перед импортом: формат, версия и тип каждого поля. */
 import type { GameId } from '../puzzles/types';
 import { RATING_LIMITS } from './glicko2';
-import type { Attempt, ExamRecord, ProgressFile, Rating, ReviewCard, StoredFsrsCard } from './types';
+import type { Attempt, ExamRecord, Profile, ProgressFile, Rating, ReviewCard, StartLevel, StoredFsrsCard } from './types';
 
 const GAMES: readonly GameId[] = ['chess', 'russian', 'international'];
 const CONTEXTS = ['daily', 'revanche', 'exam'] as const;
@@ -214,6 +214,27 @@ function parseExams(v: unknown): Record<string, ExamRecord> {
   );
 }
 
+const LEVELS: readonly StartLevel[] = ['new', 'rules'];
+export const WEEK_GOAL_MIN = 1;
+export const WEEK_GOAL_MAX = 7;
+
+export function parseProfile(v: unknown, path: string): Profile {
+  const o = obj(v, path);
+  const games = arr(o.games, `${path}.games`).map((g, i) => oneOf(g, GAMES, `${path}.games[${i}]`));
+  if (games.length === 0) fail(`${path}.games`, 'хотя бы одну игру');
+  if (new Set(games).size !== games.length) fail(`${path}.games`, 'игры без повторов');
+  const rawLevels = obj(o.levels, `${path}.levels`);
+  // Уровень игры, которую не выбрали, ни на что не влияет — не храним его.
+  const levels = Object.fromEntries(
+    Object.entries(rawLevels)
+      .map(([g, lvl]) => [oneOf(g, GAMES, `${path}.levels.${g}`), oneOf(lvl, LEVELS, `${path}.levels.${g}`)] as const)
+      .filter(([g]) => games.includes(g)),
+  );
+  const weekGoal = inRange(o.weekGoal, WEEK_GOAL_MIN, WEEK_GOAL_MAX, `${path}.weekGoal`);
+  if (!Number.isInteger(weekGoal)) fail(`${path}.weekGoal`, `целое число от ${WEEK_GOAL_MIN} до ${WEEK_GOAL_MAX}`);
+  return { games, levels, weekGoal, at: time(o.at, `${path}.at`) };
+}
+
 /** Разбирает неизвестные данные; при любой ошибке бросает Error с русским текстом. */
 export function parseProgressFile(data: unknown): ProgressFile {
   const o = obj(data, 'файл');
@@ -234,5 +255,6 @@ export function parseProgressFile(data: unknown): ProgressFile {
     points: nonNeg(o.points, 'points'),
     lessons: parseLessons(o.lessons),
     exams: parseExams(o.exams),
+    ...(o.profile === undefined ? {} : { profile: parseProfile(o.profile, 'profile') }),
   };
 }
