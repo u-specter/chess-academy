@@ -7,7 +7,7 @@
  * запись ядра (moveToText(variant, m, 'algebraic')).
  */
 import { createRequire } from 'node:module';
-import { Chess, validateFen } from 'chess.js';
+import { Chess, SQUARES, validateFen, type Color, type PieceSymbol, type Square } from 'chess.js';
 import type { GameId } from '../../puzzles/types';
 import { applyMove, legalSequences, moveToText, parseFen } from '../../draughts';
 import type { Position, Variant } from '../../draughts/types';
@@ -44,11 +44,66 @@ const errText = (e: unknown): string => (e instanceof Error ? e.message : String
 
 // ——— шахматы ———
 
-function parseChess(fen: string): Outcome<string> {
+/** Права рокировки → где должны стоять король и ладья. */
+const CASTLING_HOMES: Readonly<Record<string, readonly (readonly [Square, Color, PieceSymbol])[]>> = {
+  K: [['e1', 'w', 'k'], ['h1', 'w', 'r']],
+  Q: [['e1', 'w', 'k'], ['a1', 'w', 'r']],
+  k: [['e8', 'b', 'k'], ['h8', 'b', 'r']],
+  q: [['e8', 'b', 'k'], ['a8', 'b', 'r']],
+};
+
+const isSquare = (s: string): s is Square => (SQUARES as readonly string[]).includes(s);
+
+function has(chess: Chess, sq: Square, color: Color, type: PieceSymbol): boolean {
+  const p = chess.get(sq);
+  return p !== undefined && p.color === color && p.type === type;
+}
+
+function castlingIssues(chess: Chess, rights: string): readonly string[] {
+  if (rights === '-') return [];
+  return [...rights].flatMap((r) => {
+    const homes = CASTLING_HOMES[r];
+    if (!homes) return [`неизвестное право рокировки «${r}»`];
+    const ok = homes.every(([sq, color, type]) => has(chess, sq, color, type));
+    return ok ? [] : [`право рокировки «${r}», а король или ладья не на своём исходном поле`];
+  });
+}
+
+/** Поле взятия на проходе: на нём пусто, перед ним пешка соперника (только что сделавшая двойной ход), за ним пусто. */
+function enPassantIssues(chess: Chess, ep: string, turn: Color): readonly string[] {
+  if (ep === '-') return [];
+  const file = ep.charAt(0);
+  const rank = turn === 'w' ? 6 : 3;
+  const dir = turn === 'w' ? -1 : 1;
+  const target = ep;
+  const pawn = `${file}${rank + dir}`;
+  const behind = `${file}${rank - dir}`;
+  const bad = `поле взятия на проходе ${ep} не согласовано с позицией`;
+  if (!isSquare(target) || !isSquare(pawn) || !isSquare(behind) || Number(ep.slice(1)) !== rank) return [bad];
+  const ok = chess.get(target) === undefined && chess.get(behind) === undefined && has(chess, pawn, turn === 'w' ? 'b' : 'w', 'p');
+  return ok ? [] : [bad];
+}
+
+/** Король стороны, которая не ходит, не может стоять под шахом. */
+function waitingKingIssues(chess: Chess, turn: Color): readonly string[] {
+  const other: Color = turn === 'w' ? 'b' : 'w';
+  const attacked = chess.findPiece({ type: 'k', color: other }).some((sq) => chess.isAttacked(sq, turn));
+  return attacked ? ['сторона, которая не ходит, под шахом — такой позиции не бывает'] : [];
+}
+
+function chessPositionIssues(fen: string): readonly string[] {
   const v = validateFen(fen);
-  if (!v.ok) return { ok: false, why: `позиция незаконна: ${v.error ?? 'неверный FEN'}` };
+  if (!v.ok) return [v.error ?? 'неверный FEN'];
+  const [, turn, castling = '-', ep = '-'] = fen.trim().split(/\s+/);
+  const chess = new Chess(fen);
+  const side: Color = turn === 'b' ? 'b' : 'w';
+  return [...waitingKingIssues(chess, side), ...castlingIssues(chess, castling), ...enPassantIssues(chess, ep, side)];
+}
+
+function parseChess(fen: string): Outcome<string> {
   try {
-    return { ok: true, value: new Chess(fen).fen() };
+    const issues = chessPositionIssues(fen);
+    return issues.length === 0 ? { ok: true, value: fen } : { ok: false, why: `позиция незаконна: ${issues.join('; ')}` };
   } catch (e) {
     return { ok: false, why: `позиция незаконна: ${errText(e)}` };
   }
@@ -56,10 +111,11 @@ function parseChess(fen: string): Outcome<string> {
 
 function playChess(fen: string, uci: string): Outcome<string> {
   if (!UCI_RE.test(uci)) return { ok: false, why: `ход «${uci}» не в записи UCI (например d1d8, a7a8q)` };
+  // Новый экземпляр на каждый ход: никакого состояния между линиями и ошибками.
   const chess = new Chess(fen);
   const move = chess.moves({ verbose: true }).find((m) => m.lan === uci);
   if (!move) return { ok: false, why: `ход ${uci} нелегален` };
-  chess.move(move.san);
+  chess.move({ from: move.from, to: move.to, promotion: move.promotion });
   return { ok: true, value: chess.fen() };
 }
 

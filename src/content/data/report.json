@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-11T18:31:14.878Z",
+  "checkedAt": "2026-12-12T03:55:38.089Z",
   "tools": [
     "Stockfish 19",
     "chess.js@1.4.0",
     "draughts-search, 8 полуходов (контроль 6)",
-    "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, розыгрыш 18 полуходов",
+    "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
     "node v22.19.0",
     "stockfish 19, depth 18, threads 1",
-    "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
+    "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
     "ядро шашек src/draughts"
   ],
   "items": [
@@ -26,7 +26,7 @@
         "f1": "hit"
       },
       "title": "Что такое мат",
-      "hash": "3630c8482111c287802d4a23d3e3bbbe9bffb0d5b032449d7ad3c2ec2c92ee68",
+      "hash": "1520cf8ba946fcc75d89ad39654b1bd47b137180c1a6032bb0fa3bb4a8cfcd3f",
       "status": "passed",
       "checks": [
         {
@@ -67,7 +67,7 @@
         "h6": "hit"
       },
       "title": "Шах по вертикали",
-      "hash": "d91a2eb4ea27ef73cbdc364f7131b2bead5afcd6e6ea38eb16969057a3d7a5a3",
+      "hash": "abf79302d74df9dbd743bde5ad2ffb8f2ba176b3b917eb161f3dc86b80f43a13",
       "status": "passed",
       "checks": [
         {
@@ -106,7 +106,7 @@
         "e8": "go"
       },
       "title": "Мат конём",
-      "hash": "eafdf1fe780f18a609167a1c2767ac09ebf100fa8369caec3d582e7a7d15a05e",
+      "hash": "a8f0d3d356a207b3229d2c27f93fe6431dadcd063a4e070d5cf11b4a0ff4013e",
       "status": "passed",
       "checks": [
         {
@@ -142,7 +142,7 @@
         "value": "3q3k/1Q4pp/1p6/2b5/K2B4/2P5/PP6/8 w - - 1 39"
       },
       "title": "Сами",
-      "hash": "4e2bd610cda52b223cf9ec43468d7c751c3f72f40b73744931e34fed422dcb01",
+      "hash": "2654620e8ab54e1d6e6fdffe65c4ec4267c5ec729838f5e3e8e68d6d42d34895",
       "status": "passed",
       "checks": [
         {
@@ -178,7 +178,7 @@
         "value": "5k2/8/3K4/3B2R1/1p4p1/2b1r3/P7/8 w - - 2 58"
       },
       "title": "Сами ещё раз",
-      "hash": "6061457daf25b8a0d1861a9039c77be9a3678f1a74a6fdbe84f6925877f0607f",
+      "hash": "1e845c044944b41cfac2fa31b2bcf604cc8abb85aaf23f546210a6e343c32e5c",
       "status": "passed",
       "checks": [
         {
@@ -220,7 +220,7 @@
         "a6": "hit"
       },
       "title": "Конь бьёт двоих",
-      "hash": "081b116a0dc9dd80a53df1edced5e385ac1123af0f97fcc892b8a0f09afae2b4",
+      "hash": "35e5b5b3fade03450008bed8bdcccc5f4c43d5375d334258c4cc1db88437f1ce",
       "status": "passed",
       "checks": [
         {
@@ -241,8 +241,8 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "единственный ход: 59.Кc5+ (+7,51), второй 59.Кc1+ (−6,07); после 59.Кc5+ Крd4 60.Кxa6 Крd5 … итог +9 (выиграно: ферзь a6)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 59.Кc5+ (+7,51), второй 59.Кc1+ (−6,07); после 59.Кc5+ Крd4 60.Кxa6 итог +9 (баланс измерен после 60.Кxa6 (полуход 3); выиграно: ферзь a6)"
         }
       ]
     },
@@ -260,7 +260,7 @@
         "f5": "go"
       },
       "title": "Король и ладья",
-      "hash": "70ca75708606ea461679e07b1cc3fba5b7edab800255955a10658beb28d19af1",
+      "hash": "7634ca157a716bc092fcff4aa4f5caaccbaaf43c68ede9ac1878dcd803ab4636",
       "status": "passed",
       "checks": [
         {
@@ -281,8 +281,8 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "единственный ход: 66.Кf5+ (+7,59), второй 66.Крe6 (0,00); после 66.Кf5+ Крd3 67.Кxd4 Крc4 … итог +5 (выиграно: ладья d4)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 66.Кf5+ (+7,59), второй 66.Крe6 (0,00); после 66.Кf5+ Крd3 67.Кxd4 итог +5 (баланс измерен после 67.Кxd4 (полуход 3); выиграно: ладья d4)"
         }
       ]
     },
@@ -299,7 +299,7 @@
         "g3": "go"
       },
       "title": "Король и ферзь",
-      "hash": "1c18a31e5a3e260b778f9f96fc737ca0ac2fef2ea1f1945f8f4bf663e067c559",
+      "hash": "49579f5213e4e0629ac960f95dfb402d2e7fb4a1360a6c0c4e84a65874bd81c0",
       "status": "passed",
       "checks": [
         {
@@ -320,8 +320,8 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "единственный ход: 62.Кe2+ (+6,70), второй 62.Кh5+ (−5,16); после 62.Кe2+ Крg5 63.Кxc1 Крf5 … итог +9 (выиграно: ферзь c1)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 62.Кe2+ (+6,70), второй 62.Кh5+ (−5,16); после 62.Кe2+ Крg5 63.Кxc1 итог +9 (баланс измерен после 63.Кxc1 (полуход 3); выиграно: ферзь c1)"
         }
       ]
     },
@@ -335,7 +335,7 @@
         "value": "8/8/7p/1P2kp2/1r1N3P/4K3/8/8 w - - 0 48"
       },
       "title": "Сами",
-      "hash": "6902159d2b91c0cf79f33b32302fda1a0fd983875326ac49ec947949581d3b46",
+      "hash": "d00b143a11917050fd2019c4bced250d07ec89babc8a94028b093ffa16e1a0e7",
       "status": "passed",
       "checks": [
         {
@@ -356,8 +356,8 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "единственный ход: 48.Кc6+ (+6,68), второй 48.Кf3+ (−5,59); после 48.Кc6+ Крd6 49.Кxb4 Крc5 50.Кc6 Крxb5 51.Кd4+ Крc4 52.Кxf5 h5 53.Крe4 Крc5 54.Крe5 Крc6 55.Кg7 Крd7 56.Крf6 Крc6 57.Кxh5 итог +6 (выиграно: ладья b4, пешка f5, пешка h5; потеряно: пешка b5)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 48.Кc6+ (+6,68), второй 48.Кf3+ (−5,59); после 48.Кc6+ Крd6 49.Кxb4 итог +5 (баланс измерен после 49.Кxb4 (полуход 3); выиграно: ладья b4)"
         }
       ]
     },
@@ -371,7 +371,7 @@
         "value": "8/1p2k3/p6R/8/1r4p1/2N5/3K4/8 w - - 0 51"
       },
       "title": "Сами ещё раз",
-      "hash": "1d606f181b6fe3b2ae05dcbce950872b198839665ae0103cdfc0ccc9eee9b17a",
+      "hash": "66de7e22f1cdb1fb33ee42d91741468c0af9841afbf57330d4dafacdbd73c6b4",
       "status": "passed",
       "checks": [
         {
@@ -392,8 +392,8 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "единственный ход: 51.Кd5+ (+5,41), второй 51.Крe3 (0,00); после 51.Кd5+ Крe8 52.Кxb4 b5 53.Лxa6 Крf7 54.Крe3 g3 55.Крf3 g2 56.Крxg2 … итог +7 (выиграно: ладья b4, пешка a6, пешка g2)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 51.Кd5+ (+5,41), второй 51.Крe3 (0,00); после 51.Кd5+ Крe8 52.Кxb4 b5 53.Лxa6 Крf7 54.Крe3 g3 55.Крf3 g2 56.Крxg2 итог +7 (баланс измерен после 56.Крxg2 (полуход 11); выиграно: ладья b4, пешка a6, пешка g2)"
         }
       ]
     },
@@ -408,7 +408,7 @@
       },
       "marks": {},
       "title": "Смотрим на позицию",
-      "hash": "45cea4ed75d4d2aea4d2df558ac58824d89d9d483842c726c52dcf0eb398b132",
+      "hash": "487e9f3542eb50d9ef01f986fb779c8e84ca23afd4fe3040c8e7fa5435d3ee7c",
       "status": "passed",
       "checks": [
         {
@@ -448,7 +448,7 @@
         "a8": "hit"
       },
       "title": "Ищем поле",
-      "hash": "4a6a8563ca9246e8aa0b7c7a3c41cdc0500bb30fc9e47892f23ac8f797cd97f6",
+      "hash": "4682b7acabefcbf992e7afc152b08ce709bff4e783ea1f1465e8f2650f72e256",
       "status": "failed",
       "checks": [
         {
@@ -469,8 +469,8 @@
         {
           "id": "V4-claims",
           "result": "fail",
-          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, розыгрыш 18 полуходов",
-          "note": "утверждение «выигрыш ≥ 5» неверно: после 1.Кc7+ Крd7 2.Кxa8 Крc6 3.Крf1 Крb7 4.Крe2 Крxa8 … итог +2 (выиграно: ладья a8; потеряно: конь a8)"
+          "by": "stockfish 19, depth 18, threads 1; material: stockfish 19, depth 16, threads 1, до тихой позиции, не больше 18 полуходов",
+          "note": "утверждение «выигрыш ≥ 5» неверно: после 1.Кc7+ Крd7 2.Кxa8 Крc6 3.Крf1 Крb7 4.Крe2 Крxa8 итог +2 (баланс измерен после 4…Крxa8 (полуход 8); выиграно: ладья a8; потеряно: конь a8)"
         }
       ]
     },
@@ -490,7 +490,7 @@
         "a8": "hit"
       },
       "title": "Ход Кc7+",
-      "hash": "579d4b20325aa5cd5af03c20ad8ccdf84576d9dd4e2465a71d51111f8ab18696",
+      "hash": "311bc5fca7cfa694cf4b2241d7806e6a029e2b41c27ec1d10d66cfe2aa10b265",
       "status": "passed",
       "checks": [
         {
@@ -529,7 +529,7 @@
         "a8": "hit"
       },
       "title": "Король уходит",
-      "hash": "8ea88fcbf33668db1fa3ccdd323ea9a892ecef49bdce5407e3c4f6eec091ced2",
+      "hash": "9fed893a89714343ef55256af3f99f3352482735149935883ec3543411d0343a",
       "status": "passed",
       "checks": [
         {
@@ -568,7 +568,7 @@
         "a8": "go"
       },
       "title": "Конь берёт ладью",
-      "hash": "66eeaf086bdfaa4a7db5e8833d0ab019d2fd54fdeefde71c17f4f8b2f6a17471",
+      "hash": "b9875602fb333e6da4c432e2792d0259bba9b5f0c8c1b5b4643277a710a4dbaf",
       "status": "passed",
       "checks": [
         {
@@ -607,7 +607,7 @@
         "g8": "hit"
       },
       "title": "Смотрим на позицию",
-      "hash": "68b7f02257465429aae6b845f84727dafd431be549955c390af05e0b11566431",
+      "hash": "59112539b3bcc2b5dc396e64226da6c4d4029579c687631babc348d411ad2c0e",
       "status": "passed",
       "checks": [
         {
@@ -647,7 +647,7 @@
         "c8": "go"
       },
       "title": "Та же картина",
-      "hash": "4d0cd2d2ae286ee4455d261406fb61328774cb7addd2648abb6c525070f47124",
+      "hash": "22e00e4edd478adbb0f20fab49d35c1f04718cf3cb55c5386697f4b70faf0d06",
       "status": "passed",
       "checks": [
         {
@@ -686,7 +686,7 @@
         "g3": "go"
       },
       "title": "Мат ферзём",
-      "hash": "2321d847d24af1ced22abdea86df711385cb5800779a6ac7f83c0839fca945dd",
+      "hash": "4a3554e2cdcd97e7e5a9a7b05025bf94040f839bdfea87761488986e4aa5acc0",
       "status": "passed",
       "checks": [
         {
@@ -722,7 +722,7 @@
         "value": "b5k1/3r1ppp/p7/8/p3P3/7P/5PP1/1R4K1 w - - 0 33"
       },
       "title": "Сами: мат в 2 хода",
-      "hash": "e4a6d697bbaf85b03628e974ba54e28946fbbe49b578526d1f04d04bc96184a7",
+      "hash": "af63319c9b58ddd8718efe94f81b29c0b5fd7c7c78c38679e10681dafe66491d",
       "status": "passed",
       "checks": [
         {
@@ -758,7 +758,7 @@
         "value": "2r2r1k/p5pp/4P3/5R2/8/P5qP/1P6/5R1K w - - 0 32"
       },
       "title": "Сами: две ладьи",
-      "hash": "c011c28d58c73ebde974a9ec365f096d6ee6e82f4b53cc135b50c9a113d5f968",
+      "hash": "5ab260b8c40b0f23530c12a78bc9afa05c1e78af37ffd9cda1b1cd3b49f52bdd",
       "status": "passed",
       "checks": [
         {
@@ -801,7 +801,7 @@
         "f8": "hit"
       },
       "title": "Берём больше",
-      "hash": "b944b9ddebc2aa44dafee92faa16987e7c2873294016b17e9a0168bf8d56c610",
+      "hash": "7a1997e01983de29810f428bb5dbe71643c5a3ce627f4553fec997b7b23d9785",
       "status": "passed",
       "checks": [
         {
@@ -836,10 +836,13 @@
         "value": "W:W23,41,44:B6,18,27,28"
       },
       "marks": {
-        "f6": "go"
+        "f6": "go",
+        "b6": "go",
+        "e5": "hit",
+        "c5": "hit"
       },
       "title": "Вперёд одну или назад две",
-      "hash": "f426e73fef2a1622b19c8507c6c4e64c91d66aa33c7c50c008b854852016be4f",
+      "hash": "0ed3114968714c7c39b7ae7c587d77074203cb7093cb4e6428d2c24b031f3759",
       "status": "passed",
       "checks": [
         {
@@ -877,7 +880,7 @@
         "e5": "go"
       },
       "title": "Дамка — тоже одна",
-      "hash": "708ede014735fdfce1331527404f83a5a3f01909e4be0224e7d158aca15b5621",
+      "hash": "a59d1542e18f0f366da8cdc190b0e4dcfce5173b09a4ef50f9e9faca5ce181d8",
       "status": "passed",
       "checks": [
         {
@@ -912,7 +915,7 @@
         "value": "W:W32,33,46,47:B28"
       },
       "title": "Поровну — выбор ваш",
-      "hash": "3a3b49f012e0826dfb9302add33d3bed9301e7d097be267fd07160bd8e4bac98",
+      "hash": "2befdf1d5249b183db864c1f84ccac7d61af0dd026c778ac066e450e2ad049ef",
       "status": "passed",
       "checks": [
         {
@@ -947,7 +950,7 @@
         "value": "W:W12,K26,39,46:B5,21,23,33"
       },
       "title": "Считают шашки, а не того, кто бьёт",
-      "hash": "08a2617111e8ec0cb9e97920af3cbb40825fbcb8bdb71948b6e298cc293432bb",
+      "hash": "451b86adfe87f65728bd9ad0f55c5d0780a56f6516ce6c94c28b7f0a83fa4f6b",
       "status": "passed",
       "checks": [
         {
@@ -987,7 +990,7 @@
         "d4": "hit"
       },
       "title": "Бить обязательно",
-      "hash": "7bab5d129b7326fc347a3068caa6d4718687211177ec3483b4598f661f6d50a3",
+      "hash": "d33fa0a416cd314df091f50ae0f0f88eb23979aaa94c9a06b6e3722721052a3e",
       "status": "passed",
       "checks": [
         {
@@ -1027,7 +1030,7 @@
         "d4": "hit"
       },
       "title": "Назад тоже бьют",
-      "hash": "16402176ffabdcc985a620191964b0c311c24049754168a5b1a66830a9cf404f",
+      "hash": "2131ae0158918be723b6176eb8ca5a4f63c7b99dca5e0d808d98d3d99f7a2016",
       "status": "passed",
       "checks": [
         {
@@ -1065,7 +1068,7 @@
         "d4": "go"
       },
       "title": "Два взятия — выбираем",
-      "hash": "7f3bd124a6f9f5f06a31169be586de62d8a5ac897156c6dfd28f72ce93854265",
+      "hash": "26542a48d1976ea3844761ace6b5e948e4ae47520caa9f7a702751092c38c0a7",
       "status": "passed",
       "checks": [
         {
@@ -1086,7 +1089,7 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, розыгрыш 18 полуходов",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
           "note": "единственный ход: d4:f2 (0), второй d4:b6 (−2)"
         }
       ]
@@ -1101,7 +1104,7 @@
         "value": "W:W20,21,24:B9,12,13"
       },
       "title": "Ход простой",
-      "hash": "0aaf13c12dfa486e81b3f01be95060fdaaf174910502b1335eb9dd1400817ef2",
+      "hash": "4f1d751fb21b2ca34c144aea020ef385430b7a3ccff472bfe10f1fd3ed267a42",
       "status": "passed",
       "checks": [
         {
@@ -1122,7 +1125,7 @@
         {
           "id": "V4-claims",
           "result": "pass",
-          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, розыгрыш 18 полуходов",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
           "note": "единственный ход: g3-f4 (0), второй a3-b4 (−3)"
         }
       ]
@@ -1137,7 +1140,7 @@
         "value": "W:W22,29,32:B1,8,11,18"
       },
       "title": "Даже если невыгодно",
-      "hash": "02c3b50f5a217e391ebb354660946aa220e5a8ee91d45279ce5cda1090cd77f0",
+      "hash": "99f9ad9cf466b3e029b793a3a5849a3824491821453e9561b1e69d9fab725c0b",
       "status": "passed",
       "checks": [
         {
@@ -1170,7 +1173,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "167c64694927840b9c2eaa4a4bfb798bffe7381fab0b2c3372ba1f07fb76ad91"
     },
     {
       "id": "chess.T02.L1",
@@ -1178,7 +1182,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "331c4023d84c31e9a825984c5ecd2700b525fcd36628ae4b2f187458183fad28"
     },
     {
       "id": "chess.T02.mockup",
@@ -1186,7 +1191,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "dfa984928f6d7f116f0656e009769b5ab1155a306628c8f413f51df5050abc71"
     },
     {
       "id": "chess.T06.L1",
@@ -1194,7 +1200,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "23099ee4f747a10ada35ad78e7f389064d4c938e619bd60ad255f0fa0bda4231"
     },
     {
       "id": "international.MO3.L1",
@@ -1202,7 +1209,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "15dfbb5ae68328ec2ebdc22b46522c4d2f6942134c0907cbca6b55663be49d69"
     },
     {
       "id": "russian.RO3.L1",
@@ -1210,7 +1218,8 @@
       "v5": {
         "id": "V5-license",
         "result": "pass"
-      }
+      },
+      "hash": "600edf3920560a7dc84e155c4a12270acd7ca39cde67a80989b90c3e408e6ddf"
     }
   ]
 }

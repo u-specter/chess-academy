@@ -4,12 +4,18 @@
 // Результат: src/puzzles/data/chess.json (массив ChessPuzzle, см. src/puzzles/types.ts).
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { gzipSync } from 'node:zlib';
 import { Chess } from 'chess.js';
 
 const OUT = new URL('../src/puzzles/data/chess.json', import.meta.url);
+/**
+ * Задачи, исключённые после проверки движком (scripts/verify-chess-pack.mjs): `{ id, reason }`.
+ * Исключение действует как отбраковка chess.js: квоты считаются по полному списку кандидатов,
+ * а на место исключённой задачи встаёт следующая по хешу из той же клетки. Остальные id не меняются.
+ */
+const EXCLUDE = new URL('./chess-pack-exclude.json', import.meta.url);
 const ZSTD = process.env.ZSTD ?? 'zstd';
 // Начало заголовка; в новых выгрузках после OpeningTags есть ещё столбцы (DailyDate)
 const EXPECTED_HEADER = 'PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl';
@@ -287,11 +293,11 @@ function validateLine(fen, moves, themes) {
 }
 
 /** Берёт из клетки `want` задач, прошедших проверку; отбракованные считает. */
-function takeValid(list, want, rejects) {
+function takeValid(list, want, rejects, excluded) {
   const taken = [];
   for (const c of list) {
     if (taken.length === want) break;
-    const reason = validateLine(c.fen, c.moves, c.themes);
+    const reason = excluded.has(`lichess:${c.id}`) ? 'excluded' : validateLine(c.fen, c.moves, c.themes);
     if (reason) { rejects[reason] = (rejects[reason] ?? 0) + 1; continue; }
     taken.push(c);
   }
@@ -312,7 +318,7 @@ function toPuzzle(c) {
 }
 
 /** Стратифицированный отбор с проверкой; клетки, где осталось меньше MIN_CELL, выбрасываются. */
-function select(candidates) {
+function select(candidates, excluded) {
   const { allowed } = chooseMotifs(candidates);
   const cells = groupCells(candidates, allowed);
   const motifs = MOTIF_PRIORITY.filter((m) => allowed.has(m));
@@ -324,7 +330,7 @@ function select(candidates) {
     const avail = (m) => cells.get(`${m}|${b}`)?.length ?? 0;
     const quotas = cellQuotas(motifs, avail, Math.round((TARGET_TOTAL * w) / weightSum));
     for (const [m, want] of quotas) {
-      const taken = takeValid(cells.get(`${m}|${b}`) ?? [], want, rejects);
+      const taken = takeValid(cells.get(`${m}|${b}`) ?? [], want, rejects, excluded);
       if (taken.length < MIN_CELL) droppedCells.push(`${m}|${b}`);
       else picked.push(...taken);
     }
@@ -341,7 +347,7 @@ function report(counts, candidates, result, json) {
       `RD: ${counts.ratingDeviation}, рейтинг: ${counts.rating}, длина: ${counts.length}, битых: ${counts.malformed}`,
     `Прошли фильтры: ${counts.passed}; без тактического тега: ${counts.noMotif}; в резервуарах: ${candidates.length}`,
     `Условные теги не засчитаны (не первый ход ученика): ${JSON.stringify(counts.notFirstMove)}`,
-    `Отбраковано chess.js: ${JSON.stringify(result.rejects)}; выброшено клеток: ${result.droppedCells.join(', ') || 'нет'}`,
+    `Отбраковано (chess.js и список исключений): ${JSON.stringify(result.rejects)}; выброшено клеток: ${result.droppedCells.join(', ') || 'нет'}`,
     `Задач в пакете: ${result.picked.length}; размер ${json.length} Б, gzip ${gzipSync(json, { level: 9 }).length} Б`,
     `Мотивы (${ordered.length}): ${ordered.join(', ')}`,
     'Клетки (мотив: корзины 600…2000):',
@@ -353,11 +359,20 @@ function report(counts, candidates, result, json) {
   process.stdout.write(lines.join('\n') + '\n');
 }
 
+/** Список исключений: массив `{ id: 'lichess:…', reason: '…' }`; битый файл — ошибка сборки. */
+function readExcluded() {
+  const list = JSON.parse(readFileSync(EXCLUDE, 'utf8'));
+  const valid = Array.isArray(list) && list.every((e) => /^lichess:[A-Za-z0-9]+$/.test(e?.id) && typeof e.reason === 'string' && e.reason);
+  if (!valid) throw new Error('chess-pack-exclude.json: нужен массив { id: "lichess:…", reason: "…" }');
+  return new Set(list.map((e) => e.id));
+}
+
 async function main() {
   const zstPath = process.argv[2];
   if (!zstPath) throw new Error('Укажите путь к lichess_db_puzzle.csv.zst');
+  const excluded = readExcluded();
   const { candidates, counts } = await readCandidates(zstPath);
-  const result = select(candidates);
+  const result = select(candidates, excluded);
   const puzzles = [...result.picked]
     .sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .map(toPuzzle);

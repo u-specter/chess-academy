@@ -232,9 +232,9 @@ const checkedAt = computed(() => ruDate(data.value?.report?.checkedAt));
 }
 
 .tools summary {
-  min-height: var(--tap);
-  display: flex;
-  align-items: center;
+  /* list-item оставляет стандартный треугольник раскрытия; высота — под палец */
+  display: list-item;
+  padding: 10px 0;
   cursor: pointer;
   font-weight: 800;
 }

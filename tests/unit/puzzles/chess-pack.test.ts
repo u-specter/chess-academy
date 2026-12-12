@@ -1,17 +1,22 @@
 import { Chess, type Move } from 'chess.js';
 import { describe, expect, it } from 'vitest';
+import excludeRaw from '../../../scripts/chess-pack-exclude.json?raw';
 import raw from '../../../src/puzzles/data/chess.json?raw';
 import { CHESS_MOTIFS } from '../../../src/puzzles/motifs-chess';
 import type { ChessPuzzle } from '../../../src/puzzles/types';
 
 // Пакет задач Lichess, собранный scripts/build-chess-pack.mjs (контракт: src/puzzles/CONTRACT.md, раздел A)
 const PACK = JSON.parse(raw) as readonly ChessPuzzle[];
+// Задачи, исключённые после проверки Stockfish (модуль K): сборщик их больше не берёт
+const EXCLUDED = JSON.parse(excludeRaw) as readonly { readonly id: string; readonly reason: string }[];
 
 const MIN_RATING = 600;
 const MAX_RATING = 2200; // не включая
 const BUCKET = 200;
 const MIN_CELL = 3;
 const MAX_STUDENT_MOVES = 4;
+/** Проигрывание 1500+ линий в chess.js под параллельной нагрузкой не укладывается в 5 с по умолчанию. */
+const HEAVY_TIMEOUT_MS = 30_000;
 const META_TAGS = new Set([
   'short', 'long', 'veryLong', 'oneMove', 'opening', 'middlegame', 'endgame', 'advantage', 'crushing',
   'equality', 'master', 'masterVsMaster', 'superGM', 'mate',
@@ -113,7 +118,7 @@ describe('пакет шахматных задач Lichess', () => {
       else if (p.themes.some(isMateTag) && !result.isCheckmate()) errors.push(`${p.id}: нет мата`);
     }
     expect(errors).toEqual([]);
-  });
+  }, HEAVY_TIMEOUT_MS);
 
   it.each(Object.keys(FIRST_MOVE_RULES))('мотив %s — это первый ход ученика', (motif) => {
     const puzzles = PACK.filter((p) => p.motif === motif);
@@ -124,7 +129,7 @@ describe('пакет шахматных задач Lichess', () => {
       return !rule?.(move, after);
     });
     expect(wrong.map((p) => p.id)).toEqual([]);
-  });
+  }, HEAVY_TIMEOUT_MS);
 
   it('в каждой непустой клетке «мотив × корзина 200» не меньше трёх задач', () => {
     const cells = new Map<string, number>();
@@ -140,6 +145,16 @@ describe('пакет шахматных задач Lichess', () => {
     for (const p of PACK) {
       const sister = PACK.find((q) => q.id !== p.id && q.motif === p.motif && Math.abs(q.rating - p.rating) <= BUCKET);
       expect(sister, p.id).toBeDefined();
+    }
+  }, HEAVY_TIMEOUT_MS);
+
+  it('исключённые после проверки движком задачи в пакет не попали', () => {
+    expect(EXCLUDED.length).toBeGreaterThan(0);
+    const ids = new Set(PACK.map((p) => p.id));
+    for (const e of EXCLUDED) {
+      expect(e.id).toMatch(/^lichess:[A-Za-z0-9]+$/);
+      expect(e.reason.trim(), e.id).not.toBe('');
+      expect(ids.has(e.id), e.id).toBe(false);
     }
   });
 

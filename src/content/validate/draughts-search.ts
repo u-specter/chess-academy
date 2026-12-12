@@ -19,6 +19,24 @@ export const WIN = 1000;
 export const WIN_THRESHOLD = WIN - 200;
 /** Сколько полуходов взятий разрешено продолжать после основной глубины. */
 export const QUIESCENCE_CAP = 16;
+/**
+ * Бюджет узлов на один вызов поиска (детерминирован, в отличие от времени). Около 35 тыс. узлов/с:
+ * 300 тыс. — порядка 10 с. Полная доска 10×10 на глубине 8 — около 70 тыс. узлов.
+ */
+export const DEFAULT_NODE_BUDGET = 300_000;
+
+export interface SearchOptions {
+  /** Предел узлов; превышен — SearchBudgetError. */
+  readonly budget?: number;
+}
+
+/** Поиск прерван: превышен бюджет узлов. Валидатор ставит 'unverifiable'. */
+export class SearchBudgetError extends Error {
+  constructor(readonly budget: number) {
+    super(`перебор превысил бюджет ${budget.toLocaleString('ru-RU')} узлов`);
+    this.name = 'SearchBudgetError';
+  }
+}
 
 export interface RootScore {
   readonly move: Move;
@@ -41,6 +59,11 @@ export interface SearchResult {
 interface Stats {
   nodes: number;
   truncated: boolean;
+  readonly budget: number;
+}
+
+function newStats(opts: SearchOptions): Stats {
+  return { nodes: 0, truncated: false, budget: opts.budget ?? DEFAULT_NODE_BUDGET };
 }
 
 interface Scored {
@@ -71,6 +94,7 @@ export function orderedMoves(pos: Position): Move[] {
 
 function negamax(pos: Position, depth: number, alpha: number, beta: number, ply: number, stats: Stats): Scored {
   stats.nodes += 1;
+  if (stats.nodes > stats.budget) throw new SearchBudgetError(stats.budget);
   const moves = orderedMoves(pos);
   if (moves.length === 0) return { score: -(WIN - ply), pv: [] };
   const capturing = (moves[0] as Move).captured.length > 0;
@@ -91,9 +115,9 @@ function negamax(pos: Position, depth: number, alpha: number, beta: number, ply:
   return best;
 }
 
-/** Точные оценки всех ходов корня на глубине depth (полуходов). */
-export function searchRoot(pos: Position, depth: number): SearchResult {
-  const stats: Stats = { nodes: 0, truncated: false };
+/** Точные оценки всех ходов корня на глубине depth (полуходов). Сверх бюджета — SearchBudgetError. */
+export function searchRoot(pos: Position, depth: number, opts: SearchOptions = {}): SearchResult {
+  const stats = newStats(opts);
   const scores = orderedMoves(pos).map((move): RootScore => {
     const child = negamax(applyMove(pos, move), depth - 1, -Infinity, Infinity, 1, stats);
     return { move, score: -child.score, pv: [move, ...child.pv] };
@@ -103,8 +127,8 @@ export function searchRoot(pos: Position, depth: number): SearchResult {
 }
 
 /** Лучший ход на глубине depth или null, если ходов нет. */
-export function bestMove(pos: Position, depth: number): RootScore | null {
-  const stats: Stats = { nodes: 0, truncated: false };
+export function bestMove(pos: Position, depth: number, opts: SearchOptions = {}): RootScore | null {
+  const stats = newStats(opts);
   const moves = orderedMoves(pos);
   if (moves.length === 0) return null;
   const root = negamax(pos, depth, -Infinity, Infinity, 0, stats);

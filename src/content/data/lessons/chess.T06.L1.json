@@ -85,5 +85,5 @@
     { "sourceId": "src.fide-laws", "locator": "E01, определение мата (пересказ, номер статьи не сверен)" }
   ],
   "provenanceId": "prov.chess.T06.L1",
-  "status": "approved"
+  "status": "draft"
 }

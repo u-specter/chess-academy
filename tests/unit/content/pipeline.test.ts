@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { fenFromAlgebraic } from '../../../src/draughts/ui/setup';
-import type { CheckResult, ContentReport, Lesson, LessonStep, Provenance, Source, Topic } from '../../../src/content/types';
+import type { CheckResult, Lesson, LessonStep, Provenance, ReportItem, Source, Topic } from '../../../src/content/types';
 import {
   catalogIssues,
   checkSchema,
@@ -17,13 +17,16 @@ import {
 } from '../../../src/content/validate/schema';
 import { checkLegal } from '../../../src/content/validate/legal';
 import { checkLicense, countSentences } from '../../../src/content/validate/license';
-import { canonicalJson, stepHash } from '../../../src/content/validate/hash';
+import { canonicalJson, lessonHash, stepHash, type LessonInputs } from '../../../src/content/validate/hash';
 import {
   buildItem,
   buildReport,
+  failedApproved,
   freshnessIssues,
   lessonEntry,
   mergeReport,
+  NO_ENGINE_BY,
+  preserveEngineVerdicts,
   stepStatus,
 } from '../../../src/content/validate/report';
 import { fixture } from './fixtures/load';
@@ -51,6 +54,7 @@ function withStep(lesson: Lesson, patch: Partial<LessonStep>, i = 0): Lesson {
 }
 
 const pass = (id: CheckResult['id']): CheckResult => ({ id, result: 'pass' });
+const inputs: LessonInputs = { topics, sources, provenance: new Map([chessProv, russianProv].map((p) => [p.id, p] as const)) };
 
 describe('фикстуры совпадают с макетами', () => {
   it('позиции фикстур — те самые позиции макетов', () => {
@@ -216,6 +220,41 @@ describe('V2 легальность: шахматы', () => {
   });
 });
 
+describe('V2 легальность: шахматы — тонкости FEN', () => {
+  const at = (fen: string): LessonStep => ({ ...step(chessLesson), position: { format: 'fen', value: fen }, expected: [], mistakes: [], marks: undefined });
+
+  it('шах стороне, которая не ходит, — позиция невозможна', () => {
+    // Ход белых, а чёрный король на e8 под шахом ладьи e1.
+    const r = checkLegal(at('4k3/8/8/8/8/8/8/K3R3 w - - 0 1'), 'chess');
+    expect(r.result).toBe('fail');
+    expect(r.note).toMatch(/шах/);
+  });
+
+  it('взятие на проходе: поле должно быть согласовано', () => {
+    // Чёрная пешка только что сходила e7-e5: поле e6 законно.
+    expect(checkLegal(at('4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1'), 'chess').result).toBe('pass');
+    // Пешки на e5 нет — e6 не может быть полем взятия на проходе.
+    const r = checkLegal(at('4k3/8/8/5P2/8/8/8/4K3 w - e6 0 1'), 'chess');
+    expect(r.result).toBe('fail');
+    expect(r.note).toMatch(/проход/);
+    // Поле за пешкой (e7) занято.
+    expect(checkLegal(at('4k3/4p3/8/4pP2/8/8/8/4K3 w - e6 0 1'), 'chess').result).toBe('fail');
+  });
+
+  it('права рокировки: король и ладья на своих полях', () => {
+    expect(checkLegal(at('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1'), 'chess').result).toBe('pass');
+    const noRook = checkLegal(at('r3k3/8/8/8/8/8/8/R3K2R w KQkq - 0 1'), 'chess');
+    expect(noRook.result).toBe('fail');
+    expect(noRook.note).toMatch(/рокиров/);
+    expect(checkLegal(at('r3k2r/8/8/8/8/8/8/R4K1R w K - 0 1'), 'chess').result).toBe('fail');
+  });
+
+  it('каждая линия и ошибка разбираются с позиции шага, а не продолжают друг друга', () => {
+    const twice = { ...step(chessLesson), expected: [{ line: ['d1d8'] }, { line: ['d1d8'] }], mistakes: [{ move: 'd1d2', text: '' }] };
+    expect(checkLegal(twice, 'chess').result).toBe('pass');
+  });
+});
+
 describe('V2 легальность: шашки', () => {
   it('задача из макета: c3-b4, a5:c3, b2:d4:f6 легальны', () => {
     const r = checkLegal(step(russianLesson), 'russian');
@@ -262,7 +301,11 @@ function base10(): LessonStep {
   };
 }
 
+
 describe('V5 лицензия и происхождение', () => {
+  const withSource = (id: string): Lesson => ({ ...chessLesson, sources: [...chessLesson.sources, { sourceId: id, locator: 'гл. 3' }] });
+  const withFrom = (from: string): Provenance => ({ ...chessProv, positions: [{ step: 1, from }, { step: 2, from: 'lichess:00Mbv' }] });
+
   it('зелёный источник и полный журнал — pass', () => {
     expect(checkLicense(chessLesson, sources, chessProv)).toMatchObject({ id: 'V5-license', result: 'pass' });
     expect(checkLicense(russianLesson, sources, russianProv).result).toBe('pass');
@@ -275,23 +318,32 @@ describe('V5 лицензия и происхождение', () => {
   });
 
   it('красный источник запрещён', () => {
-    const lesson = { ...chessLesson, sources: [...chessLesson.sources, { sourceId: 'src.red-site', locator: '/' }] };
-    expect(checkLicense(lesson, sources, chessProv).note).toMatch(/красн/);
+    expect(checkLicense(withSource('src.red-site'), sources, chessProv).note).toMatch(/красн/);
+  });
+
+  it('жёлтый источник для идей разрешён', () => {
+    expect(checkLicense(withSource('src.yellow-book'), sources, chessProv).result).toBe('pass');
+  });
+
+  it('происхождение позиции: известные префиксы ведут к зелёным карточкам', () => {
+    for (const from of ['lichess:00Mbv', 'design/screens/Puzzle.dc.html:145', 'src.design-mockup: макет, экран 2']) {
+      expect(checkLicense(chessLesson, sources, withFrom(from)).result, from).toBe('pass');
+    }
+    expect(checkLicense(russianLesson, sources, { ...russianProv, positions: [{ step: 1, from: 'gen:draughts-core seed 7' }] }).result).toBe('pass');
   });
 
   it('позиция из жёлтого источника запрещена', () => {
-    const prov = { ...chessProv, positions: [{ step: 1, from: 'src.yellow-book, с. 41' }, { step: 2, from: 'lichess:00Mbv' }] };
-    const lesson = { ...chessLesson, sources: [...chessLesson.sources, { sourceId: 'src.yellow-book', locator: 'гл. 3' }] };
-    const r = checkLicense(lesson, sources, prov);
+    const r = checkLicense(withSource('src.yellow-book'), sources, withFrom('src.yellow-book: с. 41'));
     expect(r.result).toBe('fail');
     expect(r.note).toMatch(/жёлт/);
   });
 
-  it('жёлтый источник для идей разрешён, но позиции нужен зелёный', () => {
-    const ideas = { ...chessLesson, sources: [...chessLesson.sources, { sourceId: 'src.yellow-book', locator: 'гл. 3' }] };
-    expect(checkLicense(ideas, sources, chessProv).result).toBe('pass');
-    const onlyYellow = { ...chessLesson, sources: [{ sourceId: 'src.yellow-book', locator: 'гл. 3' }] };
-    expect(checkLicense(onlyYellow, sources, chessProv).note).toMatch(/зелён/);
+  it('нераспознанное происхождение и неизвестная карточка — fail', () => {
+    expect(checkLicense(chessLesson, sources, withFrom('из книги, с. 41')).note).toMatch(/не распознано/);
+    expect(checkLicense(chessLesson, sources, withFrom('src.nowhere: с. 1')).note).toMatch(/src\.nowhere/);
+    // gen: ведёт к src.draughts-core; без карточки — fail.
+    const noCore = sources.filter((s) => s.id !== 'src.draughts-core');
+    expect(checkLicense(chessLesson, noCore, withFrom('gen:seed 1')).note).toMatch(/src\.draughts-core/);
   });
 
   it('нет журнала или он не покрывает шаг', () => {
@@ -304,6 +356,15 @@ describe('V5 лицензия и происхождение', () => {
     expect(checkLicense(chessLesson, sources, russianProv).result).toBe('fail');
   });
 
+  it('approved урок требует проверки владельцем: reviewedBy и reviewedAt', () => {
+    const unreviewed = { ...chessProv, reviewedBy: null, reviewedAt: null };
+    const r = checkLicense(chessLesson, sources, unreviewed);
+    expect(r.result).toBe('fail');
+    expect(r.note).toMatch(/владел/);
+    expect(checkLicense(chessLesson, sources, { ...chessProv, reviewedAt: null }).result).toBe('fail');
+    expect(checkLicense({ ...chessLesson, status: 'draft' }, sources, unreviewed).result).toBe('pass');
+  });
+
   it('цитаты: не больше двух фраз и с локатором', () => {
     const long = { text: 'Раз. Два. Три.', sourceId: 'src.design-mockup', locator: 'с. 1' };
     expect(checkLicense(chessLesson, sources, { ...chessProv, quotes: [long] }).note).toMatch(/фраз/);
@@ -311,10 +372,17 @@ describe('V5 лицензия и происхождение', () => {
     expect(checkLicense(chessLesson, sources, { ...chessProv, quotes: [noLoc] }).note).toMatch(/локатор/);
   });
 
-  it('подсчёт фраз не путает сокращения', () => {
+  it('подсчёт фраз: сокращения из списка не рвут фразу', () => {
     expect(countSentences('Смотри гл. 3, с. 41.')).toBe(1);
+    expect(countSentences('Это, т. е. вилка, см. п. 2 и ст. 5.')).toBe(1);
     expect(countSentences('Первая фраза! Вторая фраза?')).toBe(2);
     expect(countSentences('Раз. Два. Три.')).toBe(3);
+  });
+
+  it('подсчёт фраз: граница и перед цифрой, строчной буквой, тире', () => {
+    expect(countSentences('Белые начинают. 1. Лd8 мат.')).toBe(3);
+    expect(countSentences('Раз. два.')).toBe(2);
+    expect(countSentences('Ход сделан. — Теперь мат.')).toBe(2);
   });
 });
 
@@ -322,31 +390,69 @@ describe('хеш шага', () => {
   const s = step(chessLesson);
 
   it('sha256 в hex, стабилен', () => {
-    expect(stepHash(s)).toMatch(/^[0-9a-f]{64}$/);
-    expect(stepHash(s)).toBe(stepHash(JSON.parse(JSON.stringify(s)) as LessonStep));
+    expect(stepHash(s, 'chess')).toMatch(/^[0-9a-f]{64}$/);
+    expect(stepHash(s, 'chess')).toBe(stepHash(JSON.parse(JSON.stringify(s)) as LessonStep, 'chess'));
   });
 
   it('правка текста, заголовка, режима и текста ошибки не меняет хеш', () => {
     const edited = { ...s, title: 'Другое', text: 'Другой текст', mode: 'solo' as const, mistakes: s.mistakes.map((m) => ({ ...m, text: 'иначе' })) };
-    expect(stepHash(edited)).toBe(stepHash(s));
+    expect(stepHash(edited, 'chess')).toBe(stepHash(s, 'chess'));
   });
 
-  it('правка хода, позиции, утверждения или пометок меняет хеш', () => {
-    const h = stepHash(s);
-    expect(stepHash({ ...s, expected: [{ line: ['d1d7'] }] })).not.toBe(h);
-    expect(stepHash({ ...s, position: { ...s.position, value: CHESS_FEN.replace(' 0 1', ' 0 2') } })).not.toBe(h);
-    expect(stepHash({ ...s, claims: [] })).not.toBe(h);
-    expect(stepHash({ ...s, marks: {} })).not.toBe(h);
-    expect(stepHash({ ...s, mistakes: [{ move: 'd1d2', text: '' }] })).not.toBe(h);
+  it('правка хода, позиции, утверждения, пометок или игры меняет хеш', () => {
+    const h = stepHash(s, 'chess');
+    expect(stepHash({ ...s, expected: [{ line: ['d1d7'] }] }, 'chess')).not.toBe(h);
+    expect(stepHash({ ...s, position: { ...s.position, value: CHESS_FEN.replace(' 0 1', ' 0 2') } }, 'chess')).not.toBe(h);
+    expect(stepHash({ ...s, claims: [] }, 'chess')).not.toBe(h);
+    expect(stepHash({ ...s, marks: {} }, 'chess')).not.toBe(h);
+    expect(stepHash({ ...s, mistakes: [{ move: 'd1d2', text: '' }] }, 'chess')).not.toBe(h);
+    const r = step(russianLesson);
+    expect(stepHash(r, 'russian')).not.toBe(stepHash(r, 'international'));
   });
 
   it('порядок ключей не важен, отсутствие и undefined — одно и то же', () => {
     expect(canonicalJson({ b: 1, a: { d: 2, c: 3 } })).toBe('{"a":{"c":3,"d":2},"b":1}');
     const noMarks = { ...s, marks: undefined };
     const { marks: _drop, ...without } = s;
-    expect(stepHash(noMarks)).toBe(stepHash(without as LessonStep));
+    expect(stepHash(noMarks, 'chess')).toBe(stepHash(without as LessonStep, 'chess'));
   });
 });
+
+describe('хеш входов урока (V1/V5 зависят от других файлов)', () => {
+  const h = lessonHash(chessLesson, inputs);
+
+  it('стабилен и не зависит от текста шагов и названия урока', () => {
+    expect(h).toMatch(/^[0-9a-f]{64}$/);
+    expect(lessonHash({ ...withStep(chessLesson, { text: 'другой' }), title: 'Иначе' }, inputs)).toBe(h);
+  });
+
+  it('меняется от игры, темы, источников урока, provenanceId и статуса', () => {
+    expect(lessonHash({ ...chessLesson, game: 'russian' }, inputs)).not.toBe(h);
+    expect(lessonHash({ ...chessLesson, topic: 'russian.RO3' }, inputs)).not.toBe(h);
+    expect(lessonHash({ ...chessLesson, sources: [] }, inputs)).not.toBe(h);
+    expect(lessonHash({ ...chessLesson, provenanceId: 'prov.x' }, inputs)).not.toBe(h);
+    expect(lessonHash({ ...chessLesson, status: 'draft' }, inputs)).not.toBe(h);
+  });
+
+  it('меняется от журнала, карточек источников и темы', () => {
+    const prov = new Map(inputs.provenance);
+    prov.set(chessProv.id, { ...chessProv, reviewedBy: null });
+    expect(lessonHash(chessLesson, { ...inputs, provenance: prov })).not.toBe(h);
+    const recolored = sources.map((x) => (x.id === 'src.design-mockup' ? { ...x, license: { ...x.license, light: 'yellow' as const } } : x));
+    expect(lessonHash(chessLesson, { ...inputs, sources: recolored })).not.toBe(h);
+    const retitled = topics.map((t) => (t.id === 'chess.T06' ? { ...t, requires: ['chess.R05'] } : t));
+    expect(lessonHash(chessLesson, { ...inputs, topics: retitled })).not.toBe(h);
+  });
+
+  it('не меняется от чужих карточек и тем', () => {
+    const more = [...sources, { ...sources[0]!, id: 'src.other' }];
+    expect(lessonHash(chessLesson, { ...inputs, sources: more })).toBe(h);
+    expect(lessonHash(chessLesson, { ...inputs, topics: topics.filter((t) => t.id === 'chess.T06') })).toBe(h);
+  });
+});
+
+const entry = (lesson: Lesson, items: readonly ReportItem[], v5: CheckResult) =>
+  lessonEntry(lesson.id, items, v5, lessonHash(lesson, inputs));
 
 describe('отчёт', () => {
   it('статус шага: failed > unverifiable > passed; skip не влияет', () => {
@@ -359,14 +465,14 @@ describe('отчёт', () => {
   it('запись шага несёт ref, хеш, позицию и проверки', () => {
     const item = buildItem(chessLesson, step(chessLesson), [pass('V1-schema'), pass('V2-legal')]);
     expect(item).toMatchObject({ ref: 'chess.T06.L1#1', lessonId: 'chess.T06.L1', step: 1, game: 'chess', status: 'passed', title: 'Смотрим на позицию' });
-    expect(item.hash).toBe(stepHash(step(chessLesson)));
+    expect(item.hash).toBe(stepHash(step(chessLesson), 'chess'));
     expect(item.marks).toEqual({ d1: 'go', d8: 'go', g8: 'hit' });
   });
 
-  it('статус урока учитывает V5', () => {
+  it('итог урока учитывает V5 и несёт хеш входов', () => {
     const items = [buildItem(chessLesson, step(chessLesson), [pass('V1-schema')])];
-    expect(lessonEntry(chessLesson.id, items, pass('V5-license')).status).toBe('passed');
-    expect(lessonEntry(chessLesson.id, items, { id: 'V5-license', result: 'fail' }).status).toBe('failed');
+    expect(entry(chessLesson, items, pass('V5-license'))).toMatchObject({ status: 'passed', hash: lessonHash(chessLesson, inputs) });
+    expect(entry(chessLesson, items, { id: 'V5-license', result: 'fail' }).status).toBe('failed');
   });
 
   it('порядок записей: по lessonId, затем по шагу', () => {
@@ -382,23 +488,20 @@ describe('отчёт', () => {
 
   it('--only: заменяет записи урока, сохраняет остальные, выбрасывает удалённые уроки', () => {
     const v = pass('V5-license');
+    const gone = { ...buildItem(russianLesson, step(russianLesson), [pass('V2-legal')]), ref: 'gone.L1#1', lessonId: 'gone.L1' };
     const old = buildReport({
       checkedAt: 'old',
       tools: ['x'],
-      items: [
-        buildItem(chessLesson, step(chessLesson), [{ id: 'V2-legal', result: 'fail' }]),
-        buildItem(russianLesson, step(russianLesson), [pass('V2-legal')]),
-        { ...buildItem(russianLesson, step(russianLesson), [pass('V2-legal')]), ref: 'gone.L1#1', lessonId: 'gone.L1' },
-      ],
-      lessons: [lessonEntry('chess.T06.L1', [], v), lessonEntry('russian.RO3.L1', [], v), lessonEntry('gone.L1', [], v)],
+      items: [buildItem(chessLesson, step(chessLesson), [{ id: 'V2-legal', result: 'fail' }]), buildItem(russianLesson, step(russianLesson), [pass('V2-legal')]), gone],
+      lessons: [entry(chessLesson, [], v), entry(russianLesson, [], v), { ...entry(russianLesson, [], v), id: 'gone.L1' }],
     });
     const fresh = buildReport({
       checkedAt: 'new',
       tools: ['y'],
       items: [buildItem(chessLesson, step(chessLesson), [pass('V2-legal')])],
-      lessons: [lessonEntry('chess.T06.L1', [], v)],
+      lessons: [entry(chessLesson, [], v)],
     });
-    const merged: ContentReport = mergeReport(old, fresh, ['chess.T06.L1'], allIds);
+    const merged = mergeReport(old, fresh, ['chess.T06.L1'], allIds);
     expect(merged.items.map((i) => `${i.ref}:${i.status}`)).toEqual(['chess.T06.L1#1:passed', 'russian.RO3.L1#1:passed']);
     expect(merged.lessons.map((l) => l.id)).toEqual(['chess.T06.L1', 'russian.RO3.L1']);
     expect(merged.checkedAt).toBe('new');
@@ -406,43 +509,90 @@ describe('отчёт', () => {
   });
 });
 
+describe('прогон без Stockfish', () => {
+  const noEngine = (id: 'V3-solution' | 'V4-claims'): CheckResult => ({ id, result: 'unverifiable', by: NO_ENGINE_BY, note: 'Stockfish не найден' });
+  const engine = (id: 'V3-solution' | 'V4-claims', result: 'pass' | 'fail'): CheckResult => ({ id, result, by: 'stockfish 19, depth 18, threads 1' });
+  const v5 = pass('V5-license');
+  const report = (checks: readonly CheckResult[], lesson = chessLesson) => {
+    const items = lesson.steps.map((s) => buildItem(lesson, s, [pass('V1-schema'), pass('V2-legal'), ...checks]));
+    return buildReport({ checkedAt: 'd', tools: [], items, lessons: [entry(lesson, items, v5)] });
+  };
+
+  it('прежний вердикт движка не затирается «Stockfish не найден», если шаг не менялся', () => {
+    const before = report([engine('V3-solution', 'fail'), engine('V4-claims', 'pass')]);
+    const after = preserveEngineVerdicts(report([noEngine('V3-solution'), noEngine('V4-claims')]), before);
+    const first = after.items[0]!;
+    expect(first.checks.find((c) => c.id === 'V3-solution')).toMatchObject({ result: 'fail' });
+    expect(first.checks.find((c) => c.id === 'V4-claims')).toMatchObject({ result: 'pass' });
+    expect(first.status).toBe('failed');
+    expect(after.lessons[0]!.status).toBe('failed');
+  });
+
+  it('если шаг изменился, прежний вердикт устарел и не переносится', () => {
+    const before = report([engine('V3-solution', 'pass'), engine('V4-claims', 'pass')]);
+    const edited = withStep(chessLesson, { claims: [] });
+    const after = preserveEngineVerdicts(report([noEngine('V3-solution'), noEngine('V4-claims')], edited), before);
+    expect(after.items[0]!.status).toBe('unverifiable');
+  });
+
+  it('approved шахматный урок с «Stockfish не найден» — ошибка; шашечная недостаточная глубина — нет', () => {
+    const r = report([noEngine('V3-solution'), engine('V4-claims', 'pass')]);
+    expect(failedApproved([chessLesson], r)).toEqual(['chess.T06.L1']);
+    expect(freshnessIssues([chessLesson], r, inputs).join()).toMatch(/Stockfish/);
+    const deep: CheckResult = { id: 'V3-solution', result: 'unverifiable', by: 'draughts-search, 10 полуходов', note: 'не хватило глубины' };
+    const approvedRussian = { ...russianLesson, status: 'approved' as const };
+    const rr = report([deep], approvedRussian);
+    expect(failedApproved([approvedRussian], rr)).toEqual([]);
+  });
+});
+
 describe('свежесть отчёта (функция)', () => {
   const v = pass('V5-license');
   const items = chessLesson.steps.map((s) => buildItem(chessLesson, s, [pass('V1-schema')]));
-  const good = buildReport({ checkedAt: 'd', tools: [], items, lessons: [lessonEntry(chessLesson.id, items, v)] });
+  const good = buildReport({ checkedAt: 'd', tools: [], items, lessons: [entry(chessLesson, items, v)] });
 
   it('свежий отчёт — без замечаний', () => {
-    expect(freshnessIssues([chessLesson], good)).toEqual([]);
+    expect(freshnessIssues([chessLesson], good, inputs)).toEqual([]);
   });
 
   it('нет отчёта при наличии уроков — громкая ошибка; без уроков — норма', () => {
-    expect(freshnessIssues([chessLesson], null).join()).toMatch(/report\.json/);
-    expect(freshnessIssues([], null)).toEqual([]);
+    expect(freshnessIssues([chessLesson], null, inputs).join()).toMatch(/report\.json/);
+    expect(freshnessIssues([], null, inputs)).toEqual([]);
   });
 
   it('шаг поменяли без перепроверки — хеш устарел', () => {
     const edited = withStep(chessLesson, { expected: [{ line: ['d1d7'] }] });
-    expect(freshnessIssues([edited], good).join()).toMatch(/chess\.T06\.L1#1.*хеш/);
+    expect(freshnessIssues([edited], good, inputs).join()).toMatch(/chess\.T06\.L1#1.*хеш/);
+  });
+
+  it('поменяли журнал, карточку источника или тему — входы урока устарели', () => {
+    const prov = new Map(inputs.provenance);
+    prov.set(chessProv.id, { ...chessProv, positions: [] });
+    expect(freshnessIssues([chessLesson], good, { ...inputs, provenance: prov }).join()).toMatch(/chess\.T06\.L1:.*входы/);
+    const noLesson = { ...good, lessons: good.lessons.map((l) => ({ ...l, hash: undefined as unknown as string })) };
+    expect(freshnessIssues([chessLesson], noLesson, inputs).join()).toMatch(/входы/);
   });
 
   it('шага нет в отчёте', () => {
     const more = { ...chessLesson, steps: [...chessLesson.steps, { ...step(chessLesson), n: 3 }] };
-    expect(freshnessIssues([more], good).join()).toMatch(/#3/);
+    expect(freshnessIssues([more], good, inputs).join()).toMatch(/#3/);
   });
 
   it('записи удалённого урока — лишние', () => {
-    expect(freshnessIssues([], good).join()).toMatch(/нет такого урока/);
+    expect(freshnessIssues([], good, inputs).join()).toMatch(/нет такого урока/);
   });
 
   it('approved урок с failed шагом не проходит; draft — проходит', () => {
     const failed = chessLesson.steps.map((s) => buildItem(chessLesson, s, [{ id: 'V2-legal', result: 'fail' }]));
-    const bad = buildReport({ checkedAt: 'd', tools: [], items: failed, lessons: [lessonEntry(chessLesson.id, failed, v)] });
-    expect(freshnessIssues([chessLesson], bad).join()).toMatch(/approved/);
-    expect(freshnessIssues([{ ...chessLesson, status: 'draft' }], bad)).toEqual([]);
+    const bad = buildReport({ checkedAt: 'd', tools: [], items: failed, lessons: [entry(chessLesson, failed, v)] });
+    expect(freshnessIssues([chessLesson], bad, inputs).join()).toMatch(/approved/);
+    const draft = { ...chessLesson, status: 'draft' as const };
+    const badDraft = { ...bad, lessons: [entry(draft, failed, v)] };
+    expect(freshnessIssues([draft], badDraft, inputs)).toEqual([]);
   });
 
   it('approved урок с проваленной V5 не проходит', () => {
-    const bad = { ...good, lessons: [lessonEntry(chessLesson.id, items, { id: 'V5-license', result: 'fail' })] };
-    expect(freshnessIssues([chessLesson], bad).join()).toMatch(/approved/);
+    const bad = { ...good, lessons: [entry(chessLesson, items, { id: 'V5-license', result: 'fail' })] };
+    expect(freshnessIssues([chessLesson], bad, inputs).join()).toMatch(/approved/);
   });
 });

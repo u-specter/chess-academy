@@ -1,27 +1,28 @@
 /**
  * V3 (решение) и V4 (утверждения) — CONTRACT.md, «Правила проверки». Только Node.
  *
- * Глубины (полуходы) выбраны так, чтобы приёмочные тесты шли < 60 с; записываются в `by`:
+ * Глубины (полуходы) записываются в `by`:
  * - шахматы, V3 и mate/only-move: Stockfish depth 18, Threads 1, Hash 64;
- * - шахматы, material: розыгрыш — Stockfish depth 16 за обе стороны, 18 полуходов после хода
- *   ученика, затем до 8 полуходов, пока позиция не тихая (шах или движок берёт/превращает);
- * - шашки, V3 и mate/only-move: свой перебор на 8 полуходов, контроль на 6 — если выводы на двух
- *   глубинах расходятся, ставим 'unverifiable'. Полная доска 10×10 на глубине 8 — около 2 с на позицию,
- *   на глубине 10 — около 15 с, поэтому по умолчанию 8;
- * - шашки, material: перебор на 6 полуходов за обе стороны, 18 полуходов, затем пока есть взятия.
- *   Материал считается по доске (простая 1, дамка 3). Если розыгрыш кончился победой стороны
- *   (шахматы — мат; шашки — у соперника нет фигур или ходов), утверждение выполнено: иначе итог
- *   зависел бы от того, успела ли сторона провести дамку до последнего взятия.
+ * - material (обе игры): сыграть первый ход ученика, дальше движок играет за обе стороны до первой
+ *   тихой точки — нет шаха, ход движка не взятие и не превращение, и в первых 10 полуходах его главной
+ *   линии материал не меняется (иначе «Вилка конём» мерилась бы сразу после Кxa8). Предел — 18
+ *   полуходов; не дошли до тихой точки — 'unverifiable'. Шахматы — Stockfish depth 16, шашки — перебор 6.
+ *   Победа стороны — утверждение выполнено; поражение или ничья (пат, повторение, 50 ходов,
+ *   недостаточно материала) — нет. Ядро шашек ничьих не считает: здесь только троекратное повторение;
+ * - шашки, V3 и mate/only-move: перебор на 8 полуходов, контроль на 6 — решает глубокий, расхождение
+ *   пишется в заметку. Бюджет — 300 тыс. узлов на поиск (около 10 с), превышен — 'unverifiable';
+ *   mate глубже 12 полуходов — 'unverifiable'. Полная доска 10×10 на глубине 8 — около 2 с.
  * Сбой движка — 'unverifiable' (урок не виноват); нелегальный ход и неверное утверждение — 'fail'.
  */
 import { Chess, type Move as ChessMove } from 'chess.js';
 import { sanToRu } from '../../chess/notation';
-import { applyMove, moveKey, parseFen, squareToAlg } from '../../draughts';
+import { applyMove, moveKey, parseFen, squareToAlg, toFen } from '../../draughts';
 import type { Move as DraughtsMove, Position, Variant } from '../../draughts';
 import type { GameId } from '../../puzzles/types';
 import type { CheckResult, Claim, LessonStep } from '../types';
 import {
   bestMove,
+  DEFAULT_NODE_BUDGET,
   findMove,
   materialBalance,
   moveText,
@@ -36,21 +37,29 @@ import type { EngineLine, StockfishEngine } from './stockfish';
 export interface SolveDepths {
   readonly chess: number;
   readonly chessPlayout: number;
+  /** Предел розыгрыша material (полуходов после хода ученика); тихая точка ищется до него. */
   readonly playoutPlies: number;
-  readonly quietExtension: number;
+  /** Сколько полуходов главной линии движка смотреть: материал в них не должен меняться. */
+  readonly pvWindow: number;
   readonly draughts: number;
   readonly draughtsConfirm: number;
   readonly draughtsPlayout: number;
+  /** Бюджет узлов на один поиск в шашках; превышен — 'unverifiable'. */
+  readonly draughtsBudget: number;
+  /** Глубже этого утверждение mate в шашках не проверяется — 'unverifiable'. */
+  readonly draughtsClaimMaxDepth: number;
 }
 
 export const DEFAULT_DEPTHS: SolveDepths = {
   chess: 18,
   chessPlayout: 16,
   playoutPlies: 18,
-  quietExtension: 8,
+  pvWindow: 10,
   draughts: 8,
   draughtsConfirm: 6,
   draughtsPlayout: 6,
+  draughtsBudget: DEFAULT_NODE_BUDGET,
+  draughtsClaimMaxDepth: 12,
 };
 
 export interface Engines {
@@ -73,7 +82,7 @@ const MATE_BASE = 100_000;
 const NO_ENGINE_NOTE = 'Stockfish не найден: шахматная проверка движком не выполнялась';
 
 type Verdict = CheckResult['result'];
-interface Part {
+export interface Part {
   readonly result: Verdict;
   readonly note: string;
 }
@@ -185,10 +194,13 @@ async function scoreOf(sf: StockfishEngine, fen: string, uci: string, depth: num
 
 // ───────────────────────────── шахматы: V3 ─────────────────────────────
 
-function studentOk(best: EngineLine, played: EngineLine, uci: string, acceptAnyMate: boolean): boolean {
+/** Ход ученика лучший: тот же ход, мат не дальше лучшего (или любой мат при acceptAnyMate), оценка не хуже. */
+export function studentOk(best: EngineLine, played: EngineLine, uci: string, acceptAnyMate: boolean): boolean {
   if (best.move === uci) return true;
   if (acceptAnyMate && played.mate !== undefined && played.mate > 0) return true;
-  if (best.mate !== undefined || played.mate !== undefined) return best.mate === played.mate;
+  if (best.mate !== undefined || played.mate !== undefined) {
+    return best.mate === played.mate || lineValue(played) >= lineValue(best);
+  }
   return lineValue(played) >= lineValue(best) - STUDENT_TOLERANCE_CP;
 }
 
@@ -290,24 +302,28 @@ interface CaptureEvent {
   readonly promotion?: boolean;
 }
 
-/** Розыгрыш для утверждения material: баланс белых до и после, кто выиграл партию, линия. */
+/** Чем кончился розыгрыш: победа, ничья, тихая точка (баланс измерен) или предел полуходов. */
+type Ending =
+  | { readonly kind: 'win'; readonly winner: 'w' | 'b' }
+  | { readonly kind: 'draw'; readonly reason: string }
+  | { readonly kind: 'quiet' }
+  | { readonly kind: 'cap' };
+
+/** Розыгрыш для утверждения material: баланс белых до и в точке измерения, линия, итог. */
 interface Playout {
   readonly startBalance: number;
   readonly endBalance: number;
-  readonly winner: 'w' | 'b' | null;
+  readonly ending: Ending;
   readonly line: string;
+  /** 'после 4…Крxa8 (полуход 8)' или 'в начальной позиции'. */
+  readonly measuredAt: string;
   readonly events: readonly CaptureEvent[];
-  readonly plies: number;
-  readonly truncated: boolean;
-  readonly by: string;
 }
 
 interface ChessPlayoutState {
   readonly chess: Chess;
   readonly sans: string[];
   readonly events: CaptureEvent[];
-  /** Номер полухода последнего взятия или превращения (для краткой линии в заметке). */
-  lastEvent: number;
 }
 
 function recordChess(s: ChessPlayoutState, mv: ChessMove): void {
@@ -316,19 +332,56 @@ function recordChess(s: ChessPlayoutState, mv: ChessMove): void {
   if (mv.promotion) {
     s.events.push({ by: mv.color, what: `${PIECE_NAME[mv.promotion] ?? mv.promotion} ${mv.to}`, promotion: true });
   }
-  if (mv.captured || mv.promotion) s.lastEvent = s.sans.length;
 }
 
-/** Тихо: нет шаха, и ход движка — не взятие и не превращение. */
-function chessQuiet(c: Chess, uci: string): boolean {
+/** Ход номер index (с 0) из линии, начатой в fen, с номером: '4…Крxa8'. */
+function chessPlyLabel(fen: string, sans: readonly string[], index: number): string {
+  const fields = fen.split(' ');
+  const start = Number(fields[5] ?? '1') || 1;
+  const whiteFirst = fields[1] !== 'b';
+  const moveNo = start + Math.floor((index + (whiteFirst ? 0 : 1)) / 2);
+  const white = (index % 2 === 0) === whiteFirst;
+  return `${moveNo}${white ? '.' : '…'}${sanToRu(sans[index] ?? '')}`;
+}
+
+function measuredText(label: string | null, plies: number): string {
+  return label === null ? 'в начальной позиции' : `после ${label} (полуход ${plies})`;
+}
+
+function chessEnding(c: Chess): Ending | null {
+  if (c.isCheckmate()) return { kind: 'win', winner: c.turn() === 'w' ? 'b' : 'w' };
+  if (c.isStalemate()) return { kind: 'draw', reason: 'пат' };
+  if (c.isInsufficientMaterial()) return { kind: 'draw', reason: 'недостаточно материала для мата' };
+  if (c.isThreefoldRepetition()) return { kind: 'draw', reason: 'троекратное повторение' };
+  if (c.isDrawByFiftyMoves()) return { kind: 'draw', reason: 'правило 50 ходов' };
+  return c.isDraw() ? { kind: 'draw', reason: 'ничья по правилам' } : null;
+}
+
+/** Изменение баланса белых за первые window полуходов линии движка. */
+function chessPvShift(fen: string, pv: readonly string[], window: number): number {
+  const c = new Chess(fen);
+  const before = chessBalance(c);
+  for (const uci of pv.slice(0, window)) {
+    if (!applyUci(c, uci)) break;
+  }
+  return chessBalance(c) - before;
+}
+
+/**
+ * Тихая точка: нет шаха, ход движка — не взятие и не превращение, и в его главной линии материал
+ * не меняется. Без последнего условия «Вилка конём» мерилась бы сразу после Кxa8 (+5), хотя конь
+ * заперт и теряется через три хода.
+ */
+function chessSettled(c: Chess, best: EngineLine, window: number): boolean {
   if (c.inCheck()) return false;
   const probe = new Chess(c.fen());
-  const mv = applyUci(probe, uci);
-  return !mv || (!mv.captured && !mv.promotion);
+  const mv = applyUci(probe, best.move);
+  if (mv && (mv.captured || mv.promotion)) return false;
+  return chessPvShift(c.fen(), best.pv, window) === 0;
 }
 
 async function chessPlayout(fen: string, first: string | undefined, sf: StockfishEngine, d: SolveDepths): Promise<Playout> {
-  const s: ChessPlayoutState = { chess: new Chess(fen), sans: [], events: [], lastEvent: 0 };
+  const s: ChessPlayoutState = { chess: new Chess(fen), sans: [], events: [] };
   const startBalance = chessBalance(s.chess);
   if (first) {
     const mv = applyUci(s.chess, first);
@@ -336,25 +389,28 @@ async function chessPlayout(fen: string, first: string | undefined, sf: Stockfis
     recordChess(s, mv);
   }
   const forced = s.sans.length;
-  let truncated = false;
-  while (!s.chess.isGameOver()) {
-    const done = s.sans.length - forced;
-    const best = await bestLine(sf, s.chess.fen(), d.chessPlayout);
-    if (!best || (done >= d.playoutPlies && chessQuiet(s.chess, best.move))) break;
-    if (done >= d.playoutPlies + d.quietExtension) {
-      truncated = true;
+  let ending: Ending = { kind: 'cap' };
+  for (;;) {
+    const over = chessEnding(s.chess);
+    if (over) {
+      ending = over;
       break;
     }
+    const best = await bestLine(sf, s.chess.fen(), d.chessPlayout);
+    if (!best) throw new Error(`движок не дал хода в позиции ${s.chess.fen()}`);
+    if (chessSettled(s.chess, best, d.pvWindow)) {
+      ending = { kind: 'quiet' };
+      break;
+    }
+    if (s.sans.length - forced >= d.playoutPlies) break;
     const mv = applyUci(s.chess, best.move);
     if (!mv) throw new Error(`движок предложил нелегальный ход ${best.move}`);
     recordChess(s, mv);
   }
-  const winner = s.chess.isCheckmate() ? (s.chess.turn() === 'w' ? 'b' : 'w') : null;
-  const shown = Math.max(s.lastEvent, Math.min(4, s.sans.length));
-  const line = numberedRu(fen, s.sans.slice(0, shown)) + (shown < s.sans.length ? ' …' : '');
-  const by = `${sf.label(d.chessPlayout)}, розыгрыш ${d.playoutPlies} полуходов за обе стороны`;
-  const endBalance = chessBalance(s.chess);
-  return { startBalance, endBalance, winner, line, events: s.events, plies: s.sans.length, truncated, by };
+  const last = s.sans.length - 1;
+  const measuredAt = measuredText(last >= 0 ? chessPlyLabel(fen, s.sans, last) : null, s.sans.length);
+  const line = numberedRu(fen, s.sans);
+  return { startBalance, endBalance: chessBalance(s.chess), ending, line, measuredAt, events: s.events };
 }
 
 // ───────────────────────────── material: общее ─────────────────────────────
@@ -375,18 +431,29 @@ function eventsNote(p: Playout, side: 'w' | 'b'): string {
   return parts.length === 0 ? 'взятий нет' : parts.map(([label, text]) => `${label}: ${text}`).join('; ');
 }
 
-/** Утверждение material по готовому розыгрышу. Победа стороны (мат, у соперника нет фигур или ходов) — выполнено. */
+/**
+ * Утверждение material по готовому розыгрышу. Победа стороны (мат, у соперника нет фигур или ходов) —
+ * выполнено; поражение или ничья (пат, повторение…) при atLeast > 0 — нет; не дошли до тихой точки
+ * за предел полуходов — 'unverifiable'.
+ */
 function materialVerdict(p: Playout, claim: { side: 'w' | 'b'; atLeast: number }): Part {
   const gain = (p.endBalance - p.startBalance) * (claim.side === 'w' ? 1 : -1);
   const head = `утверждение «выигрыш ≥ ${claim.atLeast}»`;
-  const tail = `после ${p.line} итог ${signed(gain)} (${eventsNote(p, claim.side)})`;
-  if (p.winner === claim.side) return { result: 'pass', note: `партия выиграна: ${p.line} (${eventsNote(p, claim.side)})` };
-  if (p.winner !== null && p.winner !== claim.side) {
-    return { result: 'fail', note: `${head} неверно: сторона проигрывает партию — ${p.line}` };
+  const after = p.line === '' ? '' : `после ${p.line} `;
+  const tail = `${after}итог ${signed(gain)} (баланс измерен ${p.measuredAt}; ${eventsNote(p, claim.side)})`;
+  const e = p.ending;
+  if (e.kind === 'win') {
+    return e.winner === claim.side
+      ? { result: 'pass', note: `партия выиграна: ${p.line} (${eventsNote(p, claim.side)})` }
+      : { result: 'fail', note: `${head} неверно: сторона проигрывает партию — ${p.line}` };
   }
-  if (gain >= claim.atLeast) return { result: 'pass', note: `${tail}` };
-  const unsure = p.truncated ? ' (розыгрыш оборван на незаконченных взятиях)' : '';
-  return { result: p.truncated ? 'unverifiable' : 'fail', note: `${head} неверно: ${tail}${unsure}` };
+  if (e.kind === 'draw' && claim.atLeast > 0) {
+    return { result: 'fail', note: `${head} неверно: розыгрыш кончается ничьей (${e.reason}) — ${tail}` };
+  }
+  if (e.kind === 'cap') {
+    return { result: 'unverifiable', note: `${head}: материал не устоялся за розыгрыш — ${tail}` };
+  }
+  return gain >= claim.atLeast ? { result: 'pass', note: tail } : { result: 'fail', note: `${head} неверно: ${tail}` };
 }
 
 const playoutCache = new WeakMap<LessonStep, Map<string, Promise<Playout>>>();
@@ -411,14 +478,14 @@ async function chessClaim(step: LessonStep, claim: Claim, sf: StockfishEngine, d
     return onlyMoveVerdict(fen, first, await sf.analyse(fen, { multipv: 2, depth: d.chess }));
   }
   if (first && !applyUci(new Chess(fen), first)) return { result: 'fail', note: `ход ${first} нелегален` };
-  const key = `chess:${d.chessPlayout}:${d.playoutPlies}:${d.quietExtension}`;
+  const key = `chess:${d.chessPlayout}:${d.playoutPlies}:${d.pvWindow}`;
   const p = await cachedPlayout(step, key, () => chessPlayout(fen, first, sf, d));
   return materialVerdict(p, claim);
 }
 
 async function chessClaims(step: LessonStep, sf: StockfishEngine, d: SolveDepths): Promise<CheckResult> {
   const hasMaterial = step.claims.some((c) => c.kind === 'material');
-  const by = sf.label(d.chess) + (hasMaterial ? `; material: ${sf.label(d.chessPlayout)}, розыгрыш ${d.playoutPlies} полуходов` : '');
+  const by = sf.label(d.chess) + (hasMaterial ? `; material: ${sf.label(d.chessPlayout)}, до тихой позиции, не больше ${d.playoutPlies} полуходов` : '');
   try {
     const parts: Part[] = [];
     for (const claim of step.claims) parts.push(await chessClaim(step, claim, sf, d));
@@ -465,8 +532,8 @@ function undecided(pos: Position, m: DraughtsMove, r: SearchResult, depth: numbe
 }
 
 /** Ход линии лучший? null — да; иначе причина. Сравнение по материалу, любой выигрыш равен любому. */
-function draughtsPly(pos: Position, m: DraughtsMove, depth: number, student: boolean): Part | null {
-  const r = searchRoot(pos, depth);
+function draughtsPly(pos: Position, m: DraughtsMove, depth: number, student: boolean, budget: number): Part | null {
+  const r = searchRoot(pos, depth, { budget });
   const best = r.scores[0];
   const mine = scoreOfMove(r, m);
   if (!best || mine === null) return { result: 'fail', note: `ход ${moveText(pos, m)} не найден среди легальных` };
@@ -480,29 +547,41 @@ function draughtsPly(pos: Position, m: DraughtsMove, depth: number, student: boo
   return { result: 'fail', note };
 }
 
-function draughtsLine(variant: Variant, fen: string, line: readonly string[], depth: number): Part | null {
+function draughtsLine(variant: Variant, fen: string, line: readonly string[], depth: number, budget: number): Part | null {
   let pos = parseFen(variant, fen);
   for (const [i, text] of line.entries()) {
     const m = findMove(pos, text);
     if (!m) return { result: 'fail', note: `ход ${text} нелегален` };
-    const problem = draughtsPly(pos, m, depth, i % 2 === 0);
+    const problem = draughtsPly(pos, m, depth, i % 2 === 0, budget);
     if (problem) return problem;
     pos = applyMove(pos, m);
   }
   return null;
 }
 
+/**
+ * Вывод по двум глубинам: решает более глубокий перебор. Мелкий нужен только для заметки — если он
+ * видел другое, это пишется рядом с выводом глубокого.
+ */
+export function mergeDepthVerdicts(
+  deep: Part | null,
+  shallow: Part | null,
+  deepDepth: number,
+  shallowDepth: number,
+  passNote = 'лучшие ходы обеих сторон',
+): Part {
+  if (deep) return deep;
+  if (!shallow) return { result: 'pass', note: passNote };
+  return { result: 'pass', note: `${passNote} на глубине ${deepDepth}; на глубине ${shallowDepth} вывод другой: ${shallow.note}` };
+}
+
 function draughtsSolution(step: LessonStep, variant: Variant, d: SolveDepths): CheckResult {
   const by = `${draughtsLabel(d.draughts)} (контроль ${d.draughtsConfirm})`;
   try {
     const parts = step.expected.map((l): Part => {
-      const deep = draughtsLine(variant, step.position.value, l.line, d.draughts);
-      const shallow = draughtsLine(variant, step.position.value, l.line, d.draughtsConfirm);
-      if (deep?.result !== shallow?.result) {
-        const note = `на глубине ${d.draughts} и ${d.draughtsConfirm} разные выводы: ${deep?.note ?? shallow?.note ?? ''}`;
-        return { result: 'unverifiable', note };
-      }
-      return deep ?? { result: 'pass', note: `линия ${l.line.join(' ')} — лучшие ходы обеих сторон` };
+      const deep = draughtsLine(variant, step.position.value, l.line, d.draughts, d.draughtsBudget);
+      const shallow = draughtsLine(variant, step.position.value, l.line, d.draughtsConfirm, d.draughtsBudget);
+      return mergeDepthVerdicts(deep, shallow, d.draughts, d.draughtsConfirm, `линия ${l.line.join(' ')} — лучшие ходы обеих сторон`);
     });
     return combine('V3-solution', by, parts);
   } catch (e) {
@@ -510,8 +589,13 @@ function draughtsSolution(step: LessonStep, variant: Variant, d: SolveDepths): C
   }
 }
 
-function draughtsMateClaim(pos: Position, first: DraughtsMove | null, moves: number, depth: number): Part {
-  const r = searchRoot(pos, Math.max(depth, 2 * moves - 1));
+function draughtsMateClaim(pos: Position, first: DraughtsMove | null, moves: number, d: SolveDepths): Part {
+  const need = 2 * moves - 1;
+  if (need > d.draughtsClaimMaxDepth) {
+    const note = `выигрыш за ${moves} ход. требует перебора на ${need} полуходов, предел ${d.draughtsClaimMaxDepth}`;
+    return { result: 'unverifiable', note };
+  }
+  const r = searchRoot(pos, Math.max(d.draughts, need), { budget: d.draughtsBudget });
   const score = first ? scoreOfMove(r, first) : (r.scores[0]?.score ?? null);
   const plies = score === null ? null : pliesToResult(score);
   const ok = score !== null && score > 0 && plies !== null && plies <= 2 * moves - 1;
@@ -520,8 +604,8 @@ function draughtsMateClaim(pos: Position, first: DraughtsMove | null, moves: num
   return { result: 'fail', note: `${claim} неверно: перебор даёт ${score === null ? 'нет ходов' : draughtsScoreText(score)}` };
 }
 
-function draughtsOnlyMove(pos: Position, first: DraughtsMove | null, depth: number): Part {
-  const r = searchRoot(pos, depth);
+function draughtsOnlyMove(pos: Position, first: DraughtsMove | null, depth: number, budget: number): Part {
+  const r = searchRoot(pos, depth, { budget });
   const [best, second] = r.scores;
   const head = 'утверждение «единственный ход» неверно';
   if (!best) return { result: 'fail', note: `${head}: ходов нет` };
@@ -553,37 +637,61 @@ function draughtsPromotion(pos: Position, m: DraughtsMove): CaptureEvent[] {
   return [{ by: pos.turn === 'white' ? 'w' : 'b', what: `дамка ${square}`, promotion: true }];
 }
 
+/** Изменение баланса белых за первые window полуходов линии перебора. */
+function draughtsPvShift(pos: Position, pv: readonly DraughtsMove[], window: number): number {
+  let p = pos;
+  for (const m of pv.slice(0, window)) p = applyMove(p, m);
+  return materialBalance(p, 'white') - materialBalance(pos, 'white');
+}
+
+interface DraughtsPlayState {
+  pos: Position;
+  readonly texts: string[];
+  readonly events: CaptureEvent[];
+  readonly seen: Map<string, number>;
+}
+
+function playDraughts(s: DraughtsPlayState, m: DraughtsMove): void {
+  s.texts.push(moveText(s.pos, m));
+  s.events.push(...draughtsCaptures(s.pos, m), ...draughtsPromotion(s.pos, m));
+  s.pos = applyMove(s.pos, m);
+  const key = toFen(s.pos);
+  s.seen.set(key, (s.seen.get(key) ?? 0) + 1);
+}
+
+/** Следующий шаг розыгрыша: конец партии или тихая точка (ending), иначе ход перебора (move). */
+function draughtsStep(s: DraughtsPlayState, d: SolveDepths): { ending: Ending } | { move: DraughtsMove } {
+  if ((s.seen.get(toFen(s.pos)) ?? 0) >= 3) return { ending: { kind: 'draw', reason: 'троекратное повторение' } };
+  const best = bestMove(s.pos, d.draughtsPlayout, { budget: d.draughtsBudget });
+  if (!best) return { ending: { kind: 'win', winner: s.pos.turn === 'white' ? 'b' : 'w' } };
+  const quiet = best.move.captured.length === 0 && draughtsPvShift(s.pos, best.pv, d.pvWindow) === 0;
+  return quiet ? { ending: { kind: 'quiet' } } : { move: best.move };
+}
+
+/** Розыгрыш шашек до тихой точки (нет взятий ни сейчас, ни в линии перебора), конца партии или предела. */
 function draughtsPlayout(variant: Variant, fen: string, firstText: string | undefined, d: SolveDepths): Playout {
-  let pos = parseFen(variant, fen);
-  const startBalance = materialBalance(pos, 'white');
-  const texts: string[] = [];
-  const events: CaptureEvent[] = [];
-  const play = (m: DraughtsMove): void => {
-    texts.push(moveText(pos, m));
-    events.push(...draughtsCaptures(pos, m), ...draughtsPromotion(pos, m));
-    pos = applyMove(pos, m);
-  };
+  const start = parseFen(variant, fen);
+  const s: DraughtsPlayState = { pos: start, texts: [], events: [], seen: new Map([[toFen(start), 1]]) };
   if (firstText) {
-    const m = findMove(pos, firstText);
+    const m = findMove(s.pos, firstText);
     if (!m) throw new Error(`ход ${firstText} нелегален`);
-    play(m);
+    playDraughts(s, m);
   }
-  const forced = texts.length;
-  let truncated = false;
+  const forced = s.texts.length;
+  let ending: Ending = { kind: 'cap' };
   for (;;) {
-    const best = bestMove(pos, d.draughtsPlayout);
-    const done = texts.length - forced;
-    if (!best || (done >= d.playoutPlies && best.move.captured.length === 0)) break;
-    if (done >= d.playoutPlies + d.quietExtension) {
-      truncated = true;
+    const next = draughtsStep(s, d);
+    if ('ending' in next) {
+      ending = next.ending;
       break;
     }
-    play(best.move);
+    if (s.texts.length - forced >= d.playoutPlies) break;
+    playDraughts(s, next.move);
   }
-  const stuck = bestMove(pos, 1) === null;
-  const winner = stuck ? (pos.turn === 'white' ? 'b' : 'w') : null;
-  const by = `${draughtsLabel(d.draughtsPlayout)} за обе стороны, розыгрыш ${d.playoutPlies} полуходов`;
-  return { startBalance, endBalance: materialBalance(pos, 'white'), winner, line: texts.join(' '), events, plies: texts.length, truncated, by };
+  const n = s.texts.length;
+  const measuredAt = measuredText(n > 0 ? (s.texts[n - 1] ?? '') : null, n);
+  const startBalance = materialBalance(start, 'white');
+  return { startBalance, endBalance: materialBalance(s.pos, 'white'), ending, line: s.texts.join(' '), measuredAt, events: s.events };
 }
 
 function draughtsClaim(step: LessonStep, variant: Variant, claim: Claim, d: SolveDepths): Part | Promise<Part> {
@@ -591,15 +699,15 @@ function draughtsClaim(step: LessonStep, variant: Variant, claim: Claim, d: Solv
   const firstText = step.expected[0]?.line[0];
   const first = firstText ? findMove(pos, firstText) : null;
   if (firstText && !first) return { result: 'fail', note: `ход ${firstText} нелегален` };
-  if (claim.kind === 'mate') return draughtsMateClaim(pos, first, claim.moves, d.draughts);
-  if (claim.kind === 'only-move') return draughtsOnlyMove(pos, first, d.draughts);
-  const key = `${variant}:${d.draughtsPlayout}:${d.playoutPlies}:${d.quietExtension}`;
+  if (claim.kind === 'mate') return draughtsMateClaim(pos, first, claim.moves, d);
+  if (claim.kind === 'only-move') return draughtsOnlyMove(pos, first, d.draughts, d.draughtsBudget);
+  const key = `${variant}:${d.draughtsPlayout}:${d.playoutPlies}:${d.pvWindow}:${d.draughtsBudget}`;
   const make = (): Promise<Playout> => Promise.resolve().then(() => draughtsPlayout(variant, step.position.value, firstText, d));
   return cachedPlayout(step, key, make).then((p) => materialVerdict(p, claim));
 }
 
 async function draughtsClaims(step: LessonStep, variant: Variant, d: SolveDepths): Promise<CheckResult> {
-  const by = `${draughtsLabel(d.draughts)}; material: ${draughtsLabel(d.draughtsPlayout)}, розыгрыш ${d.playoutPlies} полуходов`;
+  const by = `${draughtsLabel(d.draughts)}; material: ${draughtsLabel(d.draughtsPlayout)}, до тихой позиции, не больше ${d.playoutPlies} полуходов`;
   try {
     const parts: Part[] = [];
     for (const claim of step.claims) parts.push(await draughtsClaim(step, variant, claim, d));

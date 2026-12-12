@@ -1,8 +1,9 @@
-// Проверка пакета задач Lichess движком Stockfish — ПРОБНЫЙ прогон (веха M4, модуль K).
-// Пакет НЕ меняется: скрипт только пишет отчёт src/content/data/pack-report.json
-// со списком кандидатов на удаление и русскими причинами.
+// Проверка пакета задач Lichess движком Stockfish (веха M4, модуль K).
+// Пакет НЕ меняется: скрипт пишет отчёт src/content/data/pack-report.json. `removed` — задачи из
+// scripts/chess-pack-exclude.json (их сборщик пакета уже не берёт), `blocking` — новые задачи с
+// замечаниями, которые надо исключить (код выхода 1), `keptBorderline` — оставленные пограничные.
 //
-// Запуск: npm run verify:chess-pack [-- --depth 18 --workers 6 --limit 50]
+// Запуск: npm run verify:chess-pack [-- --depth 20 --workers 7 --limit 50 | --only id,id --out /путь.json]
 // Путь к движку: STOCKFISH (по умолчанию /opt/homebrew/bin/stockfish, затем `stockfish`).
 //
 // Критерий неоднозначности повторяет генератор lichess-puzzler
@@ -21,6 +22,7 @@ import { Chess } from 'chess.js';
 
 const PACK = new URL('../src/puzzles/data/chess.json', import.meta.url);
 const OUT = new URL('../src/content/data/pack-report.json', import.meta.url);
+const EXCLUDE = new URL('./chess-pack-exclude.json', import.meta.url);
 const DEFAULT_ENGINE = existsSync('/opt/homebrew/bin/stockfish') ? '/opt/homebrew/bin/stockfish' : 'stockfish';
 const ENGINE_PATH = process.env.STOCKFISH ?? DEFAULT_ENGINE;
 
@@ -35,11 +37,11 @@ const BUCKET = 200;
 const MIN_RATING = 600;
 
 function parseArgs(argv) {
-  const opts = { depth: 20, workers: 7, limit: Infinity };
+  const opts = { depth: 20, workers: 7, limit: Infinity, only: '', out: '' };
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i]?.replace(/^--/, '');
     if (key && key in opts && argv[i + 1] !== undefined) {
-      opts[key] = Number(argv[i + 1]);
+      opts[key] = typeof opts[key] === 'string' ? argv[i + 1] : Number(argv[i + 1]);
       i += 1;
     }
   }
@@ -263,48 +265,89 @@ function marginHistogram(results) {
   );
 }
 
-function buildReport(puzzles, results, engineName, opts) {
-  const removed = [];
+/**
+ * Решение владельца (M4, модуль K): удаляются задачи с замечаниями `mateInOneAlternative`,
+ * `alternativeMate`, `engineDisagrees` и `smallMargin` с разницей шансов < 0.5.
+ * `smallMargin` 0.5–0.7 остаётся: Lichess принял эти задачи на глубине 50, а у порога 0.7
+ * оценки глубины 20 «плавают».
+ */
+const BORDERLINE_MIN = 0.5;
+
+function isBlocking(flag) {
+  return flag.category !== 'smallMargin' || flag.margin < BORDERLINE_MIN;
+}
+
+/** Замечания по задачам: блокирующие (надо исключить) и пограничные (оставлены). */
+function classify(puzzles, results) {
+  const blocking = [];
+  const borderline = [];
   const byCategory = {};
   puzzles.forEach((p, i) => {
     const flags = results[i] ?? [];
     if (flags.length === 0) return;
     for (const f of flags) byCategory[f.category] = (byCategory[f.category] ?? 0) + 1;
-    removed.push({ id: p.id, note: flags.map((f) => f.note).join('; '), categories: [...new Set(flags.map((f) => f.category))] });
+    const item = { id: p.id, note: flags.map((f) => f.note).join('; '), categories: [...new Set(flags.map((f) => f.category))] };
+    (flags.some(isBlocking) ? blocking : borderline).push(item);
   });
-  const flaggedIds = new Set(removed.map((r) => r.id));
+  return { blocking, borderline, byCategory };
+}
+
+function readExcluded() {
+  return JSON.parse(readFileSync(EXCLUDE, 'utf8')).map((e) => ({ id: e.id, note: e.reason }));
+}
+
+function buildReport(puzzles, results, engineName, opts) {
+  const { blocking, borderline, byCategory } = classify(puzzles, results);
+  const flagged = [...blocking, ...borderline];
   return {
     checkedAt: new Date().toISOString(),
     engine: `${engineName.toLowerCase()}, depth ${opts.depth}, threads 1, hash ${HASH_MB}`,
     total: puzzles.length,
-    passed: puzzles.length - removed.length,
-    removed,
-    dryRun: true,
-    rule: 'lichess-puzzler generator.py:55-61 (is_valid_attack, запас 0.7 по win_chances), :36-52 (мат в 1, порог 0.6), util.py:44-54 (win_chances); матующие альтернативы не считаются',
+    passed: puzzles.length - flagged.length,
+    removed: readExcluded(),
+    dryRun: false,
+    rule:
+      'lichess-puzzler generator.py:55-61 (is_valid_attack, запас 0.7 по win_chances), :36-52 (мат в 1, порог 0.6), ' +
+      'util.py:44-54 (win_chances); матующие альтернативы не считаются. Удаляются mateInOneAlternative, alternativeMate, ' +
+      'engineDisagrees и smallMargin < 0.5; smallMargin 0.5–0.7 оставлен (решение владельца)',
+    blocking,
+    keptBorderline: {
+      count: borderline.length,
+      note: 'Оставлены: запас хода решения над альтернативой 0.5–0.7 по win_chances на глубине 20. Lichess принял эти задачи на глубине 50, у порога 0.7 оценки «плавают», а альтернатива в них заметно слабее.',
+      items: borderline,
+    },
     puzzlesByCategory: Object.fromEntries(
-      Object.keys(byCategory).sort().map((c) => [c, removed.filter((r) => r.categories.includes(c)).length]),
+      Object.keys(byCategory).sort().map((c) => [c, flagged.filter((r) => r.categories.includes(c)).length]),
     ),
     movesByCategory: Object.fromEntries(Object.keys(byCategory).sort().map((c) => [c, byCategory[c]])),
     smallMarginHistogram: marginHistogram(results),
-    ifRemoved: invariantRisk(puzzles, flaggedIds),
+    ifRemoved: { note: 'что сломается, если убрать и пограничные задачи', ...invariantRisk(puzzles, new Set(borderline.map((r) => r.id))) },
   };
+}
+
+function selectPuzzles(all, opts) {
+  if (opts.only) {
+    const ids = new Set(opts.only.split(','));
+    return all.filter((p) => ids.has(p.id));
+  }
+  return Number.isFinite(opts.limit) ? all.slice(0, opts.limit) : all;
 }
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const all = JSON.parse(readFileSync(PACK, 'utf8'));
-  const puzzles = Number.isFinite(opts.limit) ? all.slice(0, opts.limit) : all;
+  const puzzles = selectPuzzles(JSON.parse(readFileSync(PACK, 'utf8')), opts);
   const started = Date.now();
   const { results, engineName } = await runAll(puzzles, opts);
   const report = buildReport(puzzles, results, engineName, opts);
-  writeFileSync(OUT, `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(opts.out ? new URL(`file://${opts.out}`) : OUT, `${JSON.stringify(report, null, 2)}\n`);
   const seconds = ((Date.now() - started) / 1000).toFixed(0);
   process.stdout.write(
     `Проверено ${report.total} задач за ${seconds} с (${report.engine}, воркеров ${opts.workers}).\n` +
-      `Кандидатов на удаление: ${report.removed.length}; по категориям (задач): ${JSON.stringify(report.puzzlesByCategory)}\n` +
-      `Если убрать: клеток < ${MIN_CELL}: ${report.ifRemoved.cellsBelowMin.length}, ` +
-      `опустевших клеток: ${report.ifRemoved.cellsEmptied.length}, без «сестры»: ${report.ifRemoved.lostSister.length}\n`,
+      `Исключено списком: ${report.removed.length}; блокирующих замечаний: ${report.blocking.length} ` +
+      `${report.blocking.map((b) => b.id).join(', ')}; пограничных оставлено: ${report.keptBorderline.count}\n` +
+      `По категориям (задач): ${JSON.stringify(report.puzzlesByCategory)}\n`,
   );
+  if (report.blocking.length > 0) process.exitCode = 1;
 }
 
 main().catch((err) => {

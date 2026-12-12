@@ -36,3 +36,12 @@ test('шашки: доски 8×8 и 10×10 в отчёте', async ({ page }) =
   await expect(page.locator('[data-lesson="russian.RO3.L1"] article').first().locator('[data-square]')).toHaveCount(64);
   await expect(page.locator('[data-lesson="international.MO3.L1"] article').first().locator('[data-square]')).toHaveCount(100);
 });
+
+test('раздел задач Lichess: сводка проверки движком и ссылки на задачи', async ({ page }) => {
+  const pack = page.locator('section.pack');
+  await expect(pack.getByRole('heading', { name: 'Шахматные задачи Lichess' })).toBeVisible();
+  await expect(pack).toContainText('Проверено движком');
+  const link = pack.locator('a').first();
+  await expect(link).toHaveAttribute('href', /^https:\/\/lichess\.org\/training\/\w+$/);
+  await expect(link).toHaveAttribute('rel', 'noopener');
+});

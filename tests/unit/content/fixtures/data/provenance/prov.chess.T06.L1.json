@@ -2,13 +2,21 @@
   "id": "prov.chess.T06.L1",
   "lessonId": "chess.T06.L1",
   "createdBy": "claude",
-  "sources": ["src.design-mockup"],
+  "sources": [
+    "src.design-mockup"
+  ],
   "positions": [
-    { "step": 1, "from": "design/screens/Puzzle.dc.html:145-151" },
-    { "step": 2, "from": "design/screens/Puzzle.dc.html:145-151" }
+    {
+      "step": 1,
+      "from": "design/screens/Puzzle.dc.html:145-151"
+    },
+    {
+      "step": 2,
+      "from": "design/screens/Puzzle.dc.html:145-151"
+    }
   ],
   "quotes": [],
-  "reviewedBy": null,
-  "reviewedAt": null,
+  "reviewedBy": "owner",
+  "reviewedAt": "2026-12-11",
   "edits": []
 }

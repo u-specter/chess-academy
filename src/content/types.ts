@@ -156,5 +156,11 @@ export interface ContentReport {
   readonly checkedAt: string;
   readonly tools: readonly string[];
   readonly items: readonly ReportItem[];
-  readonly lessons: readonly { readonly id: string; readonly status: ValidationStatus; readonly v5: CheckResult }[];
+  readonly lessons: readonly {
+    readonly id: string;
+    readonly status: ValidationStatus;
+    readonly v5: CheckResult;
+    /** Хеш входов V1/V5 урока (тема, источники, журнал происхождения): отчёт устарел, если они поменялись. */
+    readonly hash?: string;
+  }[];
 }

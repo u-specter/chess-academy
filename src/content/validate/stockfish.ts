@@ -33,11 +33,19 @@ export interface StockfishEngine {
   close(): Promise<void>;
 }
 
+export interface OpenOptions {
+  /** Аргументы процесса (в тестах — путь к поддельному движку для `node`). */
+  readonly args?: readonly string[];
+  /** Сколько ждать один анализ; по умолчанию ANALYSE_TIMEOUT_MS. */
+  readonly analyseTimeoutMs?: number;
+}
+
 const THREADS = 1;
 const HASH_MB = 64;
 const READY_TIMEOUT_MS = 10_000;
+const KILL_GRACE_MS = 2_000;
 /** Запас на одну позицию: глубина 20 в тактических позициях занимает доли секунды. */
-const ANALYSE_TIMEOUT_MS = 60_000;
+export const ANALYSE_TIMEOUT_MS = 60_000;
 
 export function stockfishPath(): string {
   return process.env.STOCKFISH ?? 'stockfish';
@@ -49,11 +57,17 @@ export function hasStockfish(path: string = stockfishPath()): boolean {
   return r.error === undefined && typeof r.stdout === 'string' && r.stdout.includes('Stockfish');
 }
 
-/** Построчный читатель stdout с ожиданием нужной строки и таймаутом. */
+interface Waiter {
+  readonly onLine: (line: string) => void;
+  readonly onFail: (e: Error) => void;
+}
+
+/** Построчный читатель stdout одного процесса: ожидание нужной строки, таймаут, падение процесса. */
 class LineReader {
   private buffer = '';
-  private waiter: ((line: string) => void) | null = null;
+  private waiter: Waiter | null = null;
   private readonly queue: string[] = [];
+  private dead: Error | null = null;
 
   push(chunk: string): void {
     this.buffer += chunk;
@@ -62,9 +76,15 @@ class LineReader {
     for (const raw of parts) this.deliver(raw.trim());
   }
 
+  /** Процесс завершился: текущее ожидание отклоняется сразу, новые — тоже. */
+  fail(e: Error): void {
+    this.dead = e;
+    this.waiter?.onFail(e);
+  }
+
   private deliver(line: string): void {
     if (line === '') return;
-    if (this.waiter) this.waiter(line);
+    if (this.waiter) this.waiter.onLine(line);
     else this.queue.push(line);
   }
 
@@ -76,20 +96,28 @@ class LineReader {
       got.push(line);
       if (done(line)) return got;
     }
+    if (this.dead) throw this.dead;
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.waiter = null;
-        reject(new Error(`Stockfish не ответил за ${Math.round(timeoutMs / 1000)} с: ${what}`));
-      }, timeoutMs);
-      this.waiter = (line) => {
-        got.push(line);
-        if (!done(line)) return;
+      const finish = (err: Error | null): void => {
         clearTimeout(timer);
         this.waiter = null;
-        resolve(got);
+        if (err) reject(err);
+        else resolve(got);
+      };
+      const timer = setTimeout(() => finish(new Error(`Stockfish не ответил за ${formatSeconds(timeoutMs)}: ${what}`)), timeoutMs);
+      this.waiter = {
+        onLine: (line) => {
+          got.push(line);
+          if (done(line)) finish(null);
+        },
+        onFail: (e) => finish(new Error(`${e.message}: ${what}`)),
       };
     });
   }
+}
+
+function formatSeconds(ms: number): string {
+  return ms >= 1000 ? `${Math.round(ms / 1000)} с` : `${ms} мс`;
 }
 
 const INFO_RE = /^info .*\bdepth (\d+)\b.*\bmultipv (\d+)\b.*\bscore (cp|mate) (-?\d+)\b(.*)$/;
@@ -110,20 +138,33 @@ export function parseInfoLines(lines: readonly string[]): EngineLine[] {
   return [...byIndex.keys()].sort((a, b) => a - b).map((k) => byIndex.get(k) as EngineLine);
 }
 
-class UciEngine implements StockfishEngine {
-  private chain: Promise<unknown> = Promise.resolve();
-  private readonly reader = new LineReader();
-  private closed = false;
+/** Один запущенный процесс движка. */
+class UciProcess {
+  readonly reader = new LineReader();
   name = 'Stockfish';
 
-  constructor(private readonly proc: ChildProcessWithoutNullStreams) {
+  constructor(readonly proc: ChildProcessWithoutNullStreams) {
     proc.stdout.setEncoding('utf8');
     proc.stdout.on('data', (chunk: string) => this.reader.push(chunk));
+    proc.stdin.on('error', () => undefined);
+    proc.once('exit', (code, signal) => {
+      this.reader.fail(new Error(`процесс Stockfish завершился (код ${code ?? '—'}, сигнал ${signal ?? '—'})`));
+    });
+    proc.once('error', (e) => this.reader.fail(new Error(`процесс Stockfish: ${e.message}`)));
+  }
+
+  get alive(): boolean {
+    return this.proc.exitCode === null && this.proc.signalCode === null;
   }
 
   send(cmd: string): void {
-    if (this.closed) throw new Error('Stockfish уже закрыт');
+    if (!this.alive) throw new Error('процесс Stockfish завершился');
     this.proc.stdin.write(`${cmd}\n`);
+  }
+
+  async ready(): Promise<void> {
+    this.send('isready');
+    await this.reader.until((l) => l === 'readyok', READY_TIMEOUT_MS, 'isready');
   }
 
   async init(): Promise<void> {
@@ -136,9 +177,48 @@ class UciEngine implements StockfishEngine {
     await this.ready();
   }
 
-  private async ready(): Promise<void> {
-    this.send('isready');
-    await this.reader.until((l) => l === 'readyok', READY_TIMEOUT_MS, 'isready');
+  async stop(): Promise<void> {
+    if (!this.alive) return;
+    const exited = new Promise<void>((resolve) => this.proc.once('exit', () => resolve()));
+    try {
+      this.send('quit');
+    } catch {
+      // процесс уже завершился — закрывать нечего
+    }
+    const timer = setTimeout(() => this.proc.kill('SIGKILL'), KILL_GRACE_MS);
+    await exited;
+    clearTimeout(timer);
+  }
+}
+
+async function startProcess(path: string, args: readonly string[]): Promise<UciProcess> {
+  const p = new UciProcess(spawn(path, [...args], { stdio: ['pipe', 'pipe', 'pipe'] }));
+  try {
+    await p.init();
+  } catch (e) {
+    p.proc.kill('SIGKILL');
+    const why = e instanceof Error ? e.message : String(e);
+    throw new Error(`Не удалось запустить Stockfish («${path}»): ${why}`);
+  }
+  return p;
+}
+
+/**
+ * Движок с перезапуском: после таймаута или падения процесс убивается, и следующий analyse
+ * запускает новый. Так «неуспевшей» оказывается только одна позиция, а не все следующие.
+ */
+class UciEngine implements StockfishEngine {
+  private chain: Promise<unknown> = Promise.resolve();
+  private closed = false;
+
+  constructor(
+    private current: UciProcess | null,
+    private readonly path: string,
+    private readonly opts: OpenOptions,
+  ) {}
+
+  get name(): string {
+    return this.current?.name ?? 'Stockfish';
   }
 
   label(depth: number): string {
@@ -146,27 +226,35 @@ class UciEngine implements StockfishEngine {
   }
 
   analyse(fen: string, opts: AnalyseOptions): Promise<readonly EngineLine[]> {
-    const run = this.chain.then(() =>
-      this.runAnalyse(fen, opts).catch((e: unknown) => {
-        // После таймаута движок в неизвестном состоянии: закрываем, следующие вызовы получат ошибку.
-        this.closed = true;
-        this.proc.kill('SIGKILL');
-        throw e;
-      }),
-    );
+    const run = this.chain.then(() => this.guarded(fen, opts));
     this.chain = run.catch(() => undefined);
     return run;
   }
 
-  private async runAnalyse(fen: string, opts: AnalyseOptions): Promise<readonly EngineLine[]> {
-    this.send('ucinewgame');
-    this.send(`setoption name MultiPV value ${opts.multipv}`);
-    await this.ready();
-    this.send(`position fen ${fen}`);
+  private async guarded(fen: string, opts: AnalyseOptions): Promise<readonly EngineLine[]> {
+    if (this.closed) throw new Error('Stockfish уже закрыт');
+    if (!this.current || !this.current.alive) this.current = await startProcess(this.path, this.opts.args ?? []);
+    const p = this.current;
+    try {
+      return await this.runAnalyse(p, fen, opts);
+    } catch (e) {
+      // Состояние движка неизвестно: убиваем, следующий вызов запустит новый процесс.
+      p.proc.kill('SIGKILL');
+      if (this.current === p) this.current = null;
+      throw e;
+    }
+  }
+
+  private async runAnalyse(p: UciProcess, fen: string, opts: AnalyseOptions): Promise<readonly EngineLine[]> {
+    p.send('ucinewgame');
+    p.send(`setoption name MultiPV value ${opts.multipv}`);
+    await p.ready();
+    p.send(`position fen ${fen}`);
     const search = opts.searchmoves && opts.searchmoves.length > 0 ? ` searchmoves ${opts.searchmoves.join(' ')}` : '';
-    this.send(`go depth ${opts.depth}${search}`);
+    p.send(`go depth ${opts.depth}${search}`);
     const what = `анализ позиции «${fen}» на глубине ${opts.depth}`;
-    const lines = await this.reader.until((l) => l.startsWith('bestmove'), ANALYSE_TIMEOUT_MS, what);
+    const timeout = this.opts.analyseTimeoutMs ?? ANALYSE_TIMEOUT_MS;
+    const lines = await p.reader.until((l) => l.startsWith('bestmove'), timeout, what);
     const last = lines[lines.length - 1] ?? '';
     if (last.startsWith('bestmove (none)')) return [];
     return parseInfoLines(lines);
@@ -174,40 +262,13 @@ class UciEngine implements StockfishEngine {
 
   async close(): Promise<void> {
     if (this.closed) return;
-    try {
-      this.send('quit');
-    } catch {
-      // процесс уже завершился — закрывать нечего
-    }
     this.closed = true;
-    await new Promise<void>((resolve) => {
-      const timer = setTimeout(() => {
-        this.proc.kill('SIGKILL');
-        resolve();
-      }, 2_000);
-      this.proc.once('exit', () => {
-        clearTimeout(timer);
-        resolve();
-      });
-      if (this.proc.exitCode !== null) {
-        clearTimeout(timer);
-        resolve();
-      }
-    });
+    await this.chain;
+    await this.current?.stop();
+    this.current = null;
   }
 }
 
-export async function openStockfish(path: string = stockfishPath()): Promise<StockfishEngine> {
-  const proc = spawn(path, [], { stdio: ['pipe', 'pipe', 'pipe'] });
-  const failed = new Promise<never>((_, reject) => {
-    proc.once('error', (e) => reject(new Error(`Не удалось запустить Stockfish («${path}»): ${e.message}`)));
-  });
-  const engine = new UciEngine(proc);
-  try {
-    await Promise.race([engine.init(), failed]);
-  } catch (e) {
-    proc.kill('SIGKILL');
-    throw e;
-  }
-  return engine;
+export async function openStockfish(path: string = stockfishPath(), opts: OpenOptions = {}): Promise<StockfishEngine> {
+  return new UciEngine(await startProcess(path, opts.args ?? []), path, opts);
 }

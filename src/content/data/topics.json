@@ -17,7 +17,9 @@
     "title": "Как ходят фигуры",
     "goal": "ходить каждой фигурой и видеть все поля, куда она может пойти",
     "level": "У0",
-    "requires": ["chess.R01"],
+    "requires": [
+      "chess.R01"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -28,9 +30,19 @@
     "title": "Нападение, взятие, защита",
     "goal": "видеть, что фигура под боем, и понимать, защищена ли она",
     "level": "У0",
-    "requires": ["chess.R02"],
+    "requires": [
+      "chess.R02"
+    ],
     "lessonIds": [],
-    "practice": { "source": "lichess", "motifs": ["hangingPiece"], "ratingMax": 760, "size": 24 },
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "hangingPiece",
+        "oneMove"
+      ],
+      "ratingMax": 957,
+      "size": 5
+    },
     "status": "draft"
   },
   {
@@ -40,7 +52,9 @@
     "title": "Шах и три способа защиты",
     "goal": "уходить от шаха, закрываться и брать шахующую фигуру",
     "level": "У0",
-    "requires": ["chess.R03"],
+    "requires": [
+      "chess.R03"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -51,9 +65,20 @@
     "title": "Мат. Мат в один ход",
     "goal": "отличать мат от шаха и ставить мат в один ход",
     "level": "У0",
-    "requires": ["chess.R04"],
-    "lessonIds": ["chess.R05.L1"],
-    "practice": { "source": "lichess", "motifs": ["mateIn1"], "ratingMax": 904, "size": 24 },
+    "requires": [
+      "chess.R04"
+    ],
+    "lessonIds": [
+      "chess.R05.L1"
+    ],
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "mateIn1"
+      ],
+      "ratingMax": 1119,
+      "size": 24
+    },
     "status": "draft"
   },
   {
@@ -63,7 +88,9 @@
     "title": "Рокировка",
     "goal": "решать, можно ли сейчас рокировать",
     "level": "У0",
-    "requires": ["chess.R04"],
+    "requires": [
+      "chess.R04"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -74,7 +101,9 @@
     "title": "Превращение пешки",
     "goal": "превращать пешку, в том числе не в ферзя",
     "level": "У0",
-    "requires": ["chess.R02"],
+    "requires": [
+      "chess.R02"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -85,7 +114,9 @@
     "title": "Взятие на проходе",
     "goal": "брать на проходе и знать, когда это уже нельзя",
     "level": "У0",
-    "requires": ["chess.R02"],
+    "requires": [
+      "chess.R02"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -96,7 +127,9 @@
     "title": "Ничья: пат, повторение, правило 50 ходов",
     "goal": "отличать пат от мата и знать, когда партия заканчивается вничью",
     "level": "У0",
-    "requires": ["chess.R05"],
+    "requires": [
+      "chess.R05"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -107,9 +140,18 @@
     "title": "Ценность фигур и выгодный размен",
     "goal": "считать материал и не отдавать фигуру за меньшее",
     "level": "У0",
-    "requires": ["chess.R03"],
+    "requires": [
+      "chess.R03"
+    ],
     "lessonIds": [],
-    "practice": { "source": "lichess", "motifs": ["hangingPiece"], "ratingMax": 948, "size": 12 },
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "hangingPiece"
+      ],
+      "ratingMax": 948,
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -119,9 +161,19 @@
     "title": "Двойной удар: знакомство",
     "goal": "находить ход, который нападает сразу на две фигуры",
     "level": "У0",
-    "requires": ["chess.R03", "chess.R10"],
+    "requires": [
+      "chess.R03",
+      "chess.R10"
+    ],
     "lessonIds": [],
-    "practice": { "source": "lichess", "motifs": ["fork"], "ratingMax": 1010, "size": 12 },
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "fork"
+      ],
+      "ratingMax": 1010,
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -131,9 +183,19 @@
     "title": "Незащищённая фигура",
     "goal": "замечать незащищённые фигуры — и свои, и чужие",
     "level": "У1",
-    "requires": ["chess.R03", "chess.R10"],
+    "requires": [
+      "chess.R03",
+      "chess.R10"
+    ],
     "lessonIds": [],
-    "practice": { "source": "lichess", "motifs": ["hangingPiece"], "ratingMax": 1353, "size": 12 },
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "hangingPiece"
+      ],
+      "ratingMax": 1353,
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -143,9 +205,20 @@
     "title": "Двойной удар и вилка",
     "goal": "находить двойной удар любой фигурой",
     "level": "У1",
-    "requires": ["chess.R11"],
-    "lessonIds": ["chess.T02.L1"],
-    "practice": { "source": "lichess", "motifs": ["fork"], "ratingMax": 1307, "size": 48 },
+    "requires": [
+      "chess.R11"
+    ],
+    "lessonIds": [
+      "chess.T02.L1"
+    ],
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "fork"
+      ],
+      "ratingMax": 1707,
+      "size": 48
+    },
     "status": "draft"
   },
   {
@@ -155,9 +228,20 @@
     "title": "Мат по последней горизонтали",
     "goal": "ставить такой мат и защищаться от него",
     "level": "У1",
-    "requires": ["chess.R05"],
-    "lessonIds": ["chess.T06.L1"],
-    "practice": { "source": "lichess", "motifs": ["backRankMate"], "ratingMax": 774, "size": 12 },
+    "requires": [
+      "chess.R05"
+    ],
+    "lessonIds": [
+      "chess.T06.L1"
+    ],
+    "practice": {
+      "source": "lichess",
+      "motifs": [
+        "backRankMate"
+      ],
+      "ratingMax": 1029,
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -178,7 +262,9 @@
     "title": "Названия диагоналей",
     "goal": "находить по названию большую дорогу, двойник, тройник и косяк",
     "level": "L0",
-    "requires": ["russian.RO1"],
+    "requires": [
+      "russian.RO1"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -189,9 +275,19 @@
     "title": "Ход простой; взятие вперёд и назад; бить обязательно",
     "goal": "ходить и бить простой, не пропуская обязательный бой",
     "level": "L0",
-    "requires": ["russian.RO1"],
-    "lessonIds": ["russian.RO3.L1"],
-    "practice": { "source": "generated", "motifs": ["must-capture"], "size": 16 },
+    "requires": [
+      "russian.RO1"
+    ],
+    "lessonIds": [
+      "russian.RO3.L1"
+    ],
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "must-capture"
+      ],
+      "size": 16
+    },
     "status": "draft"
   },
   {
@@ -201,9 +297,17 @@
     "title": "Серия взятий и выбор пути",
     "goal": "доводить серию взятий до конца и выбирать, какой путь взятия сделать",
     "level": "L0",
-    "requires": ["russian.RO3"],
+    "requires": [
+      "russian.RO3"
+    ],
     "lessonIds": [],
-    "practice": { "source": "generated", "motifs": ["multi-capture"], "size": 12 },
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "multi-capture"
+      ],
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -213,9 +317,17 @@
     "title": "Дамка: превращение, ход и взятие издалека",
     "goal": "ходить и бить дамкой",
     "level": "L0",
-    "requires": ["russian.RO4"],
+    "requires": [
+      "russian.RO4"
+    ],
     "lessonIds": [],
-    "practice": { "source": "generated", "motifs": ["king-capture"], "size": 16 },
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "king-capture"
+      ],
+      "size": 16
+    },
     "status": "draft"
   },
   {
@@ -225,9 +337,17 @@
     "title": "Превращение во время взятия и тихим ходом",
     "goal": "различать два случая: бой продолжается уже дамкой или ход заканчивается",
     "level": "L0",
-    "requires": ["russian.RO5"],
+    "requires": [
+      "russian.RO5"
+    ],
     "lessonIds": [],
-    "practice": { "source": "generated", "motifs": ["promotion-capture"], "size": 8 },
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "promotion-capture"
+      ],
+      "size": 8
+    },
     "status": "draft"
   },
   {
@@ -237,7 +357,9 @@
     "title": "Турецкий удар",
     "goal": "видеть, где ещё не снятая шашка останавливает бьющую",
     "level": "L0",
-    "requires": ["russian.RO5"],
+    "requires": [
+      "russian.RO5"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -248,7 +370,9 @@
     "title": "Победа и ничья",
     "goal": "знать, когда партия окончена",
     "level": "L0",
-    "requires": ["russian.RO5"],
+    "requires": [
+      "russian.RO5"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -259,7 +383,9 @@
     "title": "Запись партии",
     "goal": "читать и записывать ходы, в том числе неоднозначные взятия",
     "level": "L0",
-    "requires": ["russian.RO4"],
+    "requires": [
+      "russian.RO4"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -281,9 +407,18 @@
     "title": "Ход простой; бить обязательно, назад и по нескольку шашек",
     "goal": "бить простой во все стороны и доводить взятие до конца",
     "level": "М1",
-    "requires": ["international.MO1"],
+    "requires": [
+      "international.MO1"
+    ],
     "lessonIds": [],
-    "practice": { "source": "generated", "motifs": ["must-capture", "multi-capture"], "size": 16 },
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "must-capture",
+        "multi-capture"
+      ],
+      "size": 16
+    },
     "status": "draft"
   },
   {
@@ -293,9 +428,19 @@
     "title": "Правило большинства",
     "goal": "выбирать законный путь взятия: больше всего шашек, дамка считается за одну",
     "level": "М1",
-    "requires": ["international.MO2"],
-    "lessonIds": ["international.MO3.L1"],
-    "practice": { "source": "generated", "motifs": ["majority"], "size": 12 },
+    "requires": [
+      "international.MO2"
+    ],
+    "lessonIds": [
+      "international.MO3.L1"
+    ],
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "majority"
+      ],
+      "size": 12
+    },
     "status": "draft"
   },
   {
@@ -305,9 +450,17 @@
     "title": "Дамка: дальний ход и взятие",
     "goal": "ходить и бить дамкой, выбирать поле после взятия",
     "level": "М1",
-    "requires": ["international.MO3"],
+    "requires": [
+      "international.MO3"
+    ],
     "lessonIds": [],
-    "practice": { "source": "generated", "motifs": ["king-capture"], "size": 16 },
+    "practice": {
+      "source": "generated",
+      "motifs": [
+        "king-capture"
+      ],
+      "size": 16
+    },
     "status": "draft"
   },
   {
@@ -317,7 +470,9 @@
     "title": "Превращение в дамку",
     "goal": "различать: шашка прошла через последний ряд или остановилась на нём",
     "level": "М1",
-    "requires": ["international.MO4"],
+    "requires": [
+      "international.MO4"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -328,7 +483,9 @@
     "title": "Взятые шашки снимают после хода",
     "goal": "учитывать ещё не снятые шашки во время взятия",
     "level": "М1",
-    "requires": ["international.MO4"],
+    "requires": [
+      "international.MO4"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -339,7 +496,9 @@
     "title": "Победа и ничья",
     "goal": "знать, когда партия окончена",
     "level": "М1",
-    "requires": ["international.MO5"],
+    "requires": [
+      "international.MO5"
+    ],
     "lessonIds": [],
     "status": "draft"
   },
@@ -350,7 +509,9 @@
     "title": "Сначала подумай, потом ходи",
     "goal": "проверять ответ соперника перед своим ходом",
     "level": "М1",
-    "requires": ["international.MO3"],
+    "requires": [
+      "international.MO3"
+    ],
     "lessonIds": [],
     "status": "draft"
   }

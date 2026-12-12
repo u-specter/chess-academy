@@ -79,5 +79,5 @@
     { "sourceId": "src.fide-laws", "locator": "E01, определение шаха и мата (пересказ, номер статьи не сверен)" }
   ],
   "provenanceId": "prov.chess.R05.L1",
-  "status": "approved"
+  "status": "draft"
 }

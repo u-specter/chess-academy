@@ -7,8 +7,47 @@
     "type": "design",
     "processing": "done",
     "evidence": "read",
-    "license": { "light": "green", "basis": "свои материалы проекта" },
-    "taken": ["Puzzle.dc.html: задача Лd8#", "Lesson.dc.html: шашечная комбинация"]
+    "license": {
+      "light": "green",
+      "basis": "свои материалы проекта"
+    },
+    "taken": [
+      "Puzzle.dc.html: задача Лd8#",
+      "Lesson.dc.html: шашечная комбинация"
+    ]
+  },
+  {
+    "id": "src.lichess-puzzles",
+    "title": "База задач Lichess",
+    "author": "lichess.org",
+    "game": "chess",
+    "type": "database",
+    "url": "https://database.lichess.org/",
+    "processing": "done",
+    "evidence": "read",
+    "license": {
+      "light": "green",
+      "basis": "CC0"
+    },
+    "taken": [
+      "задачи по темам"
+    ]
+  },
+  {
+    "id": "src.draughts-core",
+    "title": "Позиции, построенные ядром правил",
+    "author": "проект",
+    "game": "all",
+    "type": "generated",
+    "processing": "done",
+    "evidence": "read",
+    "license": {
+      "light": "green",
+      "basis": "свой код"
+    },
+    "taken": [
+      "упражнения на правила"
+    ]
   },
   {
     "id": "src.yellow-book",
@@ -18,8 +57,13 @@
     "type": "book",
     "processing": "done",
     "evidence": "read",
-    "license": { "light": "yellow", "basis": "охраняемая книга: только идеи" },
-    "taken": ["порядок объяснения темы"]
+    "license": {
+      "light": "yellow",
+      "basis": "охраняемая книга: только идеи"
+    },
+    "taken": [
+      "порядок объяснения темы"
+    ]
   },
   {
     "id": "src.red-site",
@@ -30,7 +74,10 @@
     "url": "https://example.org/",
     "processing": "queued",
     "evidence": "known",
-    "license": { "light": "red", "basis": "условия запрещают перепечатку" },
+    "license": {
+      "light": "red",
+      "basis": "условия запрещают перепечатку"
+    },
     "taken": []
   }
 ]
