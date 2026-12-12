@@ -70,10 +70,22 @@ function stepAria(i: number): string {
   return `Шаг ${i + 1}: ${title} (${state})`;
 }
 
+/** «Ещё раз» и «Показать ход» исчезают после нажатия — фокус на заголовок шага, а не на body. */
+async function afterNote(action: () => void): Promise<void> {
+  action();
+  await nextTick();
+  focusTitle();
+}
+
+function focusTitle(): void {
+  document.querySelector<HTMLElement>('[data-testid="step-title"]')?.focus({ preventScroll: true });
+}
+
 // Новый шаг — фокус на его заголовок, чтобы диктор прочёл шаг, а фокус не остался на нажатой кнопке.
 watch(index, async () => {
+  if (status.value !== 'ready') return;
   await nextTick();
-  document.querySelector<HTMLElement>('[data-testid="step-title"]')?.focus({ preventScroll: true });
+  focusTitle();
   window.scrollTo({ top: 0 });
 });
 </script>
@@ -153,8 +165,8 @@ watch(index, async () => {
         :ply="run?.line.length ?? 0"
         :draft="lesson?.status === 'draft'"
         :has-marks="hasMarks"
-        @retry="s.retry"
-        @reveal="s.revealMove"
+        @retry="afterNote(s.retry)"
+        @reveal="afterNote(s.revealMove)"
       />
     </div>
 
@@ -172,7 +184,7 @@ watch(index, async () => {
         >
           К задачам по теме
         </RouterLink>
-        <button v-else-if="!isLast" type="button" class="btn btn--green" :disabled="!stepSolved" @click="s.next">
+        <button v-else type="button" class="btn btn--green" :disabled="!stepSolved || isLast" @click="s.next">
           Дальше
         </button>
       </div>
@@ -184,7 +196,7 @@ watch(index, async () => {
 .lesson {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 20px var(--page-pad) 24px;
+  padding: 20px var(--page-pad) 0;
   padding-left: calc(var(--page-pad) + env(safe-area-inset-left));
   padding-right: calc(var(--page-pad) + env(safe-area-inset-right));
   display: flex;
@@ -299,10 +311,6 @@ watch(index, async () => {
   .h1 {
     font-size: 22px;
   }
-
-  .layout {
-    gap: 16px;
-  }
 }
 
 .layout {
@@ -310,6 +318,12 @@ watch(index, async () => {
   flex-wrap: wrap;
   gap: 28px 32px;
   align-items: flex-start;
+}
+
+@media (max-width: 600px) {
+  .layout {
+    gap: 16px;
+  }
 }
 
 .board-col {
@@ -370,8 +384,9 @@ watch(index, async () => {
   position: sticky;
   bottom: 0;
   z-index: 5;
-  margin: 0 calc(-1 * var(--page-pad));
-  padding: 12px var(--page-pad) calc(14px + env(safe-area-inset-bottom));
+  margin: 0 calc(-1 * var(--page-pad) - env(safe-area-inset-right)) 0 calc(-1 * var(--page-pad) - env(safe-area-inset-left));
+  padding: 12px calc(var(--page-pad) + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom))
+    calc(var(--page-pad) + env(safe-area-inset-left));
   background: var(--c-page);
   border-top: var(--line) solid var(--c-card-line);
 }

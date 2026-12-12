@@ -95,7 +95,13 @@ export function useLessonSession() {
     stopTimer();
     status.value = 'loading';
     error.value = '';
+    saveError.value = '';
     completion.value = null;
+    // Прошлый урок не должен оставаться на экране, пока грузится или не открылся новый.
+    entry.value = null;
+    run.value = null;
+    shownBoard.value = null;
+    solved.value = new Set();
     try {
       const found = await findLesson(id);
       if (req !== request) return;
@@ -142,15 +148,17 @@ export function useLessonSession() {
   async function complete(): Promise<void> {
     const lesson = entry.value?.lesson;
     if (!lesson || completion.value || saving.value) return;
+    const req = request;
     saving.value = true;
     saveError.value = '';
     try {
       const store = await progressStore();
       const first = await store.completeLesson(lesson.id, POINTS.lesson, now().getTime());
-      completion.value = { points: first ? POINTS.lesson : 0 };
+      // Пока писали, открыли другой урок: отметка записана верно, но показывать её там не нужно.
+      if (req === request) completion.value = { points: first ? POINTS.lesson : 0 };
       await refreshStats().catch(() => undefined);
     } catch (e) {
-      saveError.value = `Не удалось сохранить прохождение урока: ${e instanceof Error ? e.message : String(e)}`;
+      if (req === request) saveError.value = `Не удалось сохранить прохождение урока: ${e instanceof Error ? e.message : String(e)}`;
     } finally {
       saving.value = false;
     }

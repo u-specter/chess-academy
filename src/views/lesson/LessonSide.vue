@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { plural } from '../../lib/plural';
 import type { SourceLine } from '../../lessons/catalog';
 import type { LessonStep } from '../../content/types';
@@ -40,26 +40,87 @@ const announcement = computed(() => {
   if (props.replying) return 'Верно! Соперник отвечает.';
   if (f.kind === 'mistake') return `Ход ${f.moveText} — ошибка. ${f.replyText ? `Ответ: ${f.replyText}. ` : ''}${f.text}`;
   if (f.kind === 'wrong') return `Ход ${f.moveText} здесь не подходит. Попробуйте ещё раз.`;
-  if (f.kind === 'solved' && !showOnly.value) return lessonFinished.value ? `Верно. ${pointsText.value}` : 'Верно. Можно дальше.';
+  if (f.kind === 'solved' && !showOnly.value) {
+    if (!props.isLast) return 'Верно. Можно дальше.';
+    return lessonFinished.value ? `Верно. ${pointsText.value}` : 'Верно. Последний шаг пройден.';
+  }
   return '';
 });
 
+/**
+ * Касание доски заканчивается «совместимыми» событиями мыши уже после хода: они уводят фокус на body.
+ * Поэтому фокус переводим чуть позже них.
+ */
+const AFTER_TAP_MS = 120;
+
+const feedbackEl = ref<HTMLElement | null>(null);
 const retryButton = ref<HTMLButtonElement | null>(null);
-// После ошибки кнопка «Ещё раз» получает фокус: доска на время опровержения не принимает ходы.
+let focusTimer: ReturnType<typeof setTimeout> | null = null;
+
+// Ответ на ход (ошибка, «не то», «верно») показываем целиком: на телефоне он под доской,
+// а снизу его закрывал бы липкий ряд кнопок. После ошибки фокус — на «Ещё раз»:
+// доска на время опровержения ходы не принимает.
 watch(
-  () => props.feedback.kind,
-  async (kind) => {
-    if (kind !== 'mistake') return;
+  () => props.feedback,
+  async (f) => {
+    if (f.kind === 'none' || (f.kind === 'solved' && showOnly.value)) return;
     await nextTick();
-    retryButton.value?.focus({ preventScroll: true });
+    feedbackEl.value?.scrollIntoView({ block: 'nearest' });
+    if (f.kind !== 'mistake') return;
+    if (focusTimer !== null) clearTimeout(focusTimer);
+    focusTimer = setTimeout(() => {
+      focusTimer = null;
+      retryButton.value?.focus({ preventScroll: true });
+    }, AFTER_TAP_MS);
   },
 );
+
+onUnmounted(() => {
+  if (focusTimer !== null) clearTimeout(focusTimer);
+});
 
 const lichessUrl = (id: string): string => `https://lichess.org/training/${id}`;
 </script>
 
 <template>
   <div class="side">
+    <div ref="feedbackEl" class="feedback">
+      <div v-if="replying" class="note note--purple">
+        <div class="note__text">Верно! Соперник отвечает…</div>
+      </div>
+
+      <div v-if="feedback.kind === 'mistake'" class="note note--coral" data-testid="mistake">
+        <div class="note__head">Так проигрывают</div>
+        <div class="note__text">
+          <strong>{{ feedback.moveText }}?</strong>
+          <template v-if="feedback.replyText && !feedback.text.includes(feedback.replyText)"> Ответ: <strong>{{ feedback.replyText }}</strong>.</template>
+          {{ feedback.text }}
+        </div>
+        <div class="note__actions">
+          <button ref="retryButton" type="button" class="btn btn--white" @click="emit('retry')">Ещё раз</button>
+          <button type="button" class="btn btn--yellow" @click="emit('reveal')">Показать ход</button>
+        </div>
+      </div>
+
+      <div v-else-if="feedback.kind === 'wrong'" class="note note--coral" data-testid="wrong">
+        <div class="note__head">Не то</div>
+        <div class="note__text">Ход {{ feedback.moveText }} здесь не подходит. Попробуйте ещё раз.</div>
+        <div v-if="!showMove" class="note__actions">
+          <button type="button" class="btn btn--yellow" @click="emit('reveal')">Показать ход</button>
+        </div>
+      </div>
+
+      <div v-else-if="feedback.kind === 'solved' && !showOnly" class="note note--green" data-testid="solved">
+        <div class="note__head">Верно</div>
+        <div class="note__text">{{ isLast ? 'Последний шаг пройден.' : 'Шаг пройден — можно дальше.' }}</div>
+      </div>
+
+      <div v-if="showMove && feedback.kind !== 'solved' && feedback.kind !== 'mistake'" class="note note--yellow" data-testid="reveal">
+        <div class="note__head">Подсказка</div>
+        <div class="note__text">Ход обведён на доске: откуда и куда.</div>
+      </div>
+    </div>
+
     <div class="card" data-testid="step" :data-step="step.n" :data-ply="ply">
       <div class="tags">
         <div class="counter" data-testid="counter">{{ counter }}</div>
@@ -76,41 +137,6 @@ const lichessUrl = (id: string): string => `https://lichess.org/training/${id}`;
     </div>
 
     <div class="sr-only" role="status" aria-live="polite">{{ announcement }}</div>
-
-    <div v-if="replying" class="note note--purple">
-      <div class="note__text">Верно! Соперник отвечает…</div>
-    </div>
-
-    <div v-if="feedback.kind === 'mistake'" class="note note--coral" data-testid="mistake">
-      <div class="note__head">Так проигрывают</div>
-      <div class="note__text">
-        <strong>{{ feedback.moveText }}?</strong>
-        <template v-if="feedback.replyText && !feedback.text.includes(feedback.replyText)"> Ответ: <strong>{{ feedback.replyText }}</strong>.</template>
-        {{ feedback.text }}
-      </div>
-      <div class="note__actions">
-        <button ref="retryButton" type="button" class="btn btn--white" @click="emit('retry')">Ещё раз</button>
-        <button type="button" class="btn btn--yellow" @click="emit('reveal')">Показать ход</button>
-      </div>
-    </div>
-
-    <div v-else-if="feedback.kind === 'wrong'" class="note note--coral" data-testid="wrong">
-      <div class="note__head">Не то</div>
-      <div class="note__text">Ход {{ feedback.moveText }} здесь не подходит. Попробуйте ещё раз.</div>
-      <div v-if="!showMove" class="note__actions">
-        <button type="button" class="btn btn--yellow" @click="emit('reveal')">Показать ход</button>
-      </div>
-    </div>
-
-    <div v-else-if="feedback.kind === 'solved' && !showOnly" class="note note--green" data-testid="solved">
-      <div class="note__head">Верно</div>
-      <div class="note__text">{{ isLast ? 'Последний шаг пройден.' : 'Шаг пройден — можно дальше.' }}</div>
-    </div>
-
-    <div v-if="showMove && feedback.kind !== 'solved' && feedback.kind !== 'mistake'" class="note note--yellow" data-testid="reveal">
-      <div class="note__head">Подсказка</div>
-      <div class="note__text">Ход обведён на доске: откуда и куда.</div>
-    </div>
 
     <div class="source" data-testid="source">
       <div class="source__head">Источник</div>
@@ -137,6 +163,19 @@ const lichessUrl = (id: string): string => `https://lichess.org/training/${id}`;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Липкий ряд «Назад / Дальше» не должен закрывать ответ на ход */
+  scroll-margin-bottom: calc(var(--button-h) + 40px + env(safe-area-inset-bottom));
+  scroll-margin-top: 12px;
+}
+
+.feedback:empty {
+  display: none;
 }
 
 .card {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import PageShell from '../components/PageShell.vue';
 import EmptyState from '../components/EmptyState.vue';
@@ -33,15 +33,27 @@ function fromQuery(): { game: GameId; motifs: string[] } {
   return { game: g ?? 'chess', motifs: m };
 }
 
-onMounted(() => {
-  const q = fromQuery();
-  void s.select(q.game, q.motifs);
-});
+/**
+ * Игра и подборка живут в адресе: вкладка «Задачи» снизу, «назад» в браузере и переход из урока
+ * меняют адрес — серия собирается заново. Без ?game — шахматы.
+ */
+watch(
+  () => [route.query.game, route.query.motif] as const,
+  () => {
+    // Уходим с экрана — адрес уже другой, серию не пересобираем.
+    if (route.name !== 'puzzles') return;
+    const q = fromQuery();
+    void s.select(q.game, q.motifs);
+  },
+  { immediate: true },
+);
 
-/** Вкладка игры или «Все задачи» — обычная серия без подборки; адрес очищается. */
+/** Вкладка игры или «Все задачи» — обычная серия этой игры, без подборки. */
 function selectGame(id: GameId): void {
-  if (Object.keys(route.query).length) void router.replace({ path: '/puzzles' });
-  void s.select(id);
+  const sameUrl = route.query.game === id && route.query.motif === undefined;
+  // Адрес тот же (повторное нажатие) — наблюдатель не сработает, собираем серию сами.
+  if (sameUrl) void s.select(id);
+  else void router.replace({ path: '/puzzles', query: { game: id } });
 }
 
 const topicText = computed(() => motifs.value.map(motifName).join(', '));
@@ -118,7 +130,7 @@ const summary = computed(() => {
       :title="motifs.length ? 'Задачи по этой теме закончились' : 'Задачи этой игры закончились'"
       :text="
         motifs.length
-          ? 'Все задачи темы из пакета уже решены. Нажмите «Все задачи» — там остальные темы этой игры.'
+          ? 'Новых задач этой темы в пакете нет: все решены или тема ещё не собрана. Нажмите «Все задачи» — там остальные темы игры.'
           : 'Все задачи пакета уже решены, а реванш на сегодня пуст. Новые задачи появятся со следующим пакетом.'
       "
     />
