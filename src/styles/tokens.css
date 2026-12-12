@@ -27,6 +27,8 @@
   --c-yellow-ink: #3d2e00;
   --c-yellow-soft: #fff3b0;
   --c-yellow-soft-ink: #5e4700;
+  /* Полоса «Русские шашки» на «Прогрессе» (Progress.dc.html) */
+  --c-yellow-deep: #e0a800;
 
   /* Коралловый — ошибки, реванш */
   --c-coral: #ff5a5f;
@@ -34,6 +36,9 @@
   --c-coral-ink: #3f0a0c;
   --c-coral-soft: #ffe3e4;
   --c-coral-soft-line: #ffb8ba;
+  /* Карточка «Слабое место» (Progress.dc.html): надзаголовок и текст */
+  --c-coral-deep: #7a1215;
+  --c-coral-soft-ink: #5e2224;
 
   /* Оранжевый — серия дней */
   --c-orange: #ff9f1c;
@@ -76,6 +81,8 @@
   /* Плашка «+10 очков» и карточки подсказки/решения — из Puzzle.dc.html */
   --r-chip: 12px;
   --r-note: 20px;
+  /* Полосы прогресса по играм (Progress.dc.html) */
+  --r-bar: 9px;
 
   /* Рамки */
   --line: 3px;
