@@ -335,7 +335,7 @@ function examNote(exam: StageExam | null): string {
   aspect-ratio: 1;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.45);
+  box-shadow: inset 0 0 0 4px var(--c-disc-shine);
 }
 
 .node__label {

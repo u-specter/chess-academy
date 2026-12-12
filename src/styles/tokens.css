@@ -51,6 +51,9 @@
   --c-dark-edge: #000000;
   --c-dark-ink: #ffc800;
 
+  /* Блик на шашке в кружке узла */
+  --c-disc-shine: rgb(255 255 255 / 0.45);
+
   /* Закрыто */
   --c-locked: #e3e8f7;
   --c-locked-edge: #c3cbe3;

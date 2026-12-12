@@ -13,8 +13,8 @@ test.describe('шапка и вкладки', () => {
     await expect(page.locator('.logo')).toHaveText('Академия');
     const header = await page.locator('header').boundingBox();
     expect(header!.height).toBeLessThan(80);
-    await expect(page.getByLabel('Серия: 0 дней подряд')).toBeVisible();
-    await expect(page.getByLabel('0 очков')).toBeVisible();
+    await expect(page.getByLabel('Серия: 0 дней подряд', { exact: true })).toBeVisible();
+    await expect(page.getByLabel('0 очков', { exact: true })).toBeVisible();
     const tabbar = page.getByRole('navigation', { name: 'Разделы' });
     for (const label of SECTIONS) await expect(tabbar.getByRole('link', { name: label })).toBeVisible();
     const tb = await tabbar.boundingBox();

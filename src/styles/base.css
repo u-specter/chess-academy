@@ -100,6 +100,13 @@ button {
   box-shadow: 0 var(--edge-button) 0 var(--c-yellow-edge);
 }
 
+/* «Отыграться» — карточка реванша, Main.dc.html */
+.btn--coral {
+  background: var(--c-coral);
+  color: var(--c-coral-ink);
+  box-shadow: 0 var(--edge-button) 0 var(--c-coral-edge);
+}
+
 /* Текст только для экранного диктора */
 .sr-only {
   position: absolute;

@@ -28,7 +28,7 @@ export interface ResultSummary {
 }
 
 /** Не больше 10 реваншей в день на игру (research/06 §4.1, п. 5). */
-const MAX_REVANCHES_PER_DAY = 10;
+export const MAX_REVANCHES_PER_DAY = 10;
 /** RD задачи для Glicko-2: у Lichess рейтинг задач точнее, у шашечных — оценка вручную. */
 const PUZZLE_RD: Readonly<Record<GameId, number>> = { chess: 80, russian: 100, international: 100 };
 

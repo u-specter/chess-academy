@@ -66,7 +66,7 @@
 - `pickNew(pool: readonly Puzzle[], rating: number, seen: ReadonlySet<string>, count: number, offset = -300): Puzzle[]` — ближайшие к `rating + offset`, без повторов из `seen`, без двух одинаковых мотивов подряд, детерминированно.
 
 `src/progress/streak.ts`
-- `streakDays(days: readonly DayKey[], today: DayKey): number` — дни подряд с хотя бы одной попыткой, заканчивая сегодня или вчера.
+- `streakDays(days: readonly DayKey[], today: DayKey): number` — дни подряд, заканчивая сегодня или вчера. Дни — `activeDays(attempts, lessons)` из `src/progress/activity.ts`: попытка задачи или экзамена либо пройденный урок.
 
 `src/progress/points.ts`
 - `POINTS = { clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20, exam: 50 } as const`. `lesson` — за первое прохождение урока (M5), начисляется вместе с отметкой урока в `completeLesson` одной транзакцией. `exam` — за первый сданный экзамен этапа (M6), начисляется в `recordExam` одной транзакцией; отдельные задачи экзамена очков не дают.
