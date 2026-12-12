@@ -79,12 +79,16 @@ interface Plan {
   readonly summary: ResultSummary;
 }
 
-async function planDaily(store: ProgressStore, puzzle: Puzzle, outcome: Outcome, now: Date): Promise<Plan> {
+/**
+ * Задача дня или экзамена: первая попытка меняет рейтинг, провал открывает реванш.
+ * Очки за «с первого раза» — только в задачах дня; на экзамене очки дают за сданный экзамен целиком.
+ */
+async function planDaily(store: ProgressStore, puzzle: Puzzle, outcome: Outcome, now: Date, exam: boolean): Promise<Plan> {
   const [attempts, cards, rating] = await Promise.all([store.attempts(puzzle.game), store.cards(puzzle.game), store.rating(puzzle.game)]);
   const rated = !attempts.some((a) => a.puzzleId === puzzle.id);
   const hasCard = cards.some((c) => c.id === cardIdFor(puzzle));
   const card = outcome === 'failed' && !hasCard ? openCard(puzzle, now) : undefined;
-  const points = outcome === 'clean' ? POINTS.clean : 0;
+  const points = outcome === 'clean' && !exam ? POINTS.clean : 0;
   return {
     change: {
       ...(card ? { card } : {}),
@@ -111,7 +115,7 @@ export async function recordResult(store: ProgressStore, input: ResultInput, now
   const plan =
     item.context === 'revanche'
       ? await planRevanche(store, item, outcome, now)
-      : await planDaily(store, item.puzzle, outcome, now);
+      : await planDaily(store, item.puzzle, outcome, now, item.context === 'exam');
   const attempt: Attempt = {
     game: item.puzzle.game,
     puzzleId: item.puzzle.id,

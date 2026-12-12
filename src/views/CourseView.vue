@@ -6,8 +6,10 @@ import EmptyState from '../components/EmptyState.vue';
 import GameTabs from '../components/GameTabs.vue';
 import type { Topic } from '../content/types';
 import { loadCatalog, loadTopics, type CatalogLesson } from '../lessons/catalog';
-import { buildCourse, type CourseNode } from '../lessons/course';
+import { buildCourse, type CourseNode, type StageExam } from '../lessons/course';
 import { progressStore } from '../lib/progress';
+import { dayKey, now } from '../progress/clock';
+import type { ExamRecord } from '../progress/types';
 import { plural } from '../lib/plural';
 import type { GameId } from '../puzzles/types';
 
@@ -22,13 +24,18 @@ const router = useRouter();
 const topics = shallowRef<readonly Topic[]>([]);
 const catalog = shallowRef<readonly CatalogLesson[]>([]);
 const completed = ref<Readonly<Record<string, number>>>({});
+const exams = ref<Readonly<Record<string, ExamRecord>>>({});
+/** День считается при загрузке: вкладка, открытая со вчера, не покажет вчерашнюю «пересдачу завтра». */
+const today = ref(dayKey(now()));
 const status = ref<'loading' | 'ready' | 'error'>('loading');
 const error = ref('');
 
 onMounted(async () => {
   try {
     [topics.value, catalog.value] = await Promise.all([loadTopics(), loadCatalog()]);
-    completed.value = await (await progressStore()).lessons().catch(() => ({}));
+    const store = await progressStore();
+    today.value = dayKey(now());
+    [completed.value, exams.value] = await Promise.all([store.lessons().catch(() => ({})), store.exams().catch(() => ({}))]);
     status.value = 'ready';
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e);
@@ -43,7 +50,9 @@ function selectGame(id: GameId): void {
   if (id !== game.value) void router.replace({ path: '/course', query: { game: id } });
 }
 
-const map = computed(() => buildCourse(game.value, topics.value, catalog.value, completed.value));
+const map = computed(() =>
+  buildCourse(game.value, topics.value, catalog.value, completed.value, { records: exams.value, today: today.value }),
+);
 
 const TOPIC_FORMS = ['темы', 'тем', 'тем'] as const;
 const lead = computed(() => {
@@ -72,8 +81,18 @@ const STATE_TEXT: Readonly<Record<CourseNode['state'], string>> = {
   soon: 'урок готовится',
 };
 
-function stageCount(done: number, total: number): string {
-  return total === 0 ? 'темы готовятся' : `${done} из ${total} ${plural(total, TOPIC_FORMS)}`;
+function stageCount(done: number, total: number, exam: StageExam | null): string {
+  if (total === 0) return 'темы готовятся';
+  const head = `${done} из ${total} ${plural(total, TOPIC_FORMS)}`;
+  return exam?.status === 'passed' ? `${head} · экзамен сдан` : head;
+}
+
+/** Подпись под узлом экзамена: состояние словами, не только цветом. */
+function examNote(exam: StageExam | null): string {
+  if (!exam) return 'скоро';
+  if (exam.status === 'passed') return exam.record ? `сдан: ${exam.record.score} из ${exam.record.size}` : 'сдан';
+  if (exam.status === 'retake') return 'пересдача завтра';
+  return '10 задач';
 }
 </script>
 
@@ -103,7 +122,7 @@ function stageCount(done: number, total: number): string {
               <div class="stage__n">Этап {{ s.n }}</div>
               <h2 :id="`stage-${c.n}-${s.n}`" class="stage__name">{{ s.name }}</h2>
             </div>
-            <div class="stage__count">{{ stageCount(s.done, s.nodes.length) }}</div>
+            <div class="stage__count">{{ stageCount(s.done, s.nodes.length, s.exam) }}</div>
           </div>
 
           <ul v-if="s.nodes.length" class="nodes">
@@ -135,14 +154,29 @@ function stageCount(done: number, total: number): string {
               </div>
             </li>
             <li>
-              <div class="node node--exam" data-exam>
+              <RouterLink
+                v-if="s.exam"
+                :to="`/exam/${s.exam.id}`"
+                class="node node--exam"
+                :class="`node--exam-${s.exam.status}`"
+                :data-exam="s.exam.id"
+              >
+                <span class="node__disc" aria-hidden="true">
+                  <svg v-if="s.exam.status === 'passed'" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 21 8 8 15-17" /></svg>
+                  <span v-else-if="isChess" class="node__glyph">{{ GLYPH.exam }}</span>
+                  <span v-else class="node__dot" />
+                </span>
+                <span class="node__label">Экзамен</span>
+                <span class="node__note">{{ examNote(s.exam) }}</span>
+              </RouterLink>
+              <div v-else class="node node--exam node--exam-none" data-exam>
                 <span class="node__disc" aria-hidden="true">
                   <span v-if="isChess" class="node__glyph">{{ GLYPH.exam }}</span>
                   <span v-else class="node__dot" />
                 </span>
                 <span class="node__label">Экзамен</span>
                 <span class="node__note">скоро</span>
-                <span class="sr-only">: 10 задач без подсказок, появится в следующем обновлении</span>
+                <span class="sr-only">: задачи для тем этапа ещё не собраны</span>
               </div>
             </li>
           </ul>
@@ -351,6 +385,22 @@ function stageCount(done: number, total: number): string {
   --disc-bg: var(--c-dark);
   --disc-edge: var(--c-dark-edge);
   --disc-ink: var(--c-dark-ink);
+  color: var(--c-ink);
+}
+
+.node--exam-passed {
+  --disc-bg: var(--c-green);
+  --disc-edge: var(--c-green-edge);
+  --disc-ink: var(--c-green-ink);
+}
+
+/* Пересдача завтра и экзамен без задач — серые, как закрытая тема */
+.node--exam-retake,
+.node--exam-none {
+  --disc-bg: var(--c-locked);
+  --disc-edge: var(--c-locked-edge);
+  --disc-ink: var(--c-locked-ink);
+  color: var(--c-ink-2);
 }
 
 a.node:active .node__disc {

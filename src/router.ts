@@ -18,6 +18,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/board', name: 'board', component: () => import('./views/lab/BoardLabView.vue') },
   // Урок — «фокус-режим» (07 П-4): без нижних вкладок.
   { path: '/lesson/:id', name: 'lesson', component: () => import('./views/LessonView.vue'), meta: { focus: true } },
+  // Экзамен этапа — тоже без нижних вкладок.
+  { path: '/exam/:id', name: 'exam', component: () => import('./views/ExamView.vue'), meta: { focus: true } },
   { path: '/report', name: 'report', component: () => import('./views/report/ReportView.vue') },
   { path: '/service', name: 'service', component: () => import('./views/ServiceView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },

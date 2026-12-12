@@ -8,6 +8,9 @@
 import type { Topic } from '../content/types';
 import type { GameId } from '../puzzles/types';
 import type { CatalogLesson } from './catalog';
+import type { DayKey, ExamRecord } from '../progress/types';
+import { examStatus, type ExamStatus } from './exam';
+import { STAGES, circleLevels, circleOf, examId, stageKey } from './structure';
 
 export type NodeState = 'done' | 'now' | 'open' | 'soon';
 
@@ -21,11 +24,25 @@ export interface CourseNode {
   readonly draft: boolean;
 }
 
+/** Экзамен этапа: есть, если у тем этапа есть практика (из неё собираются задачи). */
+export interface StageExam {
+  readonly id: string;
+  readonly status: ExamStatus;
+  readonly record: ExamRecord | null;
+}
+
 export interface CourseStage {
   readonly n: number;
   readonly name: string;
   readonly nodes: readonly CourseNode[];
   readonly done: number;
+  readonly exam: StageExam | null;
+}
+
+/** Итоги экзаменов и сегодняшний день: «не сдан сегодня» — пересдача завтра. */
+export interface ExamProgress {
+  readonly records: Readonly<Record<string, ExamRecord>>;
+  readonly today: DayKey;
 }
 
 export interface CourseCircle {
@@ -43,47 +60,6 @@ export interface CourseMap {
   /** Уроки игры, не прошедшие проверку движком. */
   readonly failed: readonly CatalogLesson[];
 }
-
-/** Этапы по макету Course.dc.html плюс этап 0 (CURRICULUM §1 п. 1). Ключ — вторая часть `topic.stage`. */
-const STAGES: readonly { readonly key: string; readonly n: number; readonly name: string }[] = [
-  { key: 'rules', n: 0, name: 'Правила' },
-  { key: 'tactics', n: 1, name: 'Тактика' },
-  { key: 'opening', n: 2, name: 'Дебют' },
-  { key: 'strategy', n: 3, name: 'Стратегия' },
-  { key: 'endgame', n: 4, name: 'Эндшпиль' },
-];
-
-/** Границы кругов (CURRICULUM §2, вариант Б): верхний уровень каждого круга и подпись. */
-const CIRCLES: Readonly<Record<GameId, readonly { readonly upTo: number; readonly levels: string }[]>> = {
-  chess: [
-    { upTo: 2, levels: 'У0–У2' },
-    { upTo: 4, levels: 'У3–У4' },
-    { upTo: 5, levels: 'У5' },
-  ],
-  russian: [
-    { upTo: 1, levels: 'L0–L1' },
-    { upTo: 2, levels: 'L2' },
-    { upTo: 3, levels: 'L3' },
-  ],
-  international: [
-    { upTo: 3, levels: 'М1–М3' },
-    { upTo: 4, levels: 'М4' },
-    { upTo: 6, levels: 'М5–М6' },
-  ],
-};
-
-/** Круг темы: явный `circle` или первый уровень из `level` («У4–5» → 4 → круг 2). */
-export function circleOf(topic: Topic): number {
-  if (topic.circle !== undefined && topic.circle >= 1) return topic.circle;
-  const digit = /\d/.exec(topic.level);
-  if (!digit) return 1;
-  const level = Number(digit[0]);
-  const bounds = CIRCLES[topic.game];
-  const i = bounds.findIndex((c) => level <= c.upTo);
-  return i === -1 ? bounds.length : i + 1;
-}
-
-const stageKey = (topic: Topic): string => topic.stage.split('.')[1] ?? '';
 
 /** Проверенные уроки темы: сначала в порядке `lessonIds`, затем остальные по id. */
 function topicLessons(topic: Topic, catalog: readonly CatalogLesson[]): CatalogLesson[] {
@@ -110,11 +86,25 @@ function baseNode(topic: Topic, catalog: readonly CatalogLesson[], completed: Re
   };
 }
 
+function stageExam(game: GameId, circle: number, stage: number, topics: readonly Topic[], exams: ExamProgress): StageExam | null {
+  if (!topics.some((t) => t.practice !== undefined)) return null;
+  const id = examId(game, circle, stage);
+  const record = exams.records[id] ?? null;
+  return { id, status: examStatus(record ?? undefined, exams.today), record };
+}
+
+const NO_EXAMS: ExamProgress = { records: {}, today: '' };
+
+/**
+ * Карта игры. «Сейчас» — первая открытая тема по порядку кругов и этапов; этап со сданным экзаменом
+ * («тест на пропуск») её не получает — ученик уже показал, что знает этап.
+ */
 export function buildCourse(
   game: GameId,
   topics: readonly Topic[],
   catalog: readonly CatalogLesson[],
   completed: Readonly<Record<string, number>>,
+  exams: ExamProgress = NO_EXAMS,
 ): CourseMap {
   const own = topics.filter((t) => t.game === game && STAGES.some((s) => s.key === stageKey(t)));
   const circleNumbers = [...new Set(own.map(circleOf))].sort((a, b) => a - b);
@@ -123,19 +113,20 @@ export function buildCourse(
   const circles = circleNumbers.map((n): CourseCircle => {
     const inCircle = own.filter((t) => circleOf(t) === n);
     const stages = STAGES.flatMap((st): CourseStage[] => {
-      const nodes = inCircle
-        .filter((t) => stageKey(t) === st.key)
-        .map((t) => {
-          const node = baseNode(t, catalog, completed);
-          if (node.state !== 'open' || nowId !== null) return node;
-          nowId = node.id;
-          return { ...node, state: 'now' as const };
-        });
+      const stageTopics = inCircle.filter((t) => stageKey(t) === st.key);
       // Этап 0 есть только там, где у него есть темы; этапы 1–4 — в каждом круге (CURRICULUM §2).
-      if (st.n === 0 && nodes.length === 0) return [];
-      return [{ n: st.n, name: st.name, nodes, done: nodes.filter((x) => x.state === 'done').length }];
+      if (st.n === 0 && stageTopics.length === 0) return [];
+      const exam = stageExam(game, n, st.n, stageTopics, exams);
+      const skipped = exam?.status === 'passed';
+      const nodes = stageTopics.map((t) => {
+        const node = baseNode(t, catalog, completed);
+        if (node.state !== 'open' || nowId !== null || skipped) return node;
+        nowId = node.id;
+        return { ...node, state: 'now' as const };
+      });
+      return [{ n: st.n, name: st.name, nodes, done: nodes.filter((x) => x.state === 'done').length, exam }];
     });
-    return { n, levels: CIRCLES[game][n - 1]?.levels ?? '', stages };
+    return { n, levels: circleLevels(game, n), stages };
   });
 
   const all = circles.flatMap((c) => c.stages.flatMap((s) => s.nodes));

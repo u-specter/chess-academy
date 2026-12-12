@@ -19,7 +19,7 @@ export default defineConfig({
     {
       name: 'webkit-phone',
       // M5: урок — липкий ряд кнопок и отступы под «чёлку» в Safari ведут себя иначе
-      testMatch: /(puzzles|lesson)\.spec\.ts/,
+      testMatch: /(puzzles|lesson|exam)\.spec\.ts/,
       use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
     },
   ],

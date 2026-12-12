@@ -2,19 +2,25 @@
 import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type StoreNames } from 'idb';
 import type { GameId } from '../puzzles/types';
 import { DEFAULT_RATING } from './glicko2';
-import type { Attempt, ProgressFile, Rating, ReviewCard } from './types';
-import { parseProgressFile, parseRating } from './validate';
+import type { Attempt, ExamRecord, ProgressFile, Rating, ReviewCard } from './types';
+import { EXAM_ID_RE, parseExamRecord, parseProgressFile, parseRating } from './validate';
 
 const DB_VERSION = 1;
 const POINTS_KEY = 'points';
 /** Пройденный урок хранится в meta: ключ `lesson:<id>`, значение — когда пройден (ms). Новая версия базы не нужна. */
 const LESSON_PREFIX = 'lesson:';
+/** Экзамен этапа (M6): ключ `exam:<id>`, значение — ExamRecord последней попытки. */
+const EXAM_PREFIX = 'exam:';
+
+type MetaValue = number | ExamRecord;
+const asNumber = (v: MetaValue | undefined): number | undefined => (typeof v === 'number' ? v : undefined);
+const asExam = (v: MetaValue | undefined): ExamRecord | undefined => (typeof v === 'object' ? v : undefined);
 
 interface AcademyDB extends DBSchema {
   attempts: { key: number; value: Attempt; indexes: { game: GameId } };
   cards: { key: string; value: ReviewCard; indexes: { game: GameId } };
   ratings: { key: GameId; value: Rating };
-  meta: { key: string; value: number };
+  meta: { key: string; value: MetaValue };
 }
 
 type Db = IDBPDatabase<AcademyDB>;
@@ -48,6 +54,14 @@ export interface ProgressStore {
   completeLesson(id: string, points: number, at: number): Promise<boolean>;
   /** Пройденные уроки: id → когда пройден (ms). */
   lessons(): Promise<Record<string, number>>;
+  /**
+   * Записать попытку экзамена. Начало экзамена записывается сразу как несданное (уход = провал,
+   * пересдача завтра), конец — итогом. Сданный экзамен не перезаписывается: тогда false и очков нет.
+   * Очки начисляются в той же транзакции, только если запись сдана.
+   */
+  recordExam(id: string, record: ExamRecord, points: number): Promise<boolean>;
+  /** Экзамены: id → последняя попытка. */
+  exams(): Promise<Record<string, ExamRecord>>;
   exportFile(): Promise<ProgressFile>;
   importFile(data: unknown): Promise<void>;
   clear(): Promise<void>;
@@ -92,7 +106,7 @@ function checkPoints(n: number): void {
 
 async function addPointsIn(tx: WriteTx, n: number): Promise<void> {
   const meta = tx.objectStore('meta');
-  const current = (await meta.get(POINTS_KEY)) ?? 0;
+  const current = asNumber(await meta.get(POINTS_KEY)) ?? 0;
   await meta.put(current + n, POINTS_KEY);
 }
 
@@ -105,15 +119,33 @@ async function completeLessonIn(tx: WriteTx, id: string, points: number, at: num
   return true;
 }
 
-async function lessonsFrom(meta: {
+async function recordExamIn(tx: WriteTx, id: string, record: ExamRecord, points: number): Promise<boolean> {
+  const meta = tx.objectStore('meta');
+  const key = EXAM_PREFIX + id;
+  if (asExam(await meta.get(key))?.passed) return false;
+  await meta.put(record, key);
+  if (record.passed && points) await addPointsIn(tx, points);
+  return true;
+}
+
+interface MetaReader {
   getAllKeys(): Promise<string[]>;
-  getAll(): Promise<number[]>;
-}): Promise<Record<string, number>> {
+  getAll(): Promise<MetaValue[]>;
+}
+
+/** Записи meta с префиксом: ключ без префикса → значение нужного вида. */
+async function metaWithPrefix<T>(meta: MetaReader, prefix: string, pick: (v: MetaValue | undefined) => T | undefined): Promise<Record<string, T>> {
   const [keys, values] = await Promise.all([meta.getAllKeys(), meta.getAll()]);
   return Object.fromEntries(
-    keys.flatMap((k, i) => (k.startsWith(LESSON_PREFIX) && values[i] !== undefined ? [[k.slice(LESSON_PREFIX.length), values[i]]] : [])),
+    keys.flatMap((k, i) => {
+      const v = k.startsWith(prefix) ? pick(values[i]) : undefined;
+      return v === undefined ? [] : [[k.slice(prefix.length), v]];
+    }),
   );
 }
+
+const lessonsFrom = (meta: MetaReader): Promise<Record<string, number>> => metaWithPrefix(meta, LESSON_PREFIX, asNumber);
+const examsFrom = (meta: MetaReader): Promise<Record<string, ExamRecord>> => metaWithPrefix(meta, EXAM_PREFIX, asExam);
 
 async function applyChange(tx: WriteTx, change: ProgressChange): Promise<void> {
   await tx.objectStore('attempts').add(attemptValue(change.attempt));
@@ -136,21 +168,23 @@ async function replaceAll(tx: WriteTx, file: ProgressFile): Promise<void> {
   }
   await tx.objectStore('meta').put(file.points, POINTS_KEY);
   for (const [id, at] of Object.entries(file.lessons ?? {})) await tx.objectStore('meta').put(at, LESSON_PREFIX + id);
+  for (const [id, rec] of Object.entries(file.exams ?? {})) await tx.objectStore('meta').put(rec, EXAM_PREFIX + id);
 }
 
 async function exportFrom(db: Db): Promise<ProgressFile> {
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [attempts, cards, ratingKeys, ratingValues, points, lessons] = await Promise.all([
+  const [attempts, cards, ratingKeys, ratingValues, points, lessons, exams] = await Promise.all([
     tx.objectStore('attempts').getAll(),
     tx.objectStore('cards').getAll(),
     tx.objectStore('ratings').getAllKeys(),
     tx.objectStore('ratings').getAll(),
     tx.objectStore('meta').get(POINTS_KEY),
     lessonsFrom(tx.objectStore('meta')),
+    examsFrom(tx.objectStore('meta')),
   ]);
   await tx.done;
   const ratings = Object.fromEntries(ratingKeys.map((k, i) => [k, ratingValues[i]]));
-  return { format: 'chess-academy-progress', version: 1, exportedAt: Date.now(), attempts, cards, ratings, points: points ?? 0, lessons };
+  return { format: 'chess-academy-progress', version: 1, exportedAt: Date.now(), attempts, cards, ratings, points: asNumber(points) ?? 0, lessons, exams };
 }
 
 function createStore(db: Db): ProgressStore {
@@ -172,7 +206,7 @@ function createStore(db: Db): ProgressStore {
     async putRating(game, r) {
       await db.put('ratings', parseRating(r, 'rating'), game);
     },
-    points: async () => (await db.get('meta', POINTS_KEY)) ?? 0,
+    points: async () => asNumber(await db.get('meta', POINTS_KEY)) ?? 0,
     async addPoints(n) {
       checkPoints(n);
       await writeTx(db, (tx) => addPointsIn(tx, n));
@@ -187,6 +221,17 @@ function createStore(db: Db): ProgressStore {
       return done;
     },
     lessons: () => lessonsFrom(db.transaction('meta').objectStore('meta')),
+    async recordExam(id, record, points) {
+      checkPoints(points);
+      if (!EXAM_ID_RE.test(id)) throw new Error(`Неверный id экзамена: «${id}».`);
+      const checked = parseExamRecord(record, 'exam');
+      let written = false;
+      await writeTx(db, async (tx) => {
+        written = await recordExamIn(tx, id, checked, points);
+      });
+      return written;
+    },
+    exams: () => examsFrom(db.transaction('meta').objectStore('meta')),
     exportFile: () => exportFrom(db),
     async importFile(data) {
       const file = parseProgressFile(data);

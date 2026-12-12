@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Lesson, Topic } from '../../../src/content/types';
 import type { CatalogLesson } from '../../../src/lessons/catalog';
-import { buildCourse, circleOf, type CourseNode } from '../../../src/lessons/course';
+import { buildCourse, type CourseNode } from '../../../src/lessons/course';
+import { circleOf } from '../../../src/lessons/structure';
 import TOPICS from '../../../src/content/data/topics.json';
 
 const topics = TOPICS as unknown as Topic[];
@@ -122,5 +123,30 @@ describe('buildCourse', () => {
       expect(nodes(map)).toHaveLength(own.length);
       expect(map.now).not.toBeNull();
     }
+  });
+
+  it('экзамен есть у этапа с практикой; статус по итогу и дню', () => {
+    const practice = { source: 'generated' as const, motifs: ['a'], size: 4 };
+    const list = [topic('chess.R1', 'rules', 'У0', { practice }), topic('chess.T1', 'tactics', 'У1')];
+    const rec = { day: '2026-12-12', at: 0, score: 5, size: 10, passed: false };
+    const today = buildCourse('chess', list, [], {}, { records: { 'chess.c1.s0': rec }, today: '2026-12-12' });
+    const [rules, tactics] = today.circles[0]!.stages;
+    expect(rules!.exam).toEqual({ id: 'chess.c1.s0', status: 'retake', record: rec });
+    expect(tactics!.exam).toBeNull();
+    const tomorrow = buildCourse('chess', list, [], {}, { records: { 'chess.c1.s0': rec }, today: '2026-12-13' });
+    expect(tomorrow.circles[0]!.stages[0]!.exam?.status).toBe('open');
+  });
+
+  it('сданный экзамен — «тест на пропуск»: «сейчас» уходит на следующий этап, уроки не отмечаются', () => {
+    const practice = { source: 'generated' as const, motifs: ['a'], size: 4 };
+    const list = [topic('chess.R1', 'rules', 'У0', { practice }), topic('chess.T1', 'tactics', 'У1')];
+    const lessons = [entry('chess.R1.L1'), entry('chess.T1.L1')];
+    const passed = { day: '2026-12-12', at: 0, score: 9, size: 10, passed: true };
+    const map = buildCourse('chess', list, lessons, {}, { records: { 'chess.c1.s0': passed }, today: '2026-12-12' });
+    expect(nodes(map).map((n) => [n.id, n.state])).toEqual([
+      ['chess.R1', 'open'],
+      ['chess.T1', 'now'],
+    ]);
+    expect(map.done).toBe(0);
   });
 });

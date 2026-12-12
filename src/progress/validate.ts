@@ -1,10 +1,10 @@
 /** Проверка файла прогресса перед импортом: формат, версия и тип каждого поля. */
 import type { GameId } from '../puzzles/types';
 import { RATING_LIMITS } from './glicko2';
-import type { Attempt, ProgressFile, Rating, ReviewCard, StoredFsrsCard } from './types';
+import type { Attempt, ExamRecord, ProgressFile, Rating, ReviewCard, StoredFsrsCard } from './types';
 
 const GAMES: readonly GameId[] = ['chess', 'russian', 'international'];
-const CONTEXTS = ['daily', 'revanche'] as const;
+const CONTEXTS = ['daily', 'revanche', 'exam'] as const;
 const OUTCOMES = ['clean', 'hinted', 'failed'] as const;
 const STATUSES = ['active', 'cleared'] as const;
 const HINT_LEVELS = [0, 1, 2, 3] as const;
@@ -187,6 +187,33 @@ function parseLessons(v: unknown): Record<string, number> {
   );
 }
 
+/** id экзамена: игра, круг, этап — «chess.c1.s0». */
+export const EXAM_ID_RE = /^(chess|russian|international)\.c[1-9]\d*\.s\d$/;
+
+export function parseExamRecord(v: unknown, path: string): ExamRecord {
+  const o = obj(v, path);
+  const size = num(o.size, `${path}.size`);
+  if (!Number.isInteger(size) || size < 1) fail(`${path}.size`, 'целое число больше 0');
+  const score = num(o.score, `${path}.score`);
+  if (!Number.isInteger(score) || score < 0 || score > size) fail(`${path}.score`, `целое число от 0 до ${size}`);
+  const passed = bool(o.passed, `${path}.passed`);
+  // Порог может меняться, но «сдан» без единой решённой задачи — испорченная запись.
+  if (passed && score === 0) fail(`${path}.passed`, 'false при нулевом результате');
+  return { day: day(o.day, `${path}.day`), at: time(o.at, `${path}.at`), score, size, passed };
+}
+
+/** Экзамены (с вехи M6). В старых файлах поля нет — это пустой список. */
+function parseExams(v: unknown): Record<string, ExamRecord> {
+  if (v === undefined) return {};
+  const o = obj(v, 'exams');
+  return Object.fromEntries(
+    Object.entries(o).map(([id, rec]) => {
+      if (!EXAM_ID_RE.test(id)) fail(`exams.${id}`, 'id экзамена вида «chess.c1.s0»');
+      return [id, parseExamRecord(rec, `exams.${id}`)];
+    }),
+  );
+}
+
 /** Разбирает неизвестные данные; при любой ошибке бросает Error с русским текстом. */
 export function parseProgressFile(data: unknown): ProgressFile {
   const o = obj(data, 'файл');
@@ -206,5 +233,6 @@ export function parseProgressFile(data: unknown): ProgressFile {
     ratings: parseRatings(o.ratings),
     points: nonNeg(o.points, 'points'),
     lessons: parseLessons(o.lessons),
+    exams: parseExams(o.exams),
   };
 }

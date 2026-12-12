@@ -13,8 +13,8 @@ export type DayKey = string;
  */
 export type Outcome = 'clean' | 'hinted' | 'failed';
 
-/** Где решалась задача. */
-export type AttemptContext = 'daily' | 'revanche';
+/** Где решалась задача. `exam` — экзамен этапа (веха M6): без подсказок, ошибка уходит в реванш. */
+export type AttemptContext = 'daily' | 'revanche' | 'exam';
 
 export type HintLevel = 0 | 1 | 2 | 3;
 
@@ -71,6 +71,19 @@ export interface Rating {
   readonly vol: number;
 }
 
+/**
+ * Последняя попытка экзамена этапа (веха M6). Сданный экзамен больше не перезаписывается.
+ * `passed` считается в момент записи: смена порога не меняет старые итоги.
+ */
+export interface ExamRecord {
+  readonly day: DayKey;
+  /** ms с эпохи (сдвинутые служебными часами). */
+  readonly at: number;
+  readonly score: number;
+  readonly size: number;
+  readonly passed: boolean;
+}
+
 /** Файл экспорта прогресса. */
 export interface ProgressFile {
   readonly format: 'chess-academy-progress';
@@ -82,4 +95,6 @@ export interface ProgressFile {
   readonly points: number;
   /** Пройденные уроки: id урока → когда пройден (ms). В файлах до вехи M5 поля нет. */
   readonly lessons?: Readonly<Record<string, number>>;
+  /** Экзамены: id экзамена («chess.c1.s0») → последняя попытка. В файлах до вехи M6 поля нет. */
+  readonly exams?: Readonly<Record<string, ExamRecord>>;
 }

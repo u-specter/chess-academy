@@ -35,6 +35,6 @@ describe('streakDays', () => {
 
 describe('POINTS', () => {
   it('значения по контракту', () => {
-    expect(POINTS).toEqual({ clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20 });
+    expect(POINTS).toEqual({ clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20, exam: 50 });
   });
 });

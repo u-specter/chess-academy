@@ -69,10 +69,11 @@
 - `streakDays(days: readonly DayKey[], today: DayKey): number` — дни подряд с хотя бы одной попыткой, заканчивая сегодня или вчера.
 
 `src/progress/points.ts`
-- `POINTS = { clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20 } as const`. `lesson` — за первое прохождение урока (M5), начисляется вместе с отметкой урока в `completeLesson` одной транзакцией.
+- `POINTS = { clean: 10, revancheCleared: 10, revancheOnTime: 2, lesson: 20, exam: 50 } as const`. `lesson` — за первое прохождение урока (M5), начисляется вместе с отметкой урока в `completeLesson` одной транзакцией. `exam` — за первый сданный экзамен этапа (M6), начисляется в `recordExam` одной транзакцией; отдельные задачи экзамена очков не дают.
 
 `src/progress/store.ts` (IndexedDB через `idb`, база `academy`, версия 1)
 - `openProgressStore(dbName = 'academy'): Promise<ProgressStore>`.
+- Экзамены (M6): `AttemptContext` дополнен `'exam'` (как `daily`: первая попытка меняет рейтинг, провал открывает реванш, очков нет); `recordExam(id, record, points)` и `exams()` — записи `ExamRecord` в meta с ключом `exam:<id>`, в файле экспорта — необязательное поле `exams`.
 - `ProgressStore`: `commit(change: { attempt: Attempt; card?: ReviewCard; rating?: { game: GameId; value: Rating }; points?: number }): Promise<void>` — всё в **одной** транзакции; `addAttempt(a)`, `attempts(game?)`, `cards(game?)`, `putCard(c)`, `rating(game)` (нет записи → `DEFAULT_RATING`), `putRating(game, r)`, `points()`, `addPoints(n)`, `exportFile(): Promise<ProgressFile>`, `importFile(data: unknown): Promise<void>` (проверяет формат и типы полей, при ошибке бросает `Error` с русским текстом и ничего не меняет; при успехе **заменяет** весь прогресс), `clear()`, `close()`.
 
 `src/progress/service.ts` — то, что зовёт экран
