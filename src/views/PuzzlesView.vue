@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import PageShell from '../components/PageShell.vue';
+import GameTabs from '../components/GameTabs.vue';
 import EmptyState from '../components/EmptyState.vue';
 import ChessBoard from '../chess/ChessBoard.vue';
 import DraughtsBoard from '../draughts/ui/DraughtsBoard.vue';
@@ -13,10 +14,10 @@ import PuzzlePanel from './puzzles/PuzzlePanel.vue';
 import { usePuzzleSession } from './puzzles/usePuzzleSession';
 
 /** Экран «Задачи»: серия из реванша и новых задач по выбранной игре. Разметка — design/screens/Puzzle.dc.html. */
-const GAMES: readonly { id: GameId; label: string; board: string }[] = [
-  { id: 'chess', label: 'Шахматы', board: 'Шахматная доска с позицией задачи' },
-  { id: 'russian', label: 'Русские шашки', board: 'Доска 8 на 8 с позицией задачи' },
-  { id: 'international', label: 'Международные', board: 'Доска 10 на 10 с позицией задачи' },
+const GAMES: readonly { id: GameId; board: string }[] = [
+  { id: 'chess', board: 'Шахматная доска с позицией задачи' },
+  { id: 'russian', board: 'Доска 8 на 8 с позицией задачи' },
+  { id: 'international', board: 'Доска 10 на 10 с позицией задачи' },
 ];
 
 const s = usePuzzleSession();
@@ -102,18 +103,7 @@ const summary = computed(() => {
 <template>
   <PageShell title="Задачи дня">
     <template #actions>
-      <div class="tabs" role="group" aria-label="Игра">
-        <button
-          v-for="g in GAMES"
-          :key="g.id"
-          type="button"
-          class="tab-btn"
-          :aria-pressed="g.id === game"
-          @click="selectGame(g.id)"
-        >
-          {{ g.label }}
-        </button>
-      </div>
+      <GameTabs :value="game" @select="selectGame" />
     </template>
 
     <div v-if="motifs.length" class="topic" data-testid="topic-filter">
@@ -189,31 +179,7 @@ const summary = computed(() => {
 </template>
 
 <style scoped>
-/* Вкладки игр и раскладка — из design/screens/Puzzle.dc.html */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tab-btn {
-  min-height: 48px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: var(--r-button);
-  background: var(--c-card);
-  color: var(--c-ink);
-  font-weight: 900;
-  box-shadow: 0 var(--edge-tab) 0 var(--c-card-line);
-  cursor: pointer;
-}
-
-.tab-btn[aria-pressed='true'] {
-  background: var(--c-purple);
-  color: var(--c-purple-ink);
-  box-shadow: 0 var(--edge-tab) 0 var(--c-purple-edge);
-}
-
+/* Раскладка — из design/screens/Puzzle.dc.html */
 .layout {
   display: flex;
   flex-wrap: wrap;

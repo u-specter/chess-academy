@@ -161,3 +161,33 @@ test('подборка по теме сбрасывается вкладкой �
   await expect(page.getByTestId('topic-filter')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Русские шашки' })).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('карта курса: «сейчас» сдвигается после урока, «‹ Курс» возвращает на вкладку игры', async ({ page }) => {
+  await page.goto('./#/course');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Карта курса');
+  const r05 = page.locator('[data-topic="chess.R05"]');
+  await expect(r05).toHaveAttribute('aria-current', 'step');
+  // Тема без урока — не ссылка, подписана «готовится»; этап без тем свёрнут.
+  await expect(page.locator('[data-topic="chess.R01"]')).toContainText('готовится');
+  await expect(page.locator('a[data-topic="chess.R01"]')).toHaveCount(0);
+  await expect(page.locator('[data-stage="2"]')).toContainText('темы готовятся');
+  await expect(page.locator('[data-stage="2"] .nodes')).toHaveCount(0);
+
+  await r05.click();
+  await playLesson(page, 'chess.R05.L1');
+  await expect(page.getByTestId('lesson-done')).toBeVisible();
+  await page.getByRole('link', { name: 'Курс' }).click();
+  await expect(page).toHaveURL(/#\/course\?game=chess$/);
+  await expect(page.locator('[data-topic="chess.R05"]')).toHaveClass(/node--done/);
+  await expect(page.locator('[data-topic="chess.T02"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.getByText('Пройдено 1 из 14 тем.')).toBeVisible();
+
+  // Вкладка игры живёт в адресе: из урока русских шашек «‹ Курс» ведёт на русские шашки.
+  await page.getByRole('button', { name: 'Русские шашки' }).click();
+  await expect(page).toHaveURL(/game=russian/);
+  await page.locator('[data-topic="russian.RO3"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ход простой');
+  await page.getByRole('link', { name: 'Курс' }).click();
+  await expect(page.getByRole('button', { name: 'Русские шашки' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Круг 1 · уровни L0–L1')).toBeVisible();
+});

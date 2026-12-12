@@ -27,8 +27,8 @@ test.describe('шапка и вкладки', () => {
     const tabbar = page.getByRole('navigation', { name: 'Разделы' });
     for (const label of SECTIONS.slice(1)) {
       await tabbar.getByRole('link', { name: label }).click();
-      // Заголовок экрана начинается с названия вкладки («Задачи» → «Задачи дня», как в макете)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(`^${label}`));
+      // Заголовок экрана содержит название вкладки («Задачи дня», «Карта курса» — как в макетах)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(label, 'i'));
       await expect(tabbar.getByRole('link', { name: label })).toHaveClass(/tab--active/);
       await noHorizontalScroll(page);
     }
@@ -58,7 +58,7 @@ test('открывается без сети после первого визи�
   await page.reload();
   await expect(page.locator('.logo')).toHaveText('Академия');
   await page.goto('./#/course');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Курс');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Карта курса');
   await context.setOffline(false);
 });
 

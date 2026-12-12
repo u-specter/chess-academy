@@ -95,7 +95,7 @@ watch(index, async () => {
     <div class="head">
       <!-- Возврат и шаги в одну строку: на телефоне доска и текст шага поднимаются выше (П-4) -->
       <div class="top">
-        <RouterLink to="/course" class="back">
+        <RouterLink :to="{ path: '/course', query: lesson ? { game: lesson.game } : {} }" class="back">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6" /></svg>
           Курс
         </RouterLink>

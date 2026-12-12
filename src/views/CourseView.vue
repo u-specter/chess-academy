@@ -1,25 +1,34 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import PageShell from '../components/PageShell.vue';
 import EmptyState from '../components/EmptyState.vue';
-import { GAME_TITLE, loadCatalog, type CatalogLesson } from '../lessons/catalog';
+import GameTabs from '../components/GameTabs.vue';
+import type { Topic } from '../content/types';
+import { loadCatalog, loadTopics, type CatalogLesson } from '../lessons/catalog';
+import { buildCourse, type CourseNode } from '../lessons/course';
 import { progressStore } from '../lib/progress';
+import { plural } from '../lib/plural';
 import type { GameId } from '../puzzles/types';
 
 /**
- * Курс. Карта этапов и тем — веха M6. До неё здесь список готовых уроков:
- * черновики, которые прошли проверку движком и ждут проверки владельца.
+ * Карта курса — design/screens/Course.dc.html. Этапы по кругам (CURRICULUM §2, вариант Б),
+ * этап без тем свёрнут до цветной шапки (07 П-7), ряд кружков по центру.
+ * Игра живёт в адресе (?game=), чтобы «‹ Курс» из урока возвращал на ту же вкладку.
  */
+const route = useRoute();
+const router = useRouter();
+
+const topics = shallowRef<readonly Topic[]>([]);
 const catalog = shallowRef<readonly CatalogLesson[]>([]);
-const done = ref<Record<string, number>>({});
+const completed = ref<Readonly<Record<string, number>>>({});
 const status = ref<'loading' | 'ready' | 'error'>('loading');
 const error = ref('');
 
 onMounted(async () => {
   try {
-    catalog.value = await loadCatalog();
-    done.value = await (await progressStore()).lessons().catch(() => ({}));
+    [topics.value, catalog.value] = await Promise.all([loadTopics(), loadCatalog()]);
+    completed.value = await (await progressStore()).lessons().catch(() => ({}));
     status.value = 'ready';
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e);
@@ -27,131 +36,362 @@ onMounted(async () => {
   }
 });
 
-const GAMES: readonly GameId[] = ['chess', 'russian', 'international'];
+const GAME_IDS: readonly GameId[] = ['chess', 'russian', 'international'];
+const game = computed<GameId>(() => GAME_IDS.find((g) => g === route.query.game) ?? 'chess');
 
-const groups = computed(() =>
-  GAMES.map((game) => ({ game, title: GAME_TITLE[game], items: catalog.value.filter((c) => c.lesson.game === game) })).filter(
-    (g) => g.items.length > 0,
-  ),
-);
+function selectGame(id: GameId): void {
+  if (id !== game.value) void router.replace({ path: '/course', query: { game: id } });
+}
 
-function badge(c: CatalogLesson): { text: string; kind: 'done' | 'draft' | 'failed' } {
-  if (!c.verified) return { text: 'Не прошёл проверку', kind: 'failed' };
-  if (c.lesson.id in done.value) return { text: 'Пройден', kind: 'done' };
-  return { text: c.lesson.status === 'draft' ? 'Черновик' : 'Новый', kind: 'draft' };
+const map = computed(() => buildCourse(game.value, topics.value, catalog.value, completed.value));
+
+const TOPIC_FORMS = ['темы', 'тем', 'тем'] as const;
+const lead = computed(() => {
+  if (status.value !== 'ready') return '';
+  const { done, total, now } = map.value;
+  const head = `Пройдено ${done} из ${total} ${plural(total, TOPIC_FORMS)}.`;
+  if (total === 0) return 'Темы этой игры готовятся.';
+  if (now) return `${head} Сейчас: «${now.title}».`;
+  return done === total ? `${head} Все темы пройдены.` : `${head} Уроки следующих тем готовятся.`;
+});
+
+const isChess = computed(() => game.value === 'chess');
+
+/** Фигура в кружке (U+FE0E — текстовый вид символа, без эмодзи на iOS). */
+const GLYPH: Readonly<Record<'now' | 'open' | 'soon' | 'exam', string>> = {
+  now: '♞︎',
+  open: '♟︎',
+  soon: '♟︎',
+  exam: '♚︎',
+};
+
+const STATE_TEXT: Readonly<Record<CourseNode['state'], string>> = {
+  done: 'пройдено',
+  now: 'сейчас',
+  open: 'открыто',
+  soon: 'урок готовится',
+};
+
+function stageCount(done: number, total: number): string {
+  return total === 0 ? 'темы готовятся' : `${done} из ${total} ${plural(total, TOPIC_FORMS)}`;
 }
 </script>
 
 <template>
-  <PageShell title="Курс">
-    <p class="intro">
-      Карта курса — этапы, темы и экзамены — появится в следующей вехе. Пока здесь уроки, которые прошли проверку движком и
-      ждут вашей проверки.
-    </p>
+  <PageShell title="Карта курса" :lead="lead">
+    <template #actions>
+      <GameTabs :value="game" @select="selectGame" />
+    </template>
 
-    <p v-if="status === 'loading'" class="muted" role="status">Загружаем уроки…</p>
-    <EmptyState v-else-if="status === 'error'" title="Уроки не открылись" :text="error" />
+    <p v-if="status === 'loading'" class="muted" role="status">Загружаем курс…</p>
+    <EmptyState v-else-if="status === 'error'" title="Курс не открылся" :text="error" />
 
-    <section v-for="g in groups" v-else :key="g.game" class="group" :aria-labelledby="`group-${g.game}`">
-      <h2 :id="`group-${g.game}`" class="group__title">{{ g.title }}</h2>
-      <ul class="list">
-        <li v-for="c in g.items" :key="c.lesson.id">
-          <RouterLink v-if="c.verified" :to="`/lesson/${c.lesson.id}`" class="lesson-card" :data-lesson="c.lesson.id">
-            <span class="lesson-card__topic">{{ c.topic?.title ?? c.lesson.topic }}</span>
-            <span class="lesson-card__title">{{ c.lesson.title }}</span>
-            <span class="lesson-card__meta">
-              <span class="tag" :class="`tag--${badge(c).kind}`">{{ badge(c).text }}</span>
-              <span>{{ c.lesson.steps.length }} шагов</span>
-            </span>
-          </RouterLink>
-          <div v-else class="lesson-card lesson-card--locked" :data-lesson="c.lesson.id">
-            <span class="lesson-card__topic">{{ c.topic?.title ?? c.lesson.topic }}</span>
-            <span class="lesson-card__title">{{ c.lesson.title }}</span>
-            <span class="lesson-card__meta">
-              <span class="tag tag--failed">{{ badge(c).text }}</span>
-              <RouterLink to="/report">Почему — в отчёте проверки</RouterLink>
-            </span>
+    <template v-else>
+      <div v-for="c in map.circles" :key="c.n" class="circle">
+        <p class="circle__label">Круг {{ c.n }}<template v-if="c.levels"> · уровни {{ c.levels }}</template></p>
+
+        <section
+          v-for="s in c.stages"
+          :key="s.n"
+          class="stage"
+          :class="[`stage--${s.n}`, { 'stage--empty': s.nodes.length === 0 }]"
+          :data-stage="s.n"
+          :aria-labelledby="`stage-${c.n}-${s.n}`"
+        >
+          <div class="stage__head">
+            <div>
+              <div class="stage__n">Этап {{ s.n }}</div>
+              <h2 :id="`stage-${c.n}-${s.n}`" class="stage__name">{{ s.name }}</h2>
+            </div>
+            <div class="stage__count">{{ stageCount(s.done, s.nodes.length) }}</div>
           </div>
-        </li>
-      </ul>
-    </section>
+
+          <ul v-if="s.nodes.length" class="nodes">
+            <li v-for="n in s.nodes" :key="n.id">
+              <RouterLink
+                v-if="n.lessonId"
+                :to="`/lesson/${n.lessonId}`"
+                class="node"
+                :class="`node--${n.state}`"
+                :data-topic="n.id"
+                :data-lesson="n.lessonId"
+                :aria-current="n.state === 'now' ? 'step' : undefined"
+              >
+                <span class="node__disc" aria-hidden="true">
+                  <svg v-if="n.state === 'done'" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 21 8 8 15-17" /></svg>
+                  <span v-else-if="isChess" class="node__glyph">{{ GLYPH[n.state] }}</span>
+                  <span v-else class="node__dot" />
+                </span>
+                <span class="node__label">{{ n.title }}</span>
+                <span class="sr-only">— {{ STATE_TEXT[n.state] }}</span>
+              </RouterLink>
+              <div v-else class="node node--soon" :data-topic="n.id">
+                <span class="node__disc" aria-hidden="true">
+                  <span v-if="isChess" class="node__glyph">{{ GLYPH.soon }}</span>
+                  <span v-else class="node__dot" />
+                </span>
+                <span class="node__label">{{ n.title }}</span>
+                <span class="node__note">готовится</span>
+              </div>
+            </li>
+            <li>
+              <div class="node node--exam" data-exam>
+                <span class="node__disc" aria-hidden="true">
+                  <span v-if="isChess" class="node__glyph">{{ GLYPH.exam }}</span>
+                  <span v-else class="node__dot" />
+                </span>
+                <span class="node__label">Экзамен</span>
+                <span class="node__note">скоро</span>
+                <span class="sr-only">: 10 задач без подсказок, появится в следующем обновлении</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div v-if="map.failed.length" class="failed">
+        <h2 class="failed__title">Не прошли проверку движком</h2>
+        <ul class="failed__list">
+          <li v-for="f in map.failed" :key="f.lesson.id" :data-lesson="f.lesson.id">
+            <span class="failed__name">{{ f.lesson.title }}</span>
+            <span class="tag">Не прошёл проверку</span>
+          </li>
+        </ul>
+        <RouterLink to="/report">Почему — в отчёте проверки</RouterLink>
+      </div>
+    </template>
   </PageShell>
 </template>
 
 <style scoped>
-.intro {
-  margin: 0;
-  max-width: 720px;
-  font-size: 18px;
-  color: var(--c-ink-2);
-}
-
 .muted {
   margin: 0;
   color: var(--c-ink-2);
 }
 
-.group {
+.circle {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 24px;
 }
 
-.group__title {
+.circle__label {
   margin: 0;
-  font-size: 26px;
-}
-
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.lesson-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 100%;
-  box-sizing: border-box;
-  padding: 18px 20px;
-  background: var(--c-card);
-  border: var(--line) solid var(--c-card-line);
-  border-radius: var(--r-card);
-  box-shadow: 0 var(--edge-tile) 0 var(--c-card-line);
-  color: var(--c-ink);
-  text-decoration: none;
-}
-
-.lesson-card--locked {
-  background: var(--c-locked);
-  border-color: var(--c-locked-edge);
-  box-shadow: none;
-  color: var(--c-locked-ink);
-}
-
-.lesson-card__topic {
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--c-ink-2);
 }
 
-.lesson-card__title {
-  font-size: 21px;
-  font-weight: 900;
-  line-height: 1.2;
+/* Карточка этапа — Course.dc.html: белая, рамка 3px, скругление 24, цветная шапка */
+.stage {
+  background: var(--c-card);
+  border: var(--line) solid var(--c-card-line);
+  border-radius: var(--r-card);
+  overflow: hidden;
 }
 
-.lesson-card__meta {
+.stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 24px;
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+}
+
+/* Этап 0 — светло-фиолетовый (в макете этапов четыре); 1–4 — цвета макета */
+.stage--0 {
+  --stage-bg: var(--c-purple-soft);
+  --stage-ink: var(--c-purple-edge);
+}
+.stage--1 {
+  --stage-bg: var(--c-purple);
+  --stage-ink: var(--c-purple-ink);
+}
+.stage--2 {
+  --stage-bg: var(--c-blue);
+  --stage-ink: var(--c-blue-ink);
+}
+.stage--3 {
+  --stage-bg: var(--c-yellow);
+  --stage-ink: var(--c-yellow-ink);
+}
+.stage--4 {
+  --stage-bg: var(--c-green);
+  --stage-ink: var(--c-green-ink);
+}
+
+.stage__n {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stage__name {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.stage__count {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* Свёрнутый этап (П-7): только шапка, пониже */
+.stage--empty .stage__head {
+  padding-block: 12px;
+}
+.stage--empty .stage__name {
+  font-size: 22px;
+}
+
+/* Ряд кружков по центру (П-7) */
+.nodes {
+  margin: 0;
+  padding: 24px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px 12px;
+}
+
+.node {
+  --disc: 72px;
+  --disc-bg: var(--c-locked);
+  --disc-edge: var(--c-locked-edge);
+  --disc-ink: var(--c-locked-ink);
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--c-ink-2);
+  border-radius: var(--r-menu);
+}
+
+.node__disc {
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--disc-bg);
+  box-shadow: 0 var(--edge-tile) 0 var(--disc-edge);
+  color: var(--disc-ink);
+}
+
+.node__glyph {
+  font-size: calc(var(--disc) / 2);
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+}
+
+.node__dot {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.45);
+}
+
+.node__label {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  /* Длинные слова на узком кружке телефона: перенос по слогам, в крайнем случае — где угодно */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.node__note {
+  margin-top: -10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--c-locked-ink);
+}
+
+.node--done {
+  --disc-bg: var(--c-green);
+  --disc-edge: var(--c-green-edge);
+  --disc-ink: var(--c-green-ink);
+  color: var(--c-ink);
+}
+
+.node--now {
+  --disc: 88px;
+  --disc-bg: var(--c-yellow);
+  --disc-edge: var(--c-yellow-edge);
+  --disc-ink: var(--c-yellow-ink);
+  color: var(--c-ink);
+}
+
+/* Открытая тема — не из макета: белый кружок с фиолетовой фигурой из тех же токенов */
+.node--open {
+  --disc-bg: var(--c-card);
+  --disc-edge: var(--c-card-line);
+  --disc-ink: var(--c-purple);
+  color: var(--c-ink);
+}
+.node--open .node__disc {
+  border: var(--line) solid var(--c-card-line);
+  box-sizing: border-box;
+}
+
+.node--exam {
+  --disc-bg: var(--c-dark);
+  --disc-edge: var(--c-dark-edge);
+  --disc-ink: var(--c-dark-ink);
+}
+
+a.node:active .node__disc {
+  transform: translateY(var(--edge-tile));
+  box-shadow: none;
+}
+
+/* Уроки, не прошедшие проверку: служебный блок с пунктирной рамкой (DESIGN.md) */
+.failed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+  border: var(--line) dashed var(--c-dash);
+  border-radius: var(--r-card);
+  background: var(--c-card);
+}
+
+.failed__title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.failed__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.failed__list li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin-top: 4px;
-  font-size: 15px;
-  color: var(--c-ink-2);
+}
+
+.failed__name {
+  font-weight: 900;
 }
 
 .tag {
@@ -162,20 +402,41 @@ function badge(c: CatalogLesson): { text: string; kind: 'done' | 'draft' | 'fail
   border-radius: var(--r-tag);
   font-size: var(--fs-small);
   font-weight: 900;
-}
-
-.tag--draft {
-  background: var(--c-yellow-soft);
-  color: var(--c-yellow-soft-ink);
-}
-
-.tag--done {
-  background: var(--c-green-soft);
-  color: var(--c-green-ink);
-}
-
-.tag--failed {
   background: var(--c-coral-soft);
   color: var(--c-coral-ink);
+}
+
+/* Телефон: три кружка в ряд */
+@media (max-width: 600px) {
+  .stage__head {
+    padding: 14px 18px;
+  }
+
+  .stage__name {
+    font-size: 24px;
+  }
+
+  .stage__count {
+    font-size: 16px;
+  }
+
+  .nodes {
+    padding: 22px 12px;
+    gap: 20px 8px;
+  }
+
+  .node {
+    --disc: 64px;
+    width: 96px;
+    gap: 12px;
+  }
+
+  .node--now {
+    --disc: 76px;
+  }
+
+  .node__label {
+    font-size: 14px;
+  }
 }
 </style>

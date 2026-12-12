@@ -102,6 +102,19 @@ async function build(): Promise<readonly CatalogLesson[]> {
     .sort((a, b) => a.lesson.id.localeCompare(b.lesson.id, 'en'));
 }
 
+let topicsCache: Promise<readonly Topic[]> | null = null;
+
+/** Темы курса из topics.json (загружаются один раз). */
+export function loadTopics(): Promise<readonly Topic[]> {
+  topicsCache ??= loadOne(TOPICS)
+    .then((raw) => asArray<Topic>(raw))
+    .catch((e: unknown) => {
+      topicsCache = null;
+      throw e;
+    });
+  return topicsCache;
+}
+
 /** Урок, который можно открыть, или причина, почему нельзя. */
 export async function findLesson(id: string): Promise<CatalogLesson | { readonly missing: string }> {
   const entry = (await loadCatalog()).find((c) => c.lesson.id === id);

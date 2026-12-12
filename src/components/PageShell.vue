@@ -1,19 +1,24 @@
 <script setup lang="ts">
-/** Контейнер страницы: max-width 1120px и отступы как в <main> макетов. */
-defineProps<{ title: string }>();
+/** Контейнер страницы: max-width 1120px и отступы как в <main> макетов. `lead` — строка под заголовком (Course.dc.html). */
+defineProps<{ title: string; lead?: string }>();
 </script>
 
 <template>
   <main class="page">
     <div v-if="$slots.actions" class="page__head">
-      <h1 class="page__title">{{ title }}</h1>
+      <div>
+        <h1 class="page__title">{{ title }}</h1>
+        <p v-if="lead" class="page__lead">{{ lead }}</p>
+      </div>
       <slot name="actions" />
     </div>
-    <h1 v-else class="page__title">{{ title }}</h1>
+    <div v-else>
+      <h1 class="page__title">{{ title }}</h1>
+      <p v-if="lead" class="page__lead">{{ lead }}</p>
+    </div>
     <slot />
   </main>
 </template>
-
 <style scoped>
 .page {
   max-width: var(--page-max);
@@ -38,5 +43,11 @@ defineProps<{ title: string }>();
   margin: 0;
   font-size: clamp(34px, 5vw, 46px);
   line-height: 1.1;
+}
+
+.page__lead {
+  margin: 4px 0 0;
+  color: var(--c-ink-2);
+  font-size: 18px;
 }
 </style>
