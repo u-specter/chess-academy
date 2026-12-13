@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import ProgressFile from '../../components/ProgressFile.vue';
 import { progressStore, refreshStats } from '../../lib/progress';
 import { dayKey, getClockOffset, now, setClockOffset } from '../../progress/clock';
 import { isDue } from '../../progress/revanche';
@@ -18,10 +19,10 @@ const attempts = ref(0);
 const active = ref(0);
 const due = ref(0);
 const ratings = ref<Record<string, number>>({});
-const message = ref('');
 const error = ref('');
 
 async function refresh(): Promise<void> {
+  error.value = '';
   try {
     const store = await progressStore();
     const [list, cards] = await Promise.all([store.attempts(), store.cards()]);
@@ -39,51 +40,10 @@ async function refresh(): Promise<void> {
   }
 }
 
-function clearNotes(): void {
-  message.value = '';
-  error.value = '';
-}
-
 async function shift(days: number): Promise<void> {
-  clearNotes();
+  error.value = '';
   setClockOffset(days === 0 ? 0 : getClockOffset() + days);
   await refresh();
-}
-
-async function exportFile(): Promise<void> {
-  clearNotes();
-  try {
-    const store = await progressStore();
-    const data = await store.exportFile();
-    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `academy-progress-${dayKey(now())}.json`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-    message.value = 'Файл прогресса сохранён.';
-  } catch (e) {
-    error.value = `Не удалось сохранить: ${e instanceof Error ? e.message : String(e)}`;
-  }
-}
-
-async function importFile(event: Event): Promise<void> {
-  const input = event.target as HTMLInputElement;
-  const file = input.files?.[0];
-  input.value = '';
-  if (!file) return;
-  clearNotes();
-  if (!window.confirm('Текущий прогресс будет заменён прогрессом из файла. Продолжить?')) return;
-  try {
-    const data: unknown = JSON.parse(await file.text());
-    const store = await progressStore();
-    await store.importFile(data);
-    message.value = 'Прогресс загружен из файла.';
-    error.value = '';
-    await refresh();
-  } catch (e) {
-    error.value = e instanceof SyntaxError ? 'Это не файл прогресса: не JSON.' : e instanceof Error ? e.message : String(e);
-  }
 }
 
 onMounted(refresh);
@@ -116,14 +76,7 @@ onMounted(refresh);
 
     <h3 class="sub">Файл прогресса</h3>
     <p class="muted">На iPhone данные в браузере можно потерять. Сохраняйте файл время от времени.</p>
-    <div class="actions">
-      <button type="button" class="btn btn--green" @click="exportFile">Сохранить в файл</button>
-      <label class="btn btn--white file">
-        Загрузить из файла
-        <input type="file" accept="application/json,.json" @change="importFile" />
-      </label>
-    </div>
-    <p v-if="message" class="ok" role="status">{{ message }}</p>
+    <ProgressFile @imported="refresh" />
     <p v-if="error" class="error" role="alert">{{ error }}</p>
   </section>
 </template>
@@ -183,29 +136,6 @@ onMounted(refresh);
 
 .actions .btn {
   padding: 0 18px;
-}
-
-.file input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.file {
-  position: relative;
-  cursor: pointer;
-}
-
-/* Поле выбора файла спрятано — видимый фокус рисуем на подписи, как :focus-visible в base.css */
-.file:focus-within {
-  outline: 3px solid var(--c-purple);
-  outline-offset: 2px;
-}
-
-.ok {
-  margin: 0;
-  color: var(--c-green-deep);
 }
 
 .error {

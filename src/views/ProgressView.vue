@@ -5,6 +5,7 @@
  */
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { RouterLink } from 'vue-router';
+import AppIcon from '../components/AppIcon.vue';
 import PageShell from '../components/PageShell.vue';
 import type { Topic } from '../content/types';
 import { GAME_TITLE, loadCatalog, loadTopics, type CatalogLesson } from '../lessons/catalog';
@@ -153,6 +154,13 @@ const tiles = computed(() => [
 
 <template>
   <PageShell title="Прогресс">
+    <!-- Вход в настройки — здесь, а не в шапке (07 Q3: в шапке и нижней панели места нет) -->
+    <template #actions>
+      <RouterLink to="/settings" class="btn btn--white settings-link" data-testid="open-settings">
+        <AppIcon name="settings" :size="20" />
+        Настройки
+      </RouterLink>
+    </template>
     <p v-if="status === 'loading'" class="muted" role="status">Считаем…</p>
     <p v-else-if="status === 'error'" class="error" role="alert">Не удалось посчитать прогресс: {{ error }}</p>
     <template v-else>
@@ -172,17 +180,18 @@ const tiles = computed(() => [
       <ProgressAwards :awards="awardList" />
     </template>
 
-    <!-- Экрана настроек пока нет (07 Q3): выбор игр и цели меняется повтором знакомства -->
-    <p class="settings">
-      Игры, уровень и цель недели — <RouterLink to="/welcome" data-testid="welcome-again">пройти знакомство заново</RouterLink>.
-    </p>
   </PageShell>
 </template>
 
 <style scoped>
+.settings-link {
+  gap: 8px;
+  padding: 0 20px 0 16px;
+  margin-bottom: var(--edge-button);
+}
+
 .muted,
-.error,
-.settings {
+.error {
   margin: 0;
   font-size: 16px;
   color: var(--c-ink-2);

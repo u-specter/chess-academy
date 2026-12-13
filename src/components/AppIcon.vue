@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Простые линейные иконки (DESIGN.md: «иконки — простые линейные SVG»). */
 defineProps<{
-  name: 'streak' | 'points' | 'today' | 'course' | 'puzzles' | 'library' | 'progress';
+  name: 'streak' | 'points' | 'today' | 'course' | 'puzzles' | 'library' | 'progress' | 'settings' | 'back';
   size?: number;
 }>();
 </script>
@@ -43,6 +43,12 @@ defineProps<{
       <path d="M5 4h5v16H5ZM10 4h4v16h-4Z" />
       <path d="m14.5 5 4-1 2.5 15.5-4 1Z" />
     </template>
+    <template v-else-if="name === 'settings'">
+      <path d="M4 7h9M18 7h2M4 17h3M12 17h8" />
+      <circle cx="15.5" cy="7" r="2.5" />
+      <circle cx="9.5" cy="17" r="2.5" />
+    </template>
+    <path v-else-if="name === 'back'" d="M15 5 8 12l7 7" />
     <template v-else>
       <path d="M5 20V12M12 20V5M19 20v-9" />
     </template>

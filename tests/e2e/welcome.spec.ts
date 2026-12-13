@@ -68,7 +68,7 @@ test('«Пропустить» ведёт на «Сегодня» со всем�
   await expect(h1(page)).toHaveText('Шахматы: правила');
 });
 
-test('знакомство заново из «Прогресса» помнит прежний выбор', async ({ page }) => {
+test('знакомство заново из настроек помнит прежний выбор', async ({ page }) => {
   await page.goto('./');
   await page.locator('[data-game="international"]').click();
   await page.getByTestId('welcome-next').click();
@@ -80,6 +80,7 @@ test('знакомство заново из «Прогресса» помнит
   await expect(page.getByRole('group', { name: 'Игра' })).toHaveCount(0);
 
   await tabbar(page).getByRole('link', { name: 'Прогресс' }).click();
+  await page.getByTestId('open-settings').click();
   await page.getByTestId('welcome-again').click();
   await expect(page.locator('[data-game="international"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-game="chess"]')).toHaveAttribute('aria-pressed', 'false');

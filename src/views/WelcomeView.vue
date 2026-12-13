@@ -3,13 +3,13 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { GAME_TITLE } from '../lessons/catalog';
 import { markOnboarded } from '../lib/onboarding';
-import { plural } from '../lib/plural';
 import { progressStore } from '../lib/progress';
 import { isStandalone } from '../lib/storage';
+import { weekGoalText } from '../lib/week-goal';
+import WeekGoalPicker from '../components/WeekGoalPicker.vue';
 import { WEEK_GOAL } from '../progress/activity';
 import { now } from '../progress/clock';
 import type { StartLevel } from '../progress/types';
-import { WEEK_GOAL_MAX, WEEK_GOAL_MIN } from '../progress/validate';
 import type { GameId } from '../puzzles/types';
 
 /**
@@ -24,7 +24,6 @@ const GAMES: readonly { id: GameId; note: string }[] = [
   { id: 'russian', note: 'Доска 8×8, простая шашка бьёт и назад' },
   { id: 'international', note: 'Доска 10×10, 20 шашек у каждого' },
 ];
-const GOALS = Array.from({ length: WEEK_GOAL_MAX - WEEK_GOAL_MIN + 1 }, (_, i) => WEEK_GOAL_MIN + i);
 const STEPS = ['Игры', 'Уровень', 'Цель', 'Готово'] as const;
 
 const step = ref(0);
@@ -64,8 +63,6 @@ function setLevel(id: GameId, level: StartLevel): void {
 }
 
 const canGoOn = computed(() => step.value !== 0 || games.value.length > 0);
-const DAYS = ['день', 'дня', 'дней'] as const;
-const goalText = (n: number): string => `${n} ${plural(n, DAYS)} в неделю`;
 
 const summary = computed(() =>
   games.value.map((id) => `${GAME_TITLE[id]} — ${levelOf(id) === 'rules' ? 'правила знаю, начну с экзамена' : 'с правил'}`),
@@ -168,27 +165,14 @@ watch(step, async () => {
     <section v-else-if="step === 2" class="step" data-testid="welcome-goal" aria-labelledby="step-title">
       <h1 id="step-title" ref="titleEl" tabindex="-1" class="title">Цель недели</h1>
       <p class="lead">Сколько дней в неделю заниматься. Хватит и 10–15 минут: урок или несколько задач.</p>
-      <div class="goals" role="group" aria-label="Дней в неделю">
-        <button
-          v-for="n in GOALS"
-          :key="n"
-          type="button"
-          class="goal"
-          :aria-pressed="weekGoal === n"
-          :aria-label="goalText(n)"
-          @click="weekGoal = n"
-        >
-          {{ n }}
-        </button>
-      </div>
-      <p class="goal-text" aria-live="polite">{{ goalText(weekGoal) }}</p>
+      <WeekGoalPicker v-model="weekGoal" />
     </section>
 
     <section v-else class="step" data-testid="welcome-done" aria-labelledby="step-title">
       <h1 id="step-title" ref="titleEl" tabindex="-1" class="title">Всё готово</h1>
       <ul class="summary">
         <li v-for="line in summary" :key="line">{{ line }}</li>
-        <li>Цель: {{ goalText(weekGoal) }}</li>
+        <li>Цель: {{ weekGoalText(weekGoal) }}</li>
       </ul>
       <div v-if="!installed" class="install" data-testid="welcome-install">
         <h2 class="install__title">Сначала поставьте на главный экран</h2>
@@ -454,40 +438,6 @@ watch(step, async () => {
 .option__note {
   font-size: 14px;
   color: var(--c-ink-2);
-}
-
-/* Цель недели — кружки дней */
-.goals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.goal {
-  width: var(--tap);
-  height: var(--tap);
-  border-radius: 50%;
-  font: inherit;
-  font-size: 18px;
-  font-weight: 900;
-  color: var(--c-ink);
-  background: var(--c-card);
-  border: 0;
-  box-shadow: 0 var(--edge-tab) 0 var(--c-card-line);
-  cursor: pointer;
-}
-
-.goal[aria-pressed='true'] {
-  background: var(--c-green);
-  color: var(--c-green-ink);
-  box-shadow: 0 var(--edge-tab) 0 var(--c-green-edge);
-}
-
-.goal-text {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--c-green-deep);
 }
 
 .summary {

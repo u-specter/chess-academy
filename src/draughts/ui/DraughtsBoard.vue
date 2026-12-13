@@ -3,6 +3,8 @@ import { computed, nextTick, ref, watch } from 'vue';
 import BoardGrid from '../../board/BoardGrid.vue';
 import type { BoardMove, Mark, Orientation } from '../../board/types';
 import { boardSize } from '../board';
+import { stepBetween } from '../step';
+import { playSound } from '../../lib/sound';
 import type { IllegalReason, Move, Position } from '../types';
 import DraughtsPiece from './DraughtsPiece.vue';
 import {
@@ -38,6 +40,15 @@ const emit = defineEmits<{
 
 const board = ref<InstanceType<typeof BoardGrid> | null>(null);
 const partial = ref<PartialInput | null>(null);
+
+// Звук — только когда новая позиция получилась одним полным ходом (промежуточные удары взятия не озвучиваются).
+watch(
+  () => props.position,
+  (next, prev) => {
+    const change = stepBetween(prev, next);
+    if (change) playSound(change);
+  },
+);
 
 // Новая позиция или доска стала неактивной (решение посреди взятия) — бросить начатый ввод.
 watch(

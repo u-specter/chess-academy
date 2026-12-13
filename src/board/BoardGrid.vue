@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { isDarkSquare, parseSquare, squareAt, squaresTopDown } from './geometry';
 import type { BoardMove, Mark, Orientation, Square } from './types';
 import type { BoardTheme } from './themes';
+import { settings } from '../lib/settings';
 
 /**
  * Доска N×N для шахмат и шашек. Разметка повторяет доску из design/screens/Puzzle.dc.html:
@@ -33,6 +34,8 @@ const emit = defineEmits<{
 defineSlots<{ piece(props: { code: string; square: Square }): unknown }>();
 
 const DRAG_THRESHOLD_PX = 6;
+
+const showCoordinates = computed(() => settings.value.coordinates);
 
 const grid = ref<HTMLElement | null>(null);
 const selected = ref<Square | null>(null);
@@ -173,8 +176,8 @@ defineExpose({ clearSelection, select });
         :data-square="c.square"
         :data-mark="c.mark ?? undefined"
       >
-        <span v-if="c.rankTag" class="tag tag--rank" aria-hidden="true">{{ c.rankTag }}</span>
-        <span v-if="c.fileTag" class="tag tag--file" aria-hidden="true">{{ c.fileTag }}</span>
+        <span v-if="showCoordinates && c.rankTag" class="tag tag--rank" aria-hidden="true">{{ c.rankTag }}</span>
+        <span v-if="showCoordinates && c.fileTag" class="tag tag--file" aria-hidden="true">{{ c.fileTag }}</span>
         <div
           v-if="c.piece"
           class="piece"

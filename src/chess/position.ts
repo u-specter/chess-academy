@@ -16,6 +16,11 @@ export interface PlayedMove {
   readonly position: ChessPosition;
 }
 
+/** Расстановка и очередь хода из FEN — без прав рокировки и счётчиков. */
+function boardAndTurn(fen: string): string {
+  return fen.split(' ').slice(0, 2).join(' ');
+}
+
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 /**
@@ -80,6 +85,18 @@ export class ChessPosition {
     } catch {
       return null;
     }
+  }
+
+  /**
+   * Получается ли next из этой позиции одним легальным ходом: 'capture', 'move' или null
+   * (новая задача, сброс, отмена хода). Сравниваются расстановка и очередь хода.
+   */
+  stepTo(next: ChessPosition): 'move' | 'capture' | null {
+    const target = boardAndTurn(next.fenString);
+    for (const m of this.game().moves({ verbose: true })) {
+      if (boardAndTurn(m.after) === target) return m.captured ? 'capture' : 'move';
+    }
+    return null;
   }
 
   /** Сделать ход в UCI ('e2e4', 'e7e8q'). null — нелегален. */
