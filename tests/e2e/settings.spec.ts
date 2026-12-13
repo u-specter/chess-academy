@@ -20,6 +20,17 @@ const FAKE_AUDIO = `
 const tones = (page: Page): Promise<number> => page.evaluate(() => (window as unknown as { __tones: number }).__tones);
 const sq = (page: Page, s: string) => page.locator(`[data-square="${s}"]`);
 
+/** Ход Лd1–d8 на доске-лаборатории (задача из макета). Ждём доску и выбор ладьи, как board.spec. */
+async function rookMate(page: Page): Promise<void> {
+  await page.goto('./#/board');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Доска');
+  await expect(sq(page, 'd1').locator('[data-piece="wR"]')).toBeVisible();
+  await sq(page, 'd1').tap();
+  await expect(sq(page, 'd8')).toHaveClass(/cell--go/);
+  await sq(page, 'd8').tap();
+  await expect(page.getByTestId('moves')).toHaveText('1. Лd8#');
+}
+
 async function openSettings(page: Page): Promise<void> {
   await page.goto('./#/progress');
   await page.getByTestId('open-settings').click();
@@ -76,22 +87,17 @@ test('звук хода звучит на доске и молчит, когда
   await sound.click();
   await expect.poll(() => tones(page)).toBe(1);
 
-  // Ход ладьёй на доске-лаборатории (задача из макета) — звук хода
-  await page.goto('./#/board');
-  await sq(page, 'd1').tap();
-  await sq(page, 'd8').tap();
-  await expect(page.getByTestId('moves')).toHaveText('1. Лd8#');
+  // Ход ладьёй на доске-лаборатории — звук хода
+  await rookMate(page);
   await expect.poll(() => tones(page)).toBeGreaterThan(0);
 
   // Выключили — ход без звука
   await page.goto('./#/settings');
   await page.getByTestId('setting-sound').click();
   await expect(page.getByTestId('setting-sound')).toHaveAttribute('aria-checked', 'false');
-  await page.goto('./#/board');
+  // Переход по хэшу страницу не перезагружает — считаем от того, что уже прозвучало
   const before = await tones(page);
-  await sq(page, 'd1').tap();
-  await sq(page, 'd8').tap();
-  await expect(page.getByTestId('moves')).toHaveText('1. Лd8#');
+  await rookMate(page);
   expect(await tones(page)).toBe(before);
 });
 
