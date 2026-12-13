@@ -63,6 +63,8 @@
   --c-locked: #e3e8f7;
   --c-locked-edge: #c3cbe3;
   --c-locked-ink: #8b93b3;
+  /* Текст метки «В очереди» на серой плашке (Library.dc.html) */
+  --c-locked-soft-ink: #3b4063;
 
   /* Карточки «Решение» и «Подсказка» из Puzzle.dc.html */
   --c-green-soft-2: #e2f8ec;

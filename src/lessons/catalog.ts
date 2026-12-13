@@ -115,6 +115,19 @@ export function loadTopics(): Promise<readonly Topic[]> {
   return topicsCache;
 }
 
+let sourcesCache: Promise<readonly Source[]> | null = null;
+
+/** Карточки источников из sources.json (загружаются один раз). */
+export function loadSources(): Promise<readonly Source[]> {
+  sourcesCache ??= loadOne(SOURCES)
+    .then((raw) => asArray<Source>(raw))
+    .catch((e: unknown) => {
+      sourcesCache = null;
+      throw e;
+    });
+  return sourcesCache;
+}
+
 /** Урок, который можно открыть, или причина, почему нельзя. */
 export async function findLesson(id: string): Promise<CatalogLesson | { readonly missing: string }> {
   const entry = (await loadCatalog()).find((c) => c.lesson.id === id);
