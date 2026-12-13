@@ -17,6 +17,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/library', name: 'library', component: () => import('./views/LibraryView.vue') },
   { path: '/progress', name: 'progress', component: () => import('./views/ProgressView.vue') },
   { path: '/settings', name: 'settings', component: () => import('./views/SettingsView.vue') },
+  { path: '/licenses', name: 'licenses', component: () => import('./views/LicensesView.vue') },
   { path: '/board', name: 'board', component: () => import('./views/lab/BoardLabView.vue') },
   // Урок — «фокус-режим» (07 П-4): без нижних вкладок.
   { path: '/lesson/:id', name: 'lesson', component: () => import('./views/LessonView.vue'), meta: { focus: true } },

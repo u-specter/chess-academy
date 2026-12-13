@@ -183,6 +183,12 @@ onMounted(loadGoal);
             Пройти знакомство заново
           </RouterLink>
         </section>
+
+        <section class="card" aria-labelledby="about-title" data-testid="settings-about">
+          <h2 id="about-title" class="card__title">О приложении</h2>
+          <p class="muted">Откуда задачи и уроки, чьи фигуры и шрифт, какие библиотеки внутри.</p>
+          <RouterLink to="/licenses" class="btn btn--white link-btn" data-testid="open-licenses">Лицензии и источники</RouterLink>
+        </section>
       </div>
     </div>
   </PageShell>

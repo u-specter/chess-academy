@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ALLOWED = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'OFL-1.1', '0BSD', 'CC0-1.0']);
+// Тот же список проверяет сборка для пакетов, которые реально попали в бандл (scripts/licenses-plugin.ts).
+const ALLOWED = new Set(JSON.parse(readFileSync(new URL('./license-allowlist.json', import.meta.url), 'utf8')));
 
 const tree = JSON.parse(execFileSync('npm', ['ls', '--omit=dev', '--all', '--json', '--long'], { encoding: 'utf8' }));
 

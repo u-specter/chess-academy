@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
+import { shippedLicenses } from './scripts/licenses-plugin';
 
 // Относительный base: приложение работает и в корне домена, и в подпапке (GitHub Pages).
 export default defineConfig({
@@ -12,6 +13,7 @@ export default defineConfig({
   },
   plugins: [
     vue(),
+    shippedLicenses(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -34,7 +36,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // licenses.json и LICENSES.txt — экран «Лицензии» и полные тексты открываются и без сети
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'licenses.json', 'LICENSES.txt'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },

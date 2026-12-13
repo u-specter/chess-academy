@@ -9,5 +9,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "tests/e2e/**/*.ts"]
+  "include": ["vite.config.ts", "scripts/licenses-plugin.ts", "src/licenses/credits.ts", "src/licenses/packages.ts", "playwright.config.ts", "tests/e2e/**/*.ts"]
 }
