@@ -1,0 +1,35 @@
+{
+  "id": "prov.chess.R04.L1",
+  "lessonId": "chess.R04.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.lichess-puzzles",
+    "src.fide-laws"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "lichess:30K1m"
+    },
+    {
+      "step": 2,
+      "from": "lichess:9LqVC"
+    },
+    {
+      "step": 3,
+      "from": "lichess:1kbgj"
+    },
+    {
+      "step": 4,
+      "from": "lichess:AEiec"
+    },
+    {
+      "step": 5,
+      "from": "lichess:4ja78"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

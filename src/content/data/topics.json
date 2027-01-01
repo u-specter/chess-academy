@@ -7,7 +7,7 @@
     "goal": "называть любое поле, находить горизонталь, вертикаль и диагональ",
     "level": "У0",
     "requires": [],
-    "lessonIds": [],
+    "lessonIds": ["chess.R01.L1"],
     "status": "draft"
   },
   {
@@ -20,7 +20,7 @@
     "requires": [
       "chess.R01"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R02.L1", "chess.R02.L2"],
     "status": "draft"
   },
   {
@@ -33,7 +33,7 @@
     "requires": [
       "chess.R02"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R03.L1"],
     "practice": {
       "source": "lichess",
       "motifs": [
@@ -55,7 +55,7 @@
     "requires": [
       "chess.R03"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R04.L1"],
     "status": "draft"
   },
   {
@@ -91,7 +91,7 @@
     "requires": [
       "chess.R04"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R06.L1"],
     "status": "draft"
   },
   {
@@ -104,7 +104,7 @@
     "requires": [
       "chess.R02"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R07.L1"],
     "status": "draft"
   },
   {
@@ -117,7 +117,7 @@
     "requires": [
       "chess.R02"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R08.L1"],
     "status": "draft"
   },
   {
@@ -130,7 +130,7 @@
     "requires": [
       "chess.R05"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R09.L1"],
     "status": "draft"
   },
   {
@@ -143,7 +143,7 @@
     "requires": [
       "chess.R03"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R10.L1"],
     "practice": {
       "source": "lichess",
       "motifs": [
@@ -165,7 +165,7 @@
       "chess.R03",
       "chess.R10"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.R11.L1"],
     "practice": {
       "source": "lichess",
       "motifs": [
@@ -187,7 +187,7 @@
       "chess.R03",
       "chess.R10"
     ],
-    "lessonIds": [],
+    "lessonIds": ["chess.T01.L1"],
     "practice": {
       "source": "lichess",
       "motifs": [

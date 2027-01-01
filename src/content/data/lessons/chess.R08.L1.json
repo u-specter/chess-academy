@@ -1,0 +1,155 @@
+{
+  "id": "chess.R08.L1",
+  "topic": "chess.R08",
+  "game": "chess",
+  "title": "Взятие на проходе",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Пешка проскочила мимо",
+      "text": "Чёрная пешка только что шагнула с g7 на g5 — сразу на два поля — и встала рядом с вашей пешкой h5. Её можно взять так, будто она шагнула только на одно поле. Это взятие на проходе: ваша пешка идёт наискосок на g6, а пешку g5 снимают с доски. Ход белых. Сделайте ход hxg6.",
+      "position": {
+        "format": "fen",
+        "value": "8/5K2/7p/5kpP/8/8/8/8 w - g6 0 67"
+      },
+      "marks": {
+        "h5": "go",
+        "g6": "go",
+        "g5": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "h5g6"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "В другую сторону",
+      "text": "Ход белых. Чёрные только что пошли h7–h5. Ваша пешка стоит рядом, на g5. Возьмите на проходе: встаньте на поле, через которое пешка перескочила.",
+      "position": {
+        "format": "fen",
+        "value": "8/5k2/6p1/6Pp/8/1K6/1P6/8 w - h6 0 45"
+      },
+      "marks": {
+        "g5": "go",
+        "h5": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "g5h6"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Только сразу",
+      "text": "Ход белых. Брать на проходе можно только следующим же ходом. Сделаете другой ход — и право пропадёт. Чёрные только что пошли g7–g5.",
+      "position": {
+        "format": "fen",
+        "value": "8/8/7p/p5pP/P4k2/2K5/8/8 w - g6 0 50"
+      },
+      "marks": {
+        "h5": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "h5g6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "c3c4",
+          "text": "Это обычный ход. Теперь взять пешку g5 на проходе уже нельзя: право действует один ход."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: куда встать?",
+      "text": "Ход белых. Чёрные только что пошли b7–b5. Возьмите эту пешку на проходе.",
+      "position": {
+        "format": "fen",
+        "value": "8/2K5/8/ppP5/8/1k6/8/8 w - b6 0 50"
+      },
+      "expected": [
+        {
+          "line": [
+            "c5b6"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: две пешки рядом",
+      "text": "Ход белых. Чёрные только что пошли b7–b5. Возьмите на проходе: после этого вашу пешку уже не остановить, даже если чёрные превратят свою.",
+      "position": {
+        "format": "fen",
+        "value": "7k/7p/p7/Ppp5/8/8/5pK1/8 w - b6 0 52"
+      },
+      "expected": [
+        {
+          "line": [
+            "a5b6",
+            "f2f1q",
+            "g2f1"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "g2f2",
+          "text": "Пешку f2 вы взяли, но право взять на проходе пропало."
+        }
+      ],
+      "claims": []
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:PuJBt"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:OHI71"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:eRjxn"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:ii2Yi"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:CNBVg"
+    },
+    {
+      "sourceId": "src.fide-laws",
+      "locator": "E01, правило взятия на проходе (пересказ, номер статьи не сверен)"
+    }
+  ],
+  "provenanceId": "prov.chess.R08.L1",
+  "status": "draft"
+}

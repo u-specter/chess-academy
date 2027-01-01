@@ -16,6 +16,21 @@ const OPTIONS: readonly { piece: PromotionPiece; code: string; label: string }[]
 
 const first = ref<HTMLButtonElement[]>([]);
 
+/**
+ * Доска ходит уже по pointerdown, поэтому click того же касания приходит в только что открытое окно:
+ * закрыл бы его (поле вне карточки) или выбрал бы фигуру. Клик принимаем, только если касание началось здесь;
+ * detail 0 — клавиатура.
+ */
+let startedHere = false;
+
+function onPointerDown(): void {
+  startedHere = true;
+}
+
+function onClickCapture(e: MouseEvent): void {
+  if (!startedHere && e.detail !== 0) e.stopPropagation();
+}
+
 function onKey(e: KeyboardEvent): void {
   if (e.key === 'Escape') emit('cancel');
 }
@@ -30,7 +45,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 </script>
 
 <template>
-  <div class="overlay" @click.self="emit('cancel')">
+  <div class="overlay" @pointerdown.capture="onPointerDown" @click.capture="onClickCapture" @click.self="emit('cancel')">
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="promo-title">
       <h2 id="promo-title" class="dialog__title">Во что превратить пешку?</h2>
       <div class="options">

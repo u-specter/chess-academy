@@ -1,0 +1,158 @@
+{
+  "id": "chess.R07.L1",
+  "topic": "chess.R07",
+  "game": "chess",
+  "title": "Превращение пешки",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Пешка дошла до края",
+      "text": "Когда пешка доходит до последней горизонтали, она превращается в ферзя, ладью, слона или коня — на ваш выбор. Остаться пешкой она не может. Чаще всего берут ферзя: он самый сильный. Ход белых. Проведите пешку на a8 и выберите ферзя.",
+      "position": {
+        "format": "fen",
+        "value": "8/P7/1K6/8/7p/8/8/6k1 w - - 1 58"
+      },
+      "marks": {
+        "a7": "go",
+        "a8": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "a7a8q"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Ферзь с шахом",
+      "text": "Ход белых. Чёрная пешка g2 тоже в одном шаге от превращения. Превратите свою в ферзя: он сразу даст шах по диагонали, и чёрным придётся отвечать на него.",
+      "position": {
+        "format": "fen",
+        "value": "8/1P6/8/2K5/8/8/6pk/8 w - - 0 55"
+      },
+      "marks": {
+        "b7": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "b7b8q"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Иногда нужен конь",
+      "text": "Ход белых. Ферзь на g8 не даст шаха, и чёрные успеют ответить. А конь с g8 нападёт сразу на короля e7 и на ферзя h6. Превратите пешку в коня и заберите ферзя.",
+      "position": {
+        "format": "fen",
+        "value": "8/4k1Pp/7q/4K3/8/8/6P1/8 w - - 1 62"
+      },
+      "marks": {
+        "g7": "go",
+        "h6": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "g7g8n",
+            "e7f7",
+            "g8h6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "g7g8q",
+          "reply": "h6g5",
+          "text": "Ферзь появился, но теперь шах дают чёрные, и их ферзь цел. Конь напал бы на короля и ферзя сразу."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: кто быстрее",
+      "text": "Ход белых. Чёрная пешка f3 тоже бежит к превращению, но ваша ближе. Превратите её в самую сильную фигуру.",
+      "position": {
+        "format": "fen",
+        "value": "8/7P/8/8/6k1/5p2/K7/8 w - - 0 60"
+      },
+      "expected": [
+        {
+          "line": [
+            "h7h8q"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: какая фигура?",
+      "text": "Ход белых. Найдите превращение, которое нападает сразу на короля и на ферзя.",
+      "position": {
+        "format": "fen",
+        "value": "8/KP1k4/P1q5/8/8/8/8/8 w - - 7 92"
+      },
+      "expected": [
+        {
+          "line": [
+            "b7b8n",
+            "d7d6",
+            "b8c6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "b7b8q",
+          "reply": "c6c5",
+          "text": "Теперь шах дают чёрные, и их ферзь цел. Поищите фигуру, которая с b8 достанет и до d7, и до c6."
+        }
+      ],
+      "claims": []
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:eJ18v"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:AXIQJ"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:j1sXy"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:mBmXn"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:pWODO"
+    },
+    {
+      "sourceId": "src.fide-laws",
+      "locator": "E01, правило превращения пешки (пересказ, номер статьи не сверен)"
+    }
+  ],
+  "provenanceId": "prov.chess.R07.L1",
+  "status": "draft"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "chess.R01.L1",
+  "topic": "chess.R01",
+  "game": "chess",
+  "title": "Доска и координаты",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Имя поля: буква и цифра",
+      "text": "У каждого поля доски есть имя: буква и цифра. Буквы от a до h идут слева направо — это вертикали. Цифры от 1 до 8 идут снизу вверх — это горизонтали. Белая ладья стоит на вертикали a и на шестой горизонтали — значит, её поле a6. Ход белых. Проведите ладью вниз по вертикали a до поля a1. Этим ходом белые ставят мат — что это такое, узнаете через несколько уроков.",
+      "position": { "format": "fen", "value": "8/8/R7/8/8/6K1/8/6kq w - - 0 66" },
+      "marks": { "a6": "go", "a1": "go" },
+      "expected": [{ "line": ["a6a1"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Горизонталь",
+      "text": "Ход белых. Ладья стоит на e8: вертикаль e, восьмая горизонталь. Горизонталь — это ряд полей слева направо, у всех её полей одна цифра. Проведите ладью по восьмой горизонтали влево, на поле a8.",
+      "position": { "format": "fen", "value": "4R3/8/8/k1K5/7r/8/8/8 w - - 2 74" },
+      "marks": { "e8": "go", "a8": "go" },
+      "expected": [{ "line": ["e8a8"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Диагональ",
+      "text": "Ход белых. Диагональ — это косой ряд полей одного цвета. Самая длинная диагональ идёт из угла в угол: от a1 до h8. Ферзь стоит на ней, на поле g7. Проведите его по диагонали в угол a1.",
+      "position": { "format": "fen", "value": "8/6Q1/8/8/8/7P/2pq4/2k4K w - - 0 48" },
+      "marks": { "g7": "go" },
+      "expected": [{ "line": ["g7a1"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: найдите поле",
+      "text": "Ход белых. Теперь без подсветки. Найдите ладью на поле d5 и переставьте её на поле h5.",
+      "position": { "format": "fen", "value": "7k/5K2/8/3R4/8/8/8/4r3 w - - 11 55" },
+      "expected": [{ "line": ["d5h5"] }],
+      "mistakes": [
+        {
+          "move": "d5g5",
+          "text": "Это поле g5. Вертикаль h — крайняя справа, сразу за вертикалью g."
+        },
+        {
+          "move": "d5d8",
+          "text": "Это поле d8: вы пошли вверх по вертикали d. Поле h5 — на той же пятой горизонтали, справа."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: по диагонали",
+      "text": "Ход белых. Ферзь стоит на d1. Проведите его по диагонали на поле h5.",
+      "position": { "format": "fen", "value": "8/8/8/6K1/8/6pk/6q1/3Q4 w - - 0 90" },
+      "expected": [{ "line": ["d1h5"] }],
+      "mistakes": [
+        {
+          "move": "d1g4",
+          "text": "Это поле g4. До h5 остался ещё один шаг по той же диагонали."
+        },
+        {
+          "move": "d1h1",
+          "reply": "g2h1",
+          "text": "Это поле h1: вы пошли по первой горизонтали, и ферзя там сразу берут. Нужна диагональ — наискосок вверх, к h5."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    }
+  ],
+  "sources": [
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:CtI2H" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:6ZvMy" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:BRWOl" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:3mwOP" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:BnxiJ" }
+  ],
+  "provenanceId": "prov.chess.R01.L1",
+  "status": "draft"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "prov.chess.R10.L1",
+  "lessonId": "chess.R10.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.lichess-puzzles"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "lichess:gJdAw"
+    },
+    {
+      "step": 2,
+      "from": "lichess:05cTL"
+    },
+    {
+      "step": 3,
+      "from": "lichess:SUZ8O"
+    },
+    {
+      "step": 4,
+      "from": "lichess:02ejp"
+    },
+    {
+      "step": 5,
+      "from": "lichess:00DPI"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

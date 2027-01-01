@@ -1,0 +1,180 @@
+{
+  "id": "chess.R02.L2",
+  "topic": "chess.R02",
+  "game": "chess",
+  "title": "Конь, король и пешка",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Конь ходит буквой «Г»",
+      "text": "Конь ходит буквой «Г»: два поля по прямой и одно вбок. Конь — единственная фигура, которая перепрыгивает через другие, свои и чужие. Ход белых. Конь e5 прыгает на f7: два поля вверх и одно вправо. Сделайте этот ход — это мат.",
+      "position": {
+        "format": "fen",
+        "value": "7k/8/1q3NK1/4N3/8/8/8/8 w - - 8 61"
+      },
+      "marks": {
+        "e5": "go",
+        "f7": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "e5f7"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": [
+        {
+          "kind": "mate",
+          "moves": 1
+        },
+        {
+          "kind": "only-move"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Два прыжка на выбор",
+      "text": "Ход белых. Конь d5 может прыгнуть на c7 или на f6 — с обоих полей он нападает на чёрного короля. На одном из них коня возьмёт ферзь, на другом будет мат. Выберите верный прыжок.",
+      "position": {
+        "format": "fen",
+        "value": "4k3/4P3/4K3/3N4/8/8/8/2q5 w - - 0 64"
+      },
+      "marks": {
+        "d5": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "d5f6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "d5c7",
+          "reply": "c1c7",
+          "text": "На c7 коня берёт ферзь: он стоит на той же вертикали c."
+        }
+      ],
+      "claims": [
+        {
+          "kind": "mate",
+          "moves": 1
+        },
+        {
+          "kind": "only-move"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Пешка: ходит прямо, бьёт наискосок",
+      "text": "Пешка ходит только вперёд: на одно поле, а со своего начального места может и на два. Бьёт она иначе — на одно поле вперёд по диагонали. Назад пешка не ходит. Ход белых. Пешка h3 может взять слона g4. Возьмите его.",
+      "position": {
+        "format": "fen",
+        "value": "8/p6R/6pp/7k/3b1Pb1/6KP/P7/8 w - - 0 40"
+      },
+      "marks": {
+        "h3": "go",
+        "g4": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "h3g4"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": [
+        {
+          "kind": "mate",
+          "moves": 1
+        },
+        {
+          "kind": "only-move"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: король",
+      "text": "Король ходит на одно поле в любую сторону — прямо или наискосок, и так же бьёт. Встать на поле, которое бьёт чужая фигура, король не может. Ход белых. Рядом с вашим королём стоит ладья чёрных, и её никто не защищает. Возьмите её.",
+      "position": {
+        "format": "fen",
+        "value": "8/8/8/6k1/2K1R3/3r4/8/8 w - - 1 63"
+      },
+      "expected": [
+        {
+          "line": [
+            "c4d3"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": [
+        {
+          "kind": "only-move"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: конь",
+      "text": "Ход белых. Конь c4 одним прыжком ставит мат. Найдите поле: два шага в одну сторону и один вбок.",
+      "position": {
+        "format": "fen",
+        "value": "8/6p1/3K1b2/2p2k1r/2N3R1/8/8/8 w - - 4 59"
+      },
+      "expected": [
+        {
+          "line": [
+            "c4e3"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": [
+        {
+          "kind": "mate",
+          "moves": 1
+        },
+        {
+          "kind": "only-move"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:1bJcc"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:0YMqu"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:6gufD"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:8cFNc"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:9Tl0R"
+    }
+  ],
+  "provenanceId": "prov.chess.R02.L2",
+  "status": "draft"
+}

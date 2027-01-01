@@ -11,6 +11,8 @@ function lesson(id: string): { game: string; steps: StepData[] } {
   return JSON.parse(readFileSync(new URL(`../../src/content/data/lessons/${id}.json`, import.meta.url), 'utf8'));
 }
 
+const PROMO: Readonly<Record<string, string>> = { q: 'Ферзь', r: 'Ладья', b: 'Слон', n: 'Конь' };
+
 async function tap(page: Page, square: string): Promise<void> {
   await page.locator(`[data-square="${square}"]`).tap();
 }
@@ -18,6 +20,8 @@ async function tap(page: Page, square: string): Promise<void> {
 async function play(page: Page, chess: boolean, text: string): Promise<void> {
   const squares = chess ? [text.slice(0, 2), text.slice(2, 4)] : text.split(/[-:]/);
   for (const sq of squares) await tap(page, sq);
+  const promo = chess ? PROMO[text[4] ?? ''] : undefined;
+  if (promo) await page.getByRole('button', { name: promo, exact: true }).click();
 }
 
 const stepCard = (page: Page) => page.getByTestId('step');
@@ -165,29 +169,39 @@ test('подборка по теме сбрасывается вкладкой �
 test('карта курса: «сейчас» сдвигается после урока, «‹ Курс» возвращает на вкладку игры', async ({ page }) => {
   await page.goto('./#/course');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Карта курса');
-  const r05 = page.locator('[data-topic="chess.R05"]');
-  await expect(r05).toHaveAttribute('aria-current', 'step');
-  // Тема без урока — не ссылка, подписана «готовится»; этап без тем свёрнут.
-  await expect(page.locator('[data-topic="chess.R01"]')).toContainText('готовится');
-  await expect(page.locator('a[data-topic="chess.R01"]')).toHaveCount(0);
+  const r01 = page.locator('[data-topic="chess.R01"]');
+  await expect(r01).toHaveAttribute('aria-current', 'step');
+  // У всех шахматных тем есть урок; этап без тем свёрнут.
+  await expect(page.locator('div[data-topic^="chess."]')).toHaveCount(0);
   await expect(page.locator('[data-stage="2"]')).toContainText('темы готовятся');
   await expect(page.locator('[data-stage="2"] .nodes')).toHaveCount(0);
 
-  await r05.click();
-  await playLesson(page, 'chess.R05.L1');
+  await r01.click();
+  await playLesson(page, 'chess.R01.L1');
   await expect(page.getByTestId('lesson-done')).toBeVisible();
   await page.getByRole('link', { name: 'Курс' }).click();
   await expect(page).toHaveURL(/#\/course\?game=chess$/);
-  await expect(page.locator('[data-topic="chess.R05"]')).toHaveClass(/node--done/);
-  await expect(page.locator('[data-topic="chess.T02"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('[data-topic="chess.R01"]')).toHaveClass(/node--done/);
+  await expect(page.locator('[data-topic="chess.R02"]')).toHaveAttribute('aria-current', 'step');
   await expect(page.getByText('Пройдено 1 из 14 тем.')).toBeVisible();
 
   // Вкладка игры живёт в адресе: из урока русских шашек «‹ Курс» ведёт на русские шашки.
   await page.getByRole('button', { name: 'Русские шашки' }).click();
   await expect(page).toHaveURL(/game=russian/);
+  // Тема без урока — не ссылка, подписана «готовится».
+  await expect(page.locator('div[data-topic="russian.RO1"]')).toContainText('готовится');
   await page.locator('[data-topic="russian.RO3"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ход простой');
   await page.getByRole('link', { name: 'Курс' }).click();
   await expect(page.getByRole('button', { name: 'Русские шашки' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Круг 1 · уровни L0–L1')).toBeVisible();
 });
+
+// Все уроки этапа «Правила» и «Незащищённая фигура» проходятся с доски: рокировка, превращение, взятие на проходе.
+for (const id of ['R01.L1', 'R02.L1', 'R02.L2', 'R03.L1', 'R04.L1', 'R06.L1', 'R07.L1', 'R08.L1', 'R09.L1', 'R10.L1', 'R11.L1', 'T01.L1']) {
+  test(`урок chess.${id} проходится до конца`, async ({ page }) => {
+    await page.goto(`./#/lesson/chess.${id}`);
+    await playLesson(page, `chess.${id}`);
+    await expect(page.getByTestId('lesson-done')).toBeVisible();
+  });
+}

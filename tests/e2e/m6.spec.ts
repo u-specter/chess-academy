@@ -82,18 +82,18 @@ test('M6: знакомство → путь → урок → экзамен «П
   await expect(page.getByTestId('today-skip')).toHaveCount(0);
   const start = page.locator('[data-now] a.btn');
   await expect(start).toBeInViewport();
-  await expect(start).toHaveAttribute('data-lesson', 'chess.R05.L1');
+  await expect(start).toHaveAttribute('data-lesson', 'chess.R01.L1');
 
-  // 3. Урок «Мат в один ход»
+  // 3. Первый урок «Доска и координаты»
   await start.click();
-  await expect(h1(page)).toHaveText('Мат в один ход');
-  await playLesson(page, 'chess.R05.L1');
+  await expect(h1(page)).toHaveText('Доска и координаты');
+  await playLesson(page, 'chess.R01.L1');
   await expect.poll(() => points(page)).toMatch(/^20 /);
 
-  // У остальных тем «Правил» уроков ещё нет — «сейчас» переходит в «Тактику»
+  // «Сейчас» — следующая тема «Правил»
   await page.goto('./#/');
-  await expect(h1(page)).toHaveText('Шахматы: тактика');
-  await expect(page.locator('[data-now]')).toHaveAttribute('data-topic', 'chess.T02');
+  await expect(h1(page)).toHaveText('Шахматы: правила');
+  await expect(page.locator('[data-now]')).toHaveAttribute('data-topic', 'chess.R02');
   await expect(page.getByTestId('today-week')).toContainText('1 из 5 дней');
   await expect(page.getByLabel('Серия: 1 день подряд')).toBeVisible();
 
@@ -108,16 +108,16 @@ test('M6: знакомство → путь → урок → экзамен «П
   await page.getByTestId('exam-result').getByRole('link', { name: 'К карте курса' }).click();
   await expect(page.locator('[data-stage="0"]')).toContainText('экзамен сдан');
 
-  // 5. Следующая тема: «Двойной удар и вилка» — урок «Вилка конём»
+  // 5. Экзамен пропускает остаток «Правил». Следующая тема: «Незащищённая фигура»
   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Сегодня' }).click();
   await expect(h1(page)).toHaveText('Шахматы: тактика');
   await page.locator('[data-now] a.btn').click();
-  await expect(h1(page)).toHaveText('Вилка конём');
-  await playLesson(page, 'chess.T02.L1');
+  await expect(h1(page)).toHaveText('Незащищённая фигура');
+  await playLesson(page, 'chess.T01.L1');
   await expect.poll(() => points(page)).toMatch(/^90 /);
 
   await page.goto('./#/');
-  await expect(page.locator('[data-topic="chess.T02"]')).toContainText('пройдено');
-  await expect(page.locator('[data-now]')).toHaveAttribute('data-topic', 'chess.T06');
+  await expect(page.locator('[data-topic="chess.T01"]')).toContainText('пройдено');
+  await expect(page.locator('[data-now]')).toHaveAttribute('data-topic', 'chess.T02');
   await expect(page.getByTestId('today-week')).toContainText('1 из 5 дней');
 });

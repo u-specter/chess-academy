@@ -1,0 +1,163 @@
+{
+  "id": "chess.R10.L1",
+  "topic": "chess.R10",
+  "game": "chess",
+  "title": "Ценность фигур и размен",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Сколько стоит фигура",
+      "text": "Чтобы сравнивать фигуры, их считают в пешках. Пешка — 1, конь и слон — по 3, ладья — 5, ферзь — 9. У короля цены нет: его не отдают. Ход белых. Пешка f3 может взять ферзя: 1 очко берёт 9. Сделайте этот ход.",
+      "position": {
+        "format": "fen",
+        "value": "8/8/6p1/1K4P1/4q3/5P2/4k3/8 w - - 2 79"
+      },
+      "marks": {
+        "f3": "go",
+        "e4": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "f3e4"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Ферзь не для пешек",
+      "text": "Ход белых. Ваш ферзь может взять пешку g7 или ферзя c6. Посчитайте, что вы получите и что отдадите.",
+      "position": {
+        "format": "fen",
+        "value": "5r1k/p1Q3p1/2q4p/8/2p5/7P/P5P1/7K w - - 0 33"
+      },
+      "marks": {
+        "c7": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "c7c6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "c7g7",
+          "reply": "h8g7",
+          "text": "Король взял ферзя. Вы получили 1, а отдали 9."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Выгодный размен",
+      "text": "Ход белых. Размен — это когда обе стороны берут по фигуре. Ладья h8 может взять ферзя h1, хотя король возьмёт её в ответ. Вы отдадите 5, а получите 9. Меняйтесь, а потом заберите пешку e5.",
+      "position": {
+        "format": "fen",
+        "value": "7R/8/5K2/4p3/8/5P2/6k1/7q w - - 0 62"
+      },
+      "marks": {
+        "h8": "go",
+        "h1": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "h8h1",
+            "g2h1",
+            "f6e5"
+          ]
+        }
+      ],
+      "mistakes": [],
+      "claims": []
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: слон или ладья",
+      "text": "Ход белых. Ладья g6 может взять слона c6 или ладью g2. Выберите выгодное взятие.",
+      "position": {
+        "format": "fen",
+        "value": "3B4/1k6/2b3R1/7p/4pp1P/2K2P2/6r1/8 w - - 2 39"
+      },
+      "expected": [
+        {
+          "line": [
+            "g6g2"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "g6c6",
+          "reply": "b7c6",
+          "text": "Слона защищал король. Вы получили 3, а отдали 5."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: посчитайте",
+      "text": "Ход белых. У вас несколько взятий. Найдите то, где вы получаете больше всего и ничего не отдаёте.",
+      "position": {
+        "format": "fen",
+        "value": "3r4/1B3pkp/5Np1/8/3p2r1/8/5KP1/3R4 w - - 2 37"
+      },
+      "expected": [
+        {
+          "line": [
+            "f6g4"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "f6h7",
+          "reply": "g7h7",
+          "text": "Король взял коня: вы получили 1, а отдали 3."
+        },
+        {
+          "move": "d1d4",
+          "reply": "d8d4",
+          "text": "Пешку d4 защищали ладьи. Вы получили 1, а отдали 5."
+        }
+      ],
+      "claims": []
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:gJdAw"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:05cTL"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:SUZ8O"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:02ejp"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:00DPI"
+    }
+  ],
+  "provenanceId": "prov.chess.R10.L1",
+  "status": "draft"
+}

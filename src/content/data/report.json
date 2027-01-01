@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T03:55:38.089Z",
+  "checkedAt": "2027-01-01T07:06:37.977Z",
   "tools": [
     "Stockfish 19",
     "chess.js@1.4.0",
@@ -11,6 +11,955 @@
     "ядро шашек src/draughts"
   ],
   "items": [
+    {
+      "ref": "chess.R01.L1#1",
+      "lessonId": "chess.R01.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/R7/8/8/6K1/8/6kq w - - 0 66"
+      },
+      "marks": {
+        "a6": "go",
+        "a1": "go"
+      },
+      "title": "Имя поля: буква и цифра",
+      "hash": "06ec495be344c9d29d3ebbc8e13db0c7871ef02ac676eee94cb9761d6b7b4d8d",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 66.Лa1# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 66.Лa1#; единственный ход: 66.Лa1# (мат в 1), второй 66.Лf6 (−1,77)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R01.L1#2",
+      "lessonId": "chess.R01.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "4R3/8/8/k1K5/7r/8/8/8 w - - 2 74"
+      },
+      "marks": {
+        "e8": "go",
+        "a8": "go"
+      },
+      "title": "Горизонталь",
+      "hash": "07711bc141e3fc25def40f38106e26a6ad64368682b4f20a32045e1e53cf4a26",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 74.Лa8# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 74.Лa8#; единственный ход: 74.Лa8# (мат в 1), второй 74.Лe1 (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R01.L1#3",
+      "lessonId": "chess.R01.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/6Q1/8/8/8/7P/2pq4/2k4K w - - 0 48"
+      },
+      "marks": {
+        "g7": "go"
+      },
+      "title": "Диагональ",
+      "hash": "5d96158b734cfe2e8e2ec32f66cb3978999ed190ffd917aea97215f4698c5d30",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 48.Фa1# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 48.Фa1#; единственный ход: 48.Фa1# (мат в 1), второй 48.Фe5 (−4,20)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R01.L1#4",
+      "lessonId": "chess.R01.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7k/5K2/8/3R4/8/8/8/4r3 w - - 11 55"
+      },
+      "title": "Сами: найдите поле",
+      "hash": "a7b0de7fe216e64a277e7360bf68b663be0c6a1361516ac390112c8545090836",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 55.Лh5# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 55.Лh5#; единственный ход: 55.Лh5# (мат в 1), второй 55.Лf5 (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R01.L1#5",
+      "lessonId": "chess.R01.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/8/6K1/8/6pk/6q1/3Q4 w - - 0 90"
+      },
+      "title": "Сами: по диагонали",
+      "hash": "bae72e7b67beff77a12877aaca700af3ef0bbf87bd45bb39d594de3dec645772",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 90.Фh5# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 90.Фh5#; единственный ход: 90.Фh5# (мат в 1), второй 90.Фd7+ (−0,12)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L1#1",
+      "lessonId": "chess.R02.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/8/8/8/6R1/p1K5/k5q1 w - - 0 64"
+      },
+      "marks": {
+        "g3": "go",
+        "g1": "hit"
+      },
+      "title": "Ладья ходит по прямой",
+      "hash": "5bfc2c1b817d9e6d86f553cf5e706dbc1993ad0734fddad426d9184f82577b37",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 64.Лxg1# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 64.Лxg1#; единственный ход: 64.Лxg1# (мат в 1), второй 64.Лd3 (−9,86)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L1#2",
+      "lessonId": "chess.R02.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "b2B4/8/6p1/5k2/B3nP2/4K3/8/8 w - - 6 61"
+      },
+      "marks": {
+        "a4": "go",
+        "d7": "go"
+      },
+      "title": "Слон ходит по диагонали",
+      "hash": "f7334e2cbf2636002066e11f4cc1e4730aa43bc543f00eff7ddad6afb2099dfd",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 61.Сd7# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 61.Сd7#; единственный ход: 61.Сd7# (мат в 1), второй 61.Сc2 (+0,07)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L1#3",
+      "lessonId": "chess.R02.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "2Q5/8/8/5q2/6pp/5k2/5P2/5K2 w - - 23 81"
+      },
+      "marks": {
+        "c8": "go"
+      },
+      "title": "Ферзь: и ладья, и слон",
+      "hash": "065dc2a876bc76ce8be455d6cbde83c31cd8d31475ee24404afe01b0479942d1",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 81.Фxf5# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 81.Фxf5#; единственный ход: 81.Фxf5# (мат в 1), второй 81.Фc6+ (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L1#4",
+      "lessonId": "chess.R02.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/r3R3/k7/2B5/2Kp3P/8/1P6/6q1 w - - 10 62"
+      },
+      "title": "Сами: ладья",
+      "hash": "1522dc10b16b82930ce8acea86931ce826d15b7276a9773a5d9d772886ae1fb1",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 62.Лxa7# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 62.Лxa7#; единственный ход: 62.Лxa7# (мат в 1), второй 62.Лe6+ (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L1#5",
+      "lessonId": "chess.R02.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "3Q2K1/q7/6pk/8/2p5/8/8/8 w - - 0 62"
+      },
+      "title": "Сами: ферзь",
+      "hash": "34f16acd2a1dac3384a7ad6561b2a2fca8bcd8f717340b587bb1a0a6c43c4b98",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 62.Фh4# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 62.Фh4#; единственный ход: 62.Фh4# (мат в 1), второй 62.Фf8+ (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L2#1",
+      "lessonId": "chess.R02.L2",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7k/8/1q3NK1/4N3/8/8/8/8 w - - 8 61"
+      },
+      "marks": {
+        "e5": "go",
+        "f7": "go"
+      },
+      "title": "Конь ходит буквой «Г»",
+      "hash": "bb425e0d0fbeb6665e792eb9d96d62f29dd94540779ac7428e4ff3df448c30ea",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 61.Кf7# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 61.Кf7#; единственный ход: 61.Кf7# (мат в 1), второй 61.Кg4 (−0,26)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L2#2",
+      "lessonId": "chess.R02.L2",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "4k3/4P3/4K3/3N4/8/8/8/2q5 w - - 0 64"
+      },
+      "marks": {
+        "d5": "go"
+      },
+      "title": "Два прыжка на выбор",
+      "hash": "cbac9780b99441c814676fb9c1066f4de6813b0658230a613068097f804bee06",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 64.Кf6# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 64.Кf6#; единственный ход: 64.Кf6# (мат в 1), второй 64.Крd6 (−4,73)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L2#3",
+      "lessonId": "chess.R02.L2",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/p6R/6pp/7k/3b1Pb1/6KP/P7/8 w - - 0 40"
+      },
+      "marks": {
+        "h3": "go",
+        "g4": "hit"
+      },
+      "title": "Пешка: ходит прямо, бьёт наискосок",
+      "hash": "20bed74cc643b4d5508cfbc6f21bc19132c336dbab5cc4af3a799ce96ef5ed2b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 40.hxg4# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 40.hxg4#; единственный ход: 40.hxg4# (мат в 1), второй 40.Лxa7 (−0,01)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L2#4",
+      "lessonId": "chess.R02.L2",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/8/6k1/2K1R3/3r4/8/8 w - - 1 63"
+      },
+      "title": "Сами: король",
+      "hash": "f83fbdd6ac678c7a65809beef5561c84290abca4222cfc705e1e767e3dba8726",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 63.Крxd3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "единственный ход: 63.Крxd3 (+6,43), второй 63.Крb5 (0,00)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R02.L2#5",
+      "lessonId": "chess.R02.L2",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/6p1/3K1b2/2p2k1r/2N3R1/8/8/8 w - - 4 59"
+      },
+      "title": "Сами: конь",
+      "hash": "47bb544ff59da670485cb053278529a5746c581ee875ebbab47e5cc0b761ecf0",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 59.Кe3# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 59.Кe3#; единственный ход: 59.Кe3# (мат в 1), второй 59.Лg1 (−3,83)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R03.L1#1",
+      "lessonId": "chess.R03.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/5p2/4b2R/4P3/4K1k1/8/7b/8 w - - 0 50"
+      },
+      "marks": {
+        "h6": "go",
+        "h2": "hit"
+      },
+      "title": "Под боем и под защитой",
+      "hash": "5373b927d4006d397424090f97bb7ece307ee3101227559c37407e00b40656a7",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 50.Лxh2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R03.L1#2",
+      "lessonId": "chess.R03.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/1K4p1/5nk1/R5Np/8/p6r/8/8 w - - 4 50"
+      },
+      "marks": {
+        "g5": "go",
+        "a5": "go"
+      },
+      "title": "Что защищено?",
+      "hash": "1e22dcc601dd91fa25601e2a597a06423f32b0965c1ae84641a951426569c839",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 50.Кxh3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R03.L1#3",
+      "lessonId": "chess.R03.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/p3r3/4p1Q1/3k4/2N5/8/1P1q2P1/7K w - - 0 45"
+      },
+      "marks": {
+        "c4": "go"
+      },
+      "title": "Ваша фигура под боем",
+      "hash": "1c4e2d33ba497d6b2dd240c8fdc0ef7f486df4ea36bdd4d19d8f72babca16202",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 45.Кxd2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R03.L1#4",
+      "lessonId": "chess.R03.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/4B3/5p2/3kbP1p/pR5r/5K2/8/8 w - - 10 47"
+      },
+      "title": "Сами: три цели",
+      "hash": "e9d233ac5c73a92506f6cd66ba874d8cdd4b8367d8d7cb73e01ac7ed7b627cd4",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 47.Лxh4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R03.L1#5",
+      "lessonId": "chess.R03.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/5n2/3p1R2/1p4r1/1P1Bk3/1KP5/8 w - - 3 51"
+      },
+      "title": "Сами: что взять бесплатно?",
+      "hash": "c84ca852f58a245077957bce83816c4119e7a3fb3b3448aea86d57577e2d104b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 51.Лxf6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R04.L1#1",
+      "lessonId": "chess.R04.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/5k2/6pp/8/5P2/2N3P1/7P/1q5K w - - 0 43"
+      },
+      "marks": {
+        "c3": "go",
+        "b1": "hit"
+      },
+      "title": "Три способа сразу",
+      "hash": "c7ce08b810de76070f8886835feb6eff59334bc7a15a3669f5cfa16a889f11f2",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 43.Кxb1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "единственный ход: 43.Кxb1 (+6,01), второй 43.Крg2 (−8,17)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R04.L1#2",
+      "lessonId": "chess.R04.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/6r1/5R2/6KP/4k3/8/8 w - - 1 69"
+      },
+      "marks": {
+        "f5": "go",
+        "g5": "go"
+      },
+      "title": "Закрыться",
+      "hash": "42054f7a4929e1fa13ac69a5a385c4cc8f8544b0d54f77cb5fd466efe4e00eb7",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 69.Лg5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R04.L1#3",
+      "lessonId": "chess.R04.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "6k1/4R1pp/8/8/1p6/8/1R4PP/r5K1 w - - 1 39"
+      },
+      "marks": {
+        "g1": "go"
+      },
+      "title": "Уйти королём",
+      "hash": "7f22c3d16cb88ed5f24182e261cb7079e6879364489be0827c353c4a8b49ad7f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 39.Крf2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "единственный ход: 39.Крf2 (+7,17), второй 39.Лb1 (−0,07)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R04.L1#4",
+      "lessonId": "chess.R04.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "1k6/p6p/8/1P6/8/3r4/3K2PP/8 w - - 0 39"
+      },
+      "title": "Сами: какой способ?",
+      "hash": "29700c0956d25efb0841424cc583b72531cd37ceb69cdb28f29a68b9a2552a8c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 39.Крxd3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "единственный ход: 39.Крxd3 (+5,27), второй 39.Крe2 (−6,49)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R04.L1#5",
+      "lessonId": "chess.R04.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "Q7/8/K7/2p1k3/2P5/7P/8/r7 w - - 1 64"
+      },
+      "title": "Сами: уйти с умом",
+      "hash": "3a163d10758b736da2a5e79b9295520f78f854336fa718d18145625e21e3841a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 64.Крb7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "единственный ход: 64.Крb7 (+5,13), второй 64.Крb6 (−7,28)"
+        }
+      ]
+    },
     {
       "ref": "chess.R05.L1#1",
       "lessonId": "chess.R05.L1",
@@ -201,6 +1150,1318 @@
           "result": "pass",
           "by": "stockfish 19, depth 18, threads 1",
           "note": "мат в 1 при лучшей защите: 58.Лg8#; единственный ход: 58.Лg8# (мат в 1), второй 58.a3 (+0,99)"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R06.L1#1",
+      "lessonId": "chess.R06.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "r3rk2/p5Rp/1n6/3pB3/8/8/P5PP/4K2R w K - 1 30"
+      },
+      "marks": {
+        "e1": "go",
+        "g1": "go"
+      },
+      "title": "Король и ладья ходят вместе",
+      "hash": "6461f46e4a6cfb2c08d7ad03ba38ad4108ce6cb4a6ab7b727b56373b740a4e72",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 30.0-0# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 30.0-0#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R06.L1#2",
+      "lessonId": "chess.R06.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7r/p2k1ppp/4p3/8/8/2P5/Pr3PPP/R3K2R w KQ - 0 20"
+      },
+      "marks": {
+        "e1": "go",
+        "c1": "go"
+      },
+      "title": "Длинная рокировка",
+      "hash": "e7af865801fe542b288fedfff8bad9c219915a979992575f4159415f7c1d1749",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 20.0-0-0+ Крe7 21.Крxb2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R06.L1#3",
+      "lessonId": "chess.R06.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "3k1b1r/4pppp/2B5/8/3q4/1Pp5/2Q2PPP/4K2R w K - 1 20"
+      },
+      "marks": {
+        "e1": "go"
+      },
+      "title": "Когда рокировать можно",
+      "hash": "4b0178f7cbda20e206e478964ad23ed177d3e5513d5501d5b34b9e12d9d3a9c3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 20.0-0 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R06.L1#4",
+      "lessonId": "chess.R06.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7r/2Pk1ppp/4p3/5b2/8/5P2/1r3P1P/R3KB1R w KQ - 0 21"
+      },
+      "title": "Сами: в какую сторону?",
+      "hash": "02f3ca797facede1a89b53dcac53306e7b0bc6bb1c9e050c4d0534e1374070f9",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 21.0-0-0+ — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R06.L1#5",
+      "lessonId": "chess.R06.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "r2kr3/p4ppp/b1p5/8/8/2P2P2/P3B1PP/R3K2R w KQ - 3 16"
+      },
+      "title": "Сами: рокировка с шахом",
+      "hash": "5725f324114229f61a107b7782a328ff47549310317bc0962b7a557e72e602e2",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 16.0-0-0+ Крc7 17.Сxa6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R07.L1#1",
+      "lessonId": "chess.R07.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/P7/1K6/8/7p/8/8/6k1 w - - 1 58"
+      },
+      "marks": {
+        "a7": "go",
+        "a8": "go"
+      },
+      "title": "Пешка дошла до края",
+      "hash": "0077db9226470785960db1119b91953ea90c5ccfe6a8f7450667be4a07ebcd80",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 58.a8Ф — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R07.L1#2",
+      "lessonId": "chess.R07.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/1P6/8/2K5/8/8/6pk/8 w - - 0 55"
+      },
+      "marks": {
+        "b7": "go"
+      },
+      "title": "Ферзь с шахом",
+      "hash": "82d781856520dbb20959e97e080b8ee61f2144661e4b88438152ebf6446bde0d",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 55.b8Ф+ — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R07.L1#3",
+      "lessonId": "chess.R07.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/4k1Pp/7q/4K3/8/8/6P1/8 w - - 1 62"
+      },
+      "marks": {
+        "g7": "go",
+        "h6": "hit"
+      },
+      "title": "Иногда нужен конь",
+      "hash": "e78bdffcc6206d22fee1600505629910fea87871e7b6281aae15372b7012d1aa",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 62.g8К+ Крf7 63.Кxh6+ — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R07.L1#4",
+      "lessonId": "chess.R07.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/7P/8/8/6k1/5p2/K7/8 w - - 0 60"
+      },
+      "title": "Сами: кто быстрее",
+      "hash": "d2efeef562f6e973a85e081b7e948c325fce909a6bd6692d4373b8a54f9798fe",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 60.h8Ф — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R07.L1#5",
+      "lessonId": "chess.R07.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/KP1k4/P1q5/8/8/8/8/8 w - - 7 92"
+      },
+      "title": "Сами: какая фигура?",
+      "hash": "8d45107c14a9cf8e540f6fc76911bae9894f17892b921ffde2930a77b32abdd6",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 92.b8К+ Крd6 93.Кxc6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R08.L1#1",
+      "lessonId": "chess.R08.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/5K2/7p/5kpP/8/8/8/8 w - g6 0 67"
+      },
+      "marks": {
+        "h5": "go",
+        "g6": "go",
+        "g5": "hit"
+      },
+      "title": "Пешка проскочила мимо",
+      "hash": "0817029c8eae5e723fdf3f5580c17169c8a80a5ae34c845452a4a3726aec8521",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 67.hxg6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R08.L1#2",
+      "lessonId": "chess.R08.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/5k2/6p1/6Pp/8/1K6/1P6/8 w - h6 0 45"
+      },
+      "marks": {
+        "g5": "go",
+        "h5": "hit"
+      },
+      "title": "В другую сторону",
+      "hash": "1781ac5b08a66ccfad7e3501b24c09ab13e0c85cfb565896559670a7bf1d9b84",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 45.gxh6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R08.L1#3",
+      "lessonId": "chess.R08.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/7p/p5pP/P4k2/2K5/8/8 w - g6 0 50"
+      },
+      "marks": {
+        "h5": "go"
+      },
+      "title": "Только сразу",
+      "hash": "5dc3516a339e2591c3bfabb4eb62a87cbf9fe1e24db2b17c0a9be509fb47e10a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 50.hxg6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R08.L1#4",
+      "lessonId": "chess.R08.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/2K5/8/ppP5/8/1k6/8/8 w - b6 0 50"
+      },
+      "title": "Сами: куда встать?",
+      "hash": "34897176a1be02bc76a484dc682255946f7d14d179ca7df4c6132a691a3ba414",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 50.cxb6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R08.L1#5",
+      "lessonId": "chess.R08.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7k/7p/p7/Ppp5/8/8/5pK1/8 w - b6 0 52"
+      },
+      "title": "Сами: две пешки рядом",
+      "hash": "d87738c2d8cf3e4b1bd8309c9baa3f36f8c019b90d685b17d4dcad1b5a8c6fa9",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 52.axb6 f1Ф+ 53.Крxf1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R09.L1#1",
+      "lessonId": "chess.R09.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/K7/8/8/8/8/5Q1p/7k w - - 0 73"
+      },
+      "marks": {
+        "f2": "go",
+        "f1": "go"
+      },
+      "title": "Мат или пат?",
+      "hash": "baa21a9ff16d31a1787cbe41d977b50bd054e22316c9f155523d7b65ade16062",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 73.Фf1# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 73.Фf1#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R09.L1#2",
+      "lessonId": "chess.R09.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/7p/5K1k/6p1/5PP1/8/8 w - - 0 55"
+      },
+      "marks": {
+        "f3": "go"
+      },
+      "title": "Одна пешка, два исхода",
+      "hash": "176506c5f4eb0a4021c7f1be32c8c79fdf4150db365a7131839a4616c2253b77",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 55.fxg4# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 55.fxg4#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R09.L1#3",
+      "lessonId": "chess.R09.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7k/5K2/6P1/8/4B3/8/8/7q w - - 0 66"
+      },
+      "marks": {
+        "g6": "go"
+      },
+      "title": "Жадность и пат",
+      "hash": "c881e297d1f92b8cf0293057ca96490117b8388fff06069a3befe6c50e5d8168",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 66.g7# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 66.g7#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R09.L1#4",
+      "lessonId": "chess.R09.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/8/p7/k1K5/1p6/PP6/8 w - - 0 63"
+      },
+      "title": "Сами: мат, а не пат",
+      "hash": "56c9f67f2f1d44c8eddd9124052a60098cf643b99edf5500c2213b88c6f6ee3f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 63.axb3# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 63.axb3#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R09.L1#5",
+      "lessonId": "chess.R09.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7k/7B/6K1/8/8/8/8/3q1R2 w - - 0 53"
+      },
+      "title": "Сами: не спешите брать",
+      "hash": "a85a2031a0d2412e76d0bab4ae588798bf6e5d1022f85ac5c77be24ac7025005",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 53.Лf8# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 1 при лучшей защите: 53.Лf8#"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R10.L1#1",
+      "lessonId": "chess.R10.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/6p1/1K4P1/4q3/5P2/4k3/8 w - - 2 79"
+      },
+      "marks": {
+        "f3": "go",
+        "e4": "hit"
+      },
+      "title": "Сколько стоит фигура",
+      "hash": "cd1d03c2643b958e623bea8527cc938bde750394be8bdfdaa01656515658b13f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 79.fxe4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R10.L1#2",
+      "lessonId": "chess.R10.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "5r1k/p1Q3p1/2q4p/8/2p5/7P/P5P1/7K w - - 0 33"
+      },
+      "marks": {
+        "c7": "go"
+      },
+      "title": "Ферзь не для пешек",
+      "hash": "8057789f95e8694ebc5352c30beb19b1c6fcb490ee9aa63e5c7e6532f36b2e8a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 33.Фxc6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R10.L1#3",
+      "lessonId": "chess.R10.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "7R/8/5K2/4p3/8/5P2/6k1/7q w - - 0 62"
+      },
+      "marks": {
+        "h8": "go",
+        "h1": "hit"
+      },
+      "title": "Выгодный размен",
+      "hash": "4b5890f4148eca4197978bbdc1af96c00e10aada6afe7968e9418c674833726c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 62.Лxh1 Крxh1 63.Крxe5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R10.L1#4",
+      "lessonId": "chess.R10.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "3B4/1k6/2b3R1/7p/4pp1P/2K2P2/6r1/8 w - - 2 39"
+      },
+      "title": "Сами: слон или ладья",
+      "hash": "570dd5d4c9dcc5442bf9183711861c3bd31c5769769a9c9528127fb453fdc070",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 39.Лxg2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R10.L1#5",
+      "lessonId": "chess.R10.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "3r4/1B3pkp/5Np1/8/3p2r1/8/5KP1/3R4 w - - 2 37"
+      },
+      "title": "Сами: посчитайте",
+      "hash": "295f3ecd07aeb078ca06368130b1f02d874448aef26e8c80c21d3e7bda61af05",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 37.Кxg4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R11.L1#1",
+      "lessonId": "chess.R11.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "6r1/3k4/8/3N4/8/5P2/5K2/8 w - - 10 66"
+      },
+      "marks": {
+        "d5": "go",
+        "f6": "go",
+        "g8": "hit"
+      },
+      "title": "Один ход — две цели",
+      "hash": "ac0d0e4614be40a81780aabf9fba6c4ef079ec4bbb6c2d3b118976666c2ef958",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 66.Кf6+ Крc6 67.Кxg8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R11.L1#2",
+      "lessonId": "chess.R11.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/8/1k1r4/8/1PP5/1K6/8/8 w - - 1 98"
+      },
+      "marks": {
+        "c4": "go",
+        "b6": "hit",
+        "d6": "hit"
+      },
+      "title": "Пешка тоже умеет",
+      "hash": "c8a66e672765036de40db05575022ba815ef28e946c06fbca4d7e7ec293e23be",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 98.c5+ Крc6 99.cxd6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R11.L1#3",
+      "lessonId": "chess.R11.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/pp6/8/4R3/k5b1/8/8/2K5 w - - 0 36"
+      },
+      "marks": {
+        "e5": "go",
+        "a4": "hit",
+        "g4": "hit"
+      },
+      "title": "Ладья между двумя",
+      "hash": "9080681a6f73b3a078f5154308e72d035c701747bf922303f4125f1823fdab70",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 36.Лe4+ Крa3 37.Лxg4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R11.L1#4",
+      "lessonId": "chess.R11.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "6k1/K7/1P4p1/8/6Bp/1r6/8/8 w - - 3 51"
+      },
+      "title": "Сами: слон",
+      "hash": "d6c2775198856bac066862f7e1aeaae04056d16f19900d583d5f5b30443dfb2a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 51.Сe6+ Крg7 52.Сxb3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.R11.L1#5",
+      "lessonId": "chess.R11.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/q7/8/PK6/1N1k4/8/8/8 w - - 1 58"
+      },
+      "title": "Сами: конь",
+      "hash": "00b3236b2a80a9a4c466369a0265f6a040dc7533bafff8262a7a6b1c19c48825",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 58.Кc6+ Крd5 59.Кxa7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.T01.L1#1",
+      "lessonId": "chess.T01.L1",
+      "step": 1,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "B7/8/2p2kp1/1p3p1p/1n5P/2P1K3/8/8 w - - 0 44"
+      },
+      "marks": {
+        "c3": "go",
+        "b4": "hit"
+      },
+      "title": "Кто без защиты?",
+      "hash": "20e53b316a431a797b7a3e2cc8b41ab323f99e9d70d441dbd03eaef9bbf0666b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 44.cxb4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.T01.L1#2",
+      "lessonId": "chess.T01.L1",
+      "step": 2,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/6p1/1k1bR2p/p7/K1P5/1P2P1P1/5r2/8 w - - 2 46"
+      },
+      "marks": {
+        "e6": "go"
+      },
+      "title": "Проверьте каждую цель",
+      "hash": "697d83f3078a3cae38c4189f879bc246a508defa8a577cc1e3765e3137109364",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 46.Лxd6+ — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.T01.L1#3",
+      "lessonId": "chess.T01.L1",
+      "step": 3,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "8/1p2k3/p1pR3p/P1P1r3/5K2/4p3/7P/8 w - - 4 45"
+      },
+      "marks": {
+        "f4": "go"
+      },
+      "title": "Король тоже берёт",
+      "hash": "41ad9b020aee836aca5d19a4660b2fe2b723141a02447fc4797dfc7cc1293a39",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 45.Крxe5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.T01.L1#4",
+      "lessonId": "chess.T01.L1",
+      "step": 4,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "6k1/p3b1pp/1p6/3N4/2K5/2P3r1/P7/5R2 w - - 0 34"
+      },
+      "title": "Сами: цель для коня",
+      "hash": "4bde887602003cd92fead235a23962a0a23553cc6082069f968946683c04d42c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 34.Кxe7+ — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "chess.T01.L1#5",
+      "lessonId": "chess.T01.L1",
+      "step": 5,
+      "game": "chess",
+      "position": {
+        "format": "fen",
+        "value": "r5k1/5ppp/6b1/3Q4/2p3K1/1r6/p7/R7 w - - 0 43"
+      },
+      "title": "Сами: найдите висячую",
+      "hash": "01ff8da8f70674983c7983c9b2e3bcee0fa8f9e5a89a24e7cb789ca9d10a02fe",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "chess.js@1.4.0"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "линия 43.Фxa8+ Лb8 44.Фxb8# — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "stockfish 19, depth 18, threads 1",
+          "note": "мат в 2 при лучшей защите: 43.Фxa8+ Лb8 44.Фxb8#"
         }
       ]
     },
@@ -1168,6 +3429,51 @@
   ],
   "lessons": [
     {
+      "id": "chess.R01.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "d5f2711120b6e6d7d6349b78a9cd54fe20884c5b66982e2f1f71acf21631289d"
+    },
+    {
+      "id": "chess.R02.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "edfcfcee858f8a87c03a7ed6a9e6dee591a01579639c6533cc1d250a9a7f5c01"
+    },
+    {
+      "id": "chess.R02.L2",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "f259e3dac68dcf4cabc8b0ba80f12b10cdc34c040d2dc50f589ae62e859de05e"
+    },
+    {
+      "id": "chess.R03.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "94e1ca8e1929cea147495e576265fa32d15b8ccf6753a3558b50968ecf089995"
+    },
+    {
+      "id": "chess.R04.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "e4422b079cfdfb0528119eda215f7e38b960041200dc22ff31662880e81701d2"
+    },
+    {
       "id": "chess.R05.L1",
       "status": "passed",
       "v5": {
@@ -1175,6 +3481,69 @@
         "result": "pass"
       },
       "hash": "167c64694927840b9c2eaa4a4bfb798bffe7381fab0b2c3372ba1f07fb76ad91"
+    },
+    {
+      "id": "chess.R06.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "557e78300ea993fc3799a028a57a7b1a790b71bb80b0692f779679949165f362"
+    },
+    {
+      "id": "chess.R07.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "ae998ba90ecdcce05ab67e41de9ee16aaed7b0ec413cabcb46c7ed9b20132b75"
+    },
+    {
+      "id": "chess.R08.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "bf8bb520c139af4b5c211a24a0f8b82ae5ee611b85fae98b177ed08f65479f68"
+    },
+    {
+      "id": "chess.R09.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "9415f3327651e680b0558dc44788f0a0f1724d3f68fee3ea254afe1e9816caaf"
+    },
+    {
+      "id": "chess.R10.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "e66b9274ca4c5f17c6bd319949adbb94492bb1deb5a2a891ce1cb90996d9fb72"
+    },
+    {
+      "id": "chess.R11.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "95b645cc56b9a4e12cf5fc1e3f14541a069412072220f115268162692b300058"
+    },
+    {
+      "id": "chess.T01.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "9c86de3dde8e619a5a1c04e0d10936630810e329198d2ecd9f9cd685c2821773"
     },
     {
       "id": "chess.T02.L1",

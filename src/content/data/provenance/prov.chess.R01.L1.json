@@ -1,0 +1,34 @@
+{
+  "id": "prov.chess.R01.L1",
+  "lessonId": "chess.R01.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.lichess-puzzles"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "lichess:CtI2H"
+    },
+    {
+      "step": 2,
+      "from": "lichess:6ZvMy"
+    },
+    {
+      "step": 3,
+      "from": "lichess:BRWOl"
+    },
+    {
+      "step": 4,
+      "from": "lichess:3mwOP"
+    },
+    {
+      "step": 5,
+      "from": "lichess:BnxiJ"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

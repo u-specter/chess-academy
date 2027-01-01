@@ -1,0 +1,76 @@
+{
+  "id": "chess.R02.L1",
+  "topic": "chess.R02",
+  "game": "chess",
+  "title": "Ладья, слон и ферзь",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Ладья ходит по прямой",
+      "text": "Ладья ходит по прямой: по вертикали или по горизонтали, на любое число полей. Перепрыгивать через фигуры нельзя. Чужую фигуру на своём пути ладья может взять: встать на её поле, а взятую фигуру снимают с доски. Ход белых. Ладья g3 по вертикали g доходит до чёрного ферзя на g1. Возьмите его.",
+      "position": { "format": "fen", "value": "8/8/8/8/8/6R1/p1K5/k5q1 w - - 0 64" },
+      "marks": { "g3": "go", "g1": "hit" },
+      "expected": [{ "line": ["g3g1"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Слон ходит по диагонали",
+      "text": "Слон ходит только по диагонали, на любое число полей, и тоже не перепрыгивает через фигуры. Поэтому слон всю партию остаётся на полях одного цвета. Ход белых. Проведите слона с a4 по диагонали на d7.",
+      "position": { "format": "fen", "value": "b2B4/8/6p1/5k2/B3nP2/4K3/8/8 w - - 6 61" },
+      "marks": { "a4": "go", "d7": "go" },
+      "expected": [{ "line": ["a4d7"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Ферзь: и ладья, и слон",
+      "text": "Ферзь — самая сильная фигура. Он ходит и как ладья, и как слон: по вертикали, по горизонтали и по диагонали. Ход белых. Ферзь c8 смотрит по диагонали на чёрного ферзя. Возьмите его.",
+      "position": { "format": "fen", "value": "2Q5/8/8/5q2/6pp/5k2/5P2/5K2 w - - 23 81" },
+      "marks": { "c8": "go" },
+      "expected": [{ "line": ["c8f5"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: ладья",
+      "text": "Ход белых. Какую фигуру чёрных может взять ладья? Возьмите её.",
+      "position": { "format": "fen", "value": "8/r3R3/k7/2B5/2Kp3P/8/1P6/6q1 w - - 10 62" },
+      "expected": [{ "line": ["e7a7"] }],
+      "mistakes": [],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: ферзь",
+      "text": "Ход белых. Проведите ферзя с d8 по диагонали до края доски — на вертикаль h. Этим ходом белые ставят мат.",
+      "position": { "format": "fen", "value": "3Q2K1/q7/6pk/8/2p5/8/8/8 w - - 0 62" },
+      "expected": [{ "line": ["d8h4"] }],
+      "mistakes": [
+        {
+          "move": "d8g5",
+          "reply": "h6g5",
+          "text": "На g5 ферзя берёт король. Нужно пройти на одно поле дальше — до края доски."
+        }
+      ],
+      "claims": [{ "kind": "mate", "moves": 1 }, { "kind": "only-move" }]
+    }
+  ],
+  "sources": [
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:4gfwJ" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:BFx6C" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:5GaLP" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:77tcd" },
+    { "sourceId": "src.lichess-puzzles", "locator": "lichess:C4F8F" }
+  ],
+  "provenanceId": "prov.chess.R02.L1",
+  "status": "draft"
+}

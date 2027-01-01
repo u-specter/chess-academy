@@ -1,0 +1,179 @@
+{
+  "id": "chess.T01.L1",
+  "topic": "chess.T01",
+  "game": "chess",
+  "title": "Незащищённая фигура",
+  "steps": [
+    {
+      "n": 1,
+      "mode": "example",
+      "title": "Кто без защиты?",
+      "text": "Незащищённую фигуру называют висячей: её можно взять бесплатно. Перед каждым ходом ищите такие фигуры — и у соперника, и у себя. Ход белых. Пешку c6 защищает конь b4, а самого коня не защищает никто. Возьмите его пешкой.",
+      "position": {
+        "format": "fen",
+        "value": "B7/8/2p2kp1/1p3p1p/1n5P/2P1K3/8/8 w - - 0 44"
+      },
+      "marks": {
+        "c3": "go",
+        "b4": "hit"
+      },
+      "expected": [
+        {
+          "line": [
+            "c3b4"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "a8c6",
+          "reply": "b4c6",
+          "text": "Пешку c6 защищал конь — он взял слона."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 2,
+      "mode": "guided",
+      "title": "Проверьте каждую цель",
+      "text": "Ход белых. Ладья e6 нападает на слона d6 и на пешку h6. Одна из целей защищена, другая — нет.",
+      "position": {
+        "format": "fen",
+        "value": "8/6p1/1k1bR2p/p7/K1P5/1P2P1P1/5r2/8 w - - 2 46"
+      },
+      "marks": {
+        "e6": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "e6d6"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "e6h6",
+          "reply": "g7h6",
+          "text": "Пешку h6 защищала пешка g7 — она взяла ладью."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 3,
+      "mode": "guided",
+      "title": "Король тоже берёт",
+      "text": "Ход белых. Чёрная ладья подошла к вашему королю вплотную. Проверьте, защищена ли она.",
+      "position": {
+        "format": "fen",
+        "value": "8/1p2k3/p1pR3p/P1P1r3/5K2/4p3/7P/8 w - - 4 45"
+      },
+      "marks": {
+        "f4": "go"
+      },
+      "expected": [
+        {
+          "line": [
+            "f4e5"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "d6c6",
+          "reply": "b7c6",
+          "text": "Пешку c6 защищала пешка b7 — она взяла ладью. А ладья e5 стояла без защиты."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 4,
+      "mode": "solo",
+      "title": "Сами: цель для коня",
+      "text": "Ход белых. Конь d5 нападает на слона и на пешку. Возьмите то, что не защищено.",
+      "position": {
+        "format": "fen",
+        "value": "6k1/p3b1pp/1p6/3N4/2K5/2P3r1/P7/5R2 w - - 0 34"
+      },
+      "expected": [
+        {
+          "line": [
+            "d5e7"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "d5b6",
+          "reply": "a7b6",
+          "text": "Пешку b6 защищала пешка a7 — она взяла коня."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "n": 5,
+      "mode": "solo",
+      "title": "Сами: найдите висячую",
+      "text": "Ход белых. У чёрных много фигур, но одна стоит без защиты и под боем вашего ферзя. Возьмите её и доведите дело до мата.",
+      "position": {
+        "format": "fen",
+        "value": "r5k1/5ppp/6b1/3Q4/2p3K1/1r6/p7/R7 w - - 0 43"
+      },
+      "expected": [
+        {
+          "line": [
+            "d5a8",
+            "b3b8",
+            "a8b8"
+          ]
+        }
+      ],
+      "mistakes": [
+        {
+          "move": "d5f7",
+          "reply": "g8f7",
+          "text": "Пешку f7 защищали король и слон. Ферзь за пешку — плохой размен."
+        },
+        {
+          "move": "a1a2",
+          "reply": "a8a2",
+          "text": "Пешку a2 защищала ладья a8 — она взяла вашу ладью."
+        }
+      ],
+      "claims": [
+        {
+          "kind": "mate",
+          "moves": 2
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:KX3aH"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:B1BaQ"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:x5ugT"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:OQpVt"
+    },
+    {
+      "sourceId": "src.lichess-puzzles",
+      "locator": "lichess:wNgFr"
+    }
+  ],
+  "provenanceId": "prov.chess.T01.L1",
+  "status": "draft"
+}
