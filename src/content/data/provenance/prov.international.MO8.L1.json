@@ -1,0 +1,35 @@
+{
+  "id": "prov.international.MO8.L1",
+  "lessonId": "international.MO8.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.fmjd-rules"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, проверка ответа соперника, единственный выигрывающий ход; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, проверка угрозы соперника, единственный лучший ход; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, обязательное взятие соперника открывает дамке три шашки; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, проверка ответа соперника, единственный выигрывающий ход; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, проверка ответа соперника на каждом ходу; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

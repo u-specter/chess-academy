@@ -4,6 +4,8 @@ import BoardGrid from '../../src/board/BoardGrid.vue';
 import ChessBoard from '../../src/chess/ChessBoard.vue';
 import { ChessPosition } from '../../src/chess/position';
 import { reloadSettings, updateSettings } from '../../src/lib/settings';
+import DraughtsBoard from '../../src/draughts/ui/DraughtsBoard.vue';
+import { startPosition } from '../../src/draughts';
 import * as sound from '../../src/lib/sound';
 
 afterEach(() => {
@@ -21,6 +23,21 @@ describe('доска и настройки', () => {
     updateSettings({ coordinates: false });
     await wrapper.vm.$nextTick();
     expect(wrapper.findAll('.tag').length).toBe(0);
+  });
+
+  it('доска 10×10 подписана номерами полей 1–50, без букв; 8×8 — буквами', async () => {
+    const big = mount(DraughtsBoard, { props: { position: startPosition('international'), label: 'т' } });
+    expect(big.findAll('.tag').length).toBe(50);
+    expect(big.get('[data-square="b10"] .tag').text()).toBe('1');
+    expect(big.get('[data-square="e5"] .tag').text()).toBe('28');
+    expect(big.get('[data-square="i1"] .tag').text()).toBe('50');
+    expect(big.find('.tag--file').exists()).toBe(false);
+    updateSettings({ coordinates: false });
+    await big.vm.$nextTick();
+    expect(big.findAll('.tag').length).toBe(0);
+    updateSettings({ coordinates: true });
+    const small = mount(DraughtsBoard, { props: { position: startPosition('russian'), label: 'т' } });
+    expect(small.get('[data-square="a1"] .tag--file').text()).toBe('a');
   });
 
   it('шахматная доска без темы в props берёт тему из настроек, явная тема важнее', async () => {

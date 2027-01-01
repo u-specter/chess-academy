@@ -1,0 +1,35 @@
+{
+  "id": "prov.international.MO4.L1",
+  "lessonId": "international.MO4.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.fmjd-rules"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, ход дамки по статье 3.9, взятие по статье 4.3; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, выбор поля после взятия по статье 4.3; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, серия взятий дамкой по статье 4.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, выбор поля поворота по статьям 4.3 и 4.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, серия из пяти взятий дамкой по статье 4.6; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

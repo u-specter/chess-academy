@@ -1,0 +1,35 @@
+{
+  "id": "prov.russian.RO8.L1",
+  "lessonId": "russian.RO8.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.minsport-2022"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, выигрыш по 6.1.7: у соперника нет шашек; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, выигрыш по 6.1.7: шашки заперты; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, выигрыш по 6.1.7: заперты две шашки; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, ничейное окончание дамка против дамки, 6.1.8.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, выигрыш по 6.1.7: последняя шашка заперта; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

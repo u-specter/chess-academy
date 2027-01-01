@@ -252,7 +252,7 @@
     "goal": "расставлять шашки и называть любое поле от a1 до h8",
     "level": "L0",
     "requires": [],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO1.L1"],
     "status": "draft"
   },
   {
@@ -265,7 +265,7 @@
     "requires": [
       "russian.RO1"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO2.L1"],
     "status": "draft"
   },
   {
@@ -300,7 +300,7 @@
     "requires": [
       "russian.RO3"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO4.L1"],
     "practice": {
       "source": "generated",
       "motifs": [
@@ -320,7 +320,7 @@
     "requires": [
       "russian.RO4"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO5.L1"],
     "practice": {
       "source": "generated",
       "motifs": [
@@ -340,7 +340,7 @@
     "requires": [
       "russian.RO5"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO6.L1"],
     "practice": {
       "source": "generated",
       "motifs": [
@@ -360,7 +360,7 @@
     "requires": [
       "russian.RO5"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO7.L1"],
     "status": "draft"
   },
   {
@@ -373,7 +373,7 @@
     "requires": [
       "russian.RO5"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO8.L1"],
     "status": "draft"
   },
   {
@@ -386,7 +386,7 @@
     "requires": [
       "russian.RO4"
     ],
-    "lessonIds": [],
+    "lessonIds": ["russian.RO9.L1"],
     "status": "draft"
   },
   {
@@ -397,7 +397,7 @@
     "goal": "находить поле по номеру и записывать ход",
     "level": "М1",
     "requires": [],
-    "lessonIds": [],
+    "lessonIds": ["international.MO1.L1"],
     "status": "draft"
   },
   {
@@ -410,7 +410,7 @@
     "requires": [
       "international.MO1"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO2.L1"],
     "practice": {
       "source": "generated",
       "motifs": [
@@ -453,7 +453,7 @@
     "requires": [
       "international.MO3"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO4.L1"],
     "practice": {
       "source": "generated",
       "motifs": [
@@ -473,7 +473,7 @@
     "requires": [
       "international.MO4"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO5.L1"],
     "status": "draft"
   },
   {
@@ -486,7 +486,7 @@
     "requires": [
       "international.MO4"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO6.L1"],
     "status": "draft"
   },
   {
@@ -499,7 +499,7 @@
     "requires": [
       "international.MO5"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO7.L1"],
     "status": "draft"
   },
   {
@@ -512,7 +512,7 @@
     "requires": [
       "international.MO3"
     ],
-    "lessonIds": [],
+    "lessonIds": ["international.MO8.L1"],
     "status": "draft"
   }
 ]

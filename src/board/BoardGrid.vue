@@ -20,9 +20,11 @@ const props = withDefaults(
     orientation?: Orientation;
     marks?: Partial<Record<Square, Mark>>;
     interactive?: boolean;
+    /** Подписи полей вместо букв и цифр на краю: на доске 10×10 — номера 1–50 (FMJD 2.6). */
+    squareTags?: Partial<Record<Square, string>> | null;
     targetsOf?: (from: Square) => Square[];
   }>(),
-  { theme: 'wood', orientation: 'white', marks: () => ({}), interactive: false, targetsOf: () => [] },
+  { theme: 'wood', orientation: 'white', marks: () => ({}), interactive: false, squareTags: null, targetsOf: () => [] },
 );
 
 const emit = defineEmits<{
@@ -63,8 +65,8 @@ const cells = computed(() =>
       dark: isDarkSquare(square),
       mark: shownMarks.value[square] ?? null,
       piece: props.pieces[square] ?? null,
-      rankTag: col === 0 ? String(rank) : '',
-      fileTag: row === props.n - 1 ? 'abcdefghij'.charAt(file) : '',
+      rankTag: props.squareTags ? (props.squareTags[square] ?? '') : col === 0 ? String(rank) : '',
+      fileTag: !props.squareTags && row === props.n - 1 ? 'abcdefghij'.charAt(file) : '',
     };
   }),
 );

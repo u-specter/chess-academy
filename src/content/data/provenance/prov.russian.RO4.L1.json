@@ -1,0 +1,35 @@
+{
+  "id": "prov.russian.RO4.L1",
+  "lessonId": "russian.RO4.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.minsport-2022"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, серия из двух взятий по 6.1.5.5; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, серия из трёх взятий с поворотами и ходом назад по 6.1.5.5; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, выбор пути по 6.1.5.14; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, выбор пути по 6.1.5.14: меньшее взятие лучше; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, серия из трёх взятий по 6.1.5.5; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

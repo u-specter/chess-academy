@@ -14,7 +14,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIRS, boardSize, isForward, isPromotionSquare, numToCoord, raysFrom, squareCount } from '../src/draughts/board';
 import { allCaptureSequences } from '../src/draughts/captures';
-import { applyMove, legalMoves, legalSequences, moveKey, moveToText, parseFen, toFen } from '../src/draughts/index';
+import { algToSquare, applyMove, legalMoves, legalSequences, moveKey, moveToText, parseFen, toFen } from '../src/draughts/index';
 import type { Color, Move, Piece, Position, Variant } from '../src/draughts/types';
 import { fenFromAlgebraic } from '../src/draughts/ui/setup';
 import { DRAUGHTS_MOTIFS } from '../src/puzzles/motifs-draughts';
@@ -478,7 +478,7 @@ function designPuzzle(variant: Variant): DraughtsPuzzle {
     rating: 1000,
     motif: 'sacrifice-double',
     task: 'Белые начинают и выигрывают шашку.',
-    hint: 'Бить обязательно. Отдайте шашку так, чтобы чёрная встала на c3.',
+    hint: `Бить обязательно. Отдайте шашку так, чтобы чёрная встала на ${variant === 'russian' ? 'c3' : algToSquare(variant, 'c3')}.`,
     source: { kind: 'design' },
   };
 }

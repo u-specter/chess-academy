@@ -1,0 +1,35 @@
+{
+  "id": "prov.international.MO2.L1",
+  "lessonId": "international.MO2.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.fmjd-rules"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, обязательное взятие по статье 4.2; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, взятие назад по статье 4.1; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, серия взятий простой по статье 4.5; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, обязательное взятие по статьям 4.1–4.5: один из четырёх ходов проигрывает две шашки; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, серия из четырёх взятий назад по статьям 4.1 и 4.5; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

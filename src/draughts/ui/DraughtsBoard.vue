@@ -2,7 +2,8 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import BoardGrid from '../../board/BoardGrid.vue';
 import type { BoardMove, Mark, Orientation } from '../../board/types';
-import { boardSize } from '../board';
+import { boardSize, squareCount } from '../board';
+import { squareToAlg } from '../notation';
 import { stepBetween } from '../step';
 import { playSound } from '../../lib/sound';
 import type { IllegalReason, Move, Position } from '../types';
@@ -60,6 +61,12 @@ watch(
 );
 
 const n = computed(() => boardSize(props.position.variant));
+/** Международные шашки пишут номерами полей (FMJD 2.6, 8.2), поэтому на доске номера, а не буквы. */
+const squareTags = computed(() => {
+  const { variant } = props.position;
+  if (variant !== 'international') return null;
+  return Object.fromEntries(Array.from({ length: squareCount(variant) }, (_, i) => [squareToAlg(variant, i + 1), String(i + 1)]));
+});
 const pieces = computed(() => boardPieces(props.position, partial.value));
 const ghosts = computed(() => ghostSquares(props.position, partial.value));
 const allMarks = computed<Partial<Record<string, Mark>>>(() => ({
@@ -115,6 +122,7 @@ function piece(code: string, square: string): { code: string; ghost: boolean } {
     :marks="allMarks"
     :orientation="orientation"
     :interactive="interactive"
+    :square-tags="squareTags"
     :targets-of="targetsOf"
     @move="onMove"
     @reject="onReject"

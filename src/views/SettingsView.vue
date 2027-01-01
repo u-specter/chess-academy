@@ -138,7 +138,7 @@ onMounted(loadGoal);
             v-model="coordinates"
             data-testid="setting-coordinates"
             title="Координаты"
-            note="Буквы и цифры полей на краю доски"
+            note="Буквы и цифры на краю доски, на доске 10×10 — номера полей"
           />
         </section>
 

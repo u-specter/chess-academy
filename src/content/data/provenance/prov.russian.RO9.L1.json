@@ -1,0 +1,35 @@
+{
+  "id": "prov.russian.RO9.L1",
+  "lessonId": "russian.RO9.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.minsport-2022"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, запись тихого хода по 6.1.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, запись взятия по 6.1.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, сокращённая запись по 6.1.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, неоднозначное взятие: пишут все поля поворота, 6.1.6; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, неоднозначное взятие: пишут все поля поворота, 6.1.6; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

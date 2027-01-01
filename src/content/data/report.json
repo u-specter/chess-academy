@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T07:06:37.977Z",
+  "checkedAt": "2027-01-01T08:06:10.119Z",
   "tools": [
     "Stockfish 19",
     "chess.js@1.4.0",
@@ -3046,6 +3046,381 @@
       ]
     },
     {
+      "ref": "international.MO1.L1#1",
+      "lessonId": "international.MO1.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W46,47,48,49,50,41,42,43,44,45,36,37,38,39,40,31,32,33,34,35:B18"
+      },
+      "marks": {
+        "d4": "go",
+        "e5": "go"
+      },
+      "title": "50 полей и 50 номеров",
+      "hash": "e8535705f7320cffee7293a8b79c5595ee687cb4890d800051861e54fa5ebff0",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d4-e5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO1.L1#2",
+      "lessonId": "international.MO1.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W46,47,48,49,50,41,42,43,44,45,36,37,38,39,40,31,32,33,34,35:B18"
+      },
+      "marks": {
+        "h4": "go"
+      },
+      "title": "Найдите поле",
+      "hash": "e842f32eda27a28c8bb5b91310dcb5a501d6ee0922cf93e32ee3aec24910d1a2",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h4-g5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO1.L1#3",
+      "lessonId": "international.MO1.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "B:W32:B16,17,18,19,20,11,12,13,14,15,6,7,8,9,10,1,2,3,4,5"
+      },
+      "marks": {
+        "e7": "go"
+      },
+      "title": "Чёрные стоят на 1–20",
+      "hash": "522d27e3b33a75baa4b5d0f3cba86d8a45153da867e8f4ae6936f6047a6177c0",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e7-f6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO1.L1#4",
+      "lessonId": "international.MO1.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W16,34,47:B6,19,20,29"
+      },
+      "title": "Взятие — через x",
+      "hash": "21cea9fc4528b00500162050f20b352c517ba5656f0e16a453efe8e64eae85cd",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h4:f6:h8:j6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO1.L1#5",
+      "lessonId": "international.MO1.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W33,38,42,48:B14"
+      },
+      "title": "Без подсказок",
+      "hash": "c894a3879d39c41f402b54a79e9150cbfd4f510bc5a6b5124c1bb5e516415ce4",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f4-g5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO2.L1#1",
+      "lessonId": "international.MO2.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W33,48:B29,4"
+      },
+      "marks": {
+        "f4": "go",
+        "h6": "go",
+        "g5": "hit"
+      },
+      "title": "Бить обязательно",
+      "hash": "774a18a75f4198e967a2cdb1d9810cee9ec8711a5e9d5194f8a9c208a1196280",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f4:h6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO2.L1#2",
+      "lessonId": "international.MO2.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W24,48:B29,4"
+      },
+      "marks": {
+        "h6": "go",
+        "g5": "hit"
+      },
+      "title": "Назад тоже бьют",
+      "hash": "6d67433bdf2c809e29cd9c0344d9235282336aa154704ac82da2315d46753047",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:f4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO2.L1#3",
+      "lessonId": "international.MO2.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W36,45:B18,20,24,29,40"
+      },
+      "marks": {
+        "j2": "go",
+        "i3": "hit",
+        "g5": "hit",
+        "e7": "hit"
+      },
+      "title": "Бьём дальше",
+      "hash": "4ad6b72942619f493b2225b8ed0ba55955cd3b8845b874444f73afb6055665b2",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия j2:h4:f6:d8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO2.L1#4",
+      "lessonId": "international.MO2.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W32,37,41:B26"
+      },
+      "title": "Не подставьтесь",
+      "hash": "0b1687038ecc9dbe72376206ce4a404419f83ce5aeb32abfea4fbbe001b3f5fa",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d4-e5 — лучшие ходы обеих сторон; линия d4-c5 — лучшие ходы обеих сторон; линия b2-a3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO2.L1#5",
+      "lessonId": "international.MO2.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W13,23:B19,30,39,40"
+      },
+      "title": "Четыре за один ход",
+      "hash": "dcf4526b9db8d1974ad7dc34129610951f21a807acb400ff5724226a0a598d88",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f8:h6:j4:h2:f4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
       "ref": "international.MO3.L1#1",
       "lessonId": "international.MO3.L1",
       "step": 1,
@@ -3228,6 +3603,1352 @@
           "result": "pass",
           "by": "draughts-search, 8 полуходов (контроль 6)",
           "note": "линия g3:e5:g7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO4.L1#1",
+      "lessonId": "international.MO4.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK46:B25"
+      },
+      "marks": {
+        "a1": "go",
+        "g7": "go"
+      },
+      "title": "Дамка ходит далеко",
+      "hash": "c423d32dc23b228708a3c7c35c25d346220b98c883263d14f414393aa5a2d162",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a1-g7 j6-i5 g7:j4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO4.L1#2",
+      "lessonId": "international.MO4.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK19:B28,33"
+      },
+      "marks": {
+        "g7": "go",
+        "e5": "hit"
+      },
+      "title": "Где остановиться",
+      "hash": "a90ba2e017637cc2b24a00981f66fd7c8821ad2df141f758d9efee0ec645d5c4",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g7:d4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 19x32 (выигрыш за 5 полуход.), второй 19x37 (0)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO4.L1#3",
+      "lessonId": "international.MO4.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK24,34:B12,13,23,37,43"
+      },
+      "marks": {
+        "h6": "go",
+        "f8": "hit",
+        "d8": "hit",
+        "c3": "hit",
+        "f2": "hit"
+      },
+      "title": "Серия с поворотами",
+      "hash": "f0477257a57b1c0d4af9b5e11557b16363e5c844f650b529393e5016a816520f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:e9:a5:e1:g3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO4.L1#4",
+      "lessonId": "international.MO4.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK5:B19,39,40"
+      },
+      "title": "Нужное поле поворота",
+      "hash": "28dd139731fb4998e7dbcdfd4085b3ebf02f26f3571ec24858fb17cb475f3066",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия j10:e5:h2:j4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO4.L1#5",
+      "lessonId": "international.MO4.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK3:B9,11,27,42,43"
+      },
+      "title": "Пять шашек",
+      "hash": "0295d2f1eba2530248797df41e405d0ecc0e65ae6ce1377dbe9ec6929914d929",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f10:j6:e1:b4:d6:a9 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO5.L1#1",
+      "lessonId": "international.MO5.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W12:B8,14"
+      },
+      "marks": {
+        "d8": "go",
+        "f10": "go",
+        "e9": "hit"
+      },
+      "title": "Остановилась — стала дамкой",
+      "hash": "1fa7a9d4199622deecf3284ad2d41918b2ec26a5667cdf60b304e270e28476f6",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d8:f10 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO5.L1#2",
+      "lessonId": "international.MO5.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W13,36:B7,9,10,27,28"
+      },
+      "marks": {
+        "f8": "go",
+        "g9": "hit",
+        "i9": "hit"
+      },
+      "title": "Прошла мимо — осталась простой",
+      "hash": "792227d287bf04e751821001a76ff85509d531babb19057393d471a4802199ad",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f8:h10:j8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO5.L1#3",
+      "lessonId": "international.MO5.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W9,32,45:B3,8"
+      },
+      "marks": {
+        "g9": "go",
+        "h10": "go"
+      },
+      "title": "Спасите шашку",
+      "hash": "2c5a4addcc399a510e7e632fdc4d0e817dc32d3588e008bc90ea05ddc8f34c02",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g9-h10 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 9-4 (выигрыш за 9 полуход.), второй 32-27 (0)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO5.L1#4",
+      "lessonId": "international.MO5.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W15,41:B6,9,10,23"
+      },
+      "title": "Дамка или простая?",
+      "hash": "f8d230efd743ed2cb7ea510ccce6a0b664e83f615997c615e9c8f348bfad21a1",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия j8:h10:f8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO5.L1#5",
+      "lessonId": "international.MO5.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W15:B10,22,28"
+      },
+      "title": "Превратитесь и бейте",
+      "hash": "dc11fb2b79421d984b22920f6925b179c6ededff226c7d94829f13c52abfe182",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия j8:h10 d6-c5 h10:b4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO6.L1#1",
+      "lessonId": "international.MO6.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK8:B19,20,29,42"
+      },
+      "marks": {
+        "e9": "go",
+        "h6": "go",
+        "f4": "go",
+        "c1": "go",
+        "g7": "hit",
+        "g5": "hit",
+        "d2": "hit"
+      },
+      "title": "Побитая ещё стоит",
+      "hash": "f6272b6a965c5a741dbff1ae148b25981e9ec111d84e38d5680b956b5abe3a39",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e9:h6:f4:c1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO6.L1#2",
+      "lessonId": "international.MO6.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK2:B9,11,17,21,28"
+      },
+      "marks": {
+        "d10": "go",
+        "b8": "hit",
+        "b6": "hit",
+        "e5": "hit",
+        "g9": "hit"
+      },
+      "title": "Поле занято",
+      "hash": "ae97628f3051dbb2ac52561a2a51a1ea83d327f080b2044f7abbb8bd148f4d0f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d10:a7:d4:h8:f10 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO6.L1#3",
+      "lessonId": "international.MO6.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W26,K46:B7,11,18,32,34"
+      },
+      "marks": {
+        "a1": "go",
+        "d4": "hit",
+        "e7": "hit",
+        "c9": "hit"
+      },
+      "title": "Дорога закрыта",
+      "hash": "f50e90f2d5b5bf1e5f5eba6f85191d8c3b777ad45a6380ec8ee68865bef360e3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a1:f6:d8:b10 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO6.L1#4",
+      "lessonId": "international.MO6.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W26,K30:B10,18,33,38,39"
+      },
+      "title": "Почему она уцелела?",
+      "hash": "a721ebcbc24a0a8453ece55ea4f9e00329ef1739152253f482df4113b34fdf41",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i5:f2:c5:h10:j8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO6.L1#5",
+      "lessonId": "international.MO6.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W29,35,40,43,44,47:BK20"
+      },
+      "title": "Ловушка для дамки",
+      "hash": "df75049738e56f220bb470c4d66a563a75da828ee54f7723fb7237da33e82d4f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i3-h4 i7:e3:g1:i3 h4:j2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 40-34 (выигрыш за 3 полуход.), второй 29-23 (+2)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO7.L1#1",
+      "lessonId": "international.MO7.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W37:B32,23"
+      },
+      "marks": {
+        "c3": "go",
+        "e5": "go",
+        "g7": "go",
+        "d4": "hit",
+        "f6": "hit"
+      },
+      "title": "Взять всё",
+      "hash": "d0742c09c464a7ab0293941e3b95285aca799e9f5951d801062c1173d7a03388",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c3:e5:g7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO7.L1#2",
+      "lessonId": "international.MO7.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W37,41,42:B26,31"
+      },
+      "marks": {
+        "b4": "go",
+        "a3": "go"
+      },
+      "title": "Запереть",
+      "hash": "f5ebdf475464481cce237ded6e897b98d67f674c3def9e4f0eebfef11d657f0a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b2-a3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 41-36 (выигрыш за 1 полуход.), второй 37-32 (−2)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO7.L1#3",
+      "lessonId": "international.MO7.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W8,29,39,49:B44,45"
+      },
+      "marks": {
+        "j2": "go",
+        "h2": "hit"
+      },
+      "title": "Выберите взятие",
+      "hash": "e3cecf8c7c524d3cab0929f88d4fd32c6757c2ea3e3eac2e6b3e813aea69b4ea",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g3:i1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 39x50 (выигрыш за 1 полуход.), второй 49x40 (+1)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO7.L1#4",
+      "lessonId": "international.MO7.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK50:BK6"
+      },
+      "title": "Ничья",
+      "hash": "6a15823ccc0c31f516b5aa2f075bf1bb98a63a41d1e77790e241cfc736116325",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i1-j2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 50-45 (0), второй 50-11 (проигрыш за 2 полуход.)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO7.L1#5",
+      "lessonId": "international.MO7.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W19,34,37,50:B22,32,45"
+      },
+      "title": "Победа одним взятием",
+      "hash": "10098844507ee999b509bab8d136e07f25187624382b3616aa06d5ab4131f1f6",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c3:e5:c7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO8.L1#1",
+      "lessonId": "international.MO8.L1",
+      "step": 1,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W24,30:B14"
+      },
+      "marks": {
+        "i5": "go",
+        "j6": "go"
+      },
+      "title": "Сначала — ответ соперника",
+      "hash": "a6ef3704d4dd761ecab8bc79de428dad84102158bfd006bbd68ac7d1a36f7507",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i5-j6 h8-g7 h6:f8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 30-25 (выигрыш за 3 полуход.), второй 24-19 (0)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO8.L1#2",
+      "lessonId": "international.MO8.L1",
+      "step": 2,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W9,36,37:B1,4,19,22"
+      },
+      "marks": {
+        "g9": "go",
+        "h10": "go"
+      },
+      "title": "Что уже под боем?",
+      "hash": "62eb26551ca9c859771edf20051f7d982ba0b315cdc205c5cbf74fcda2d00500",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g9-f10 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 9-3 (+1), второй 36-31 (−2)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO8.L1#3",
+      "lessonId": "international.MO8.L1",
+      "step": 3,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W10,19,24,30:B14,38,40"
+      },
+      "marks": {
+        "i9": "go",
+        "j10": "go"
+      },
+      "title": "Отдать, чтобы взять больше",
+      "hash": "fd90c2accc7c2ecd9b46c4cd3a496d54219b5ce67f0265f21fb06a472b41375b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i9-j10 h8:f6 j10:d4:g1:j4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 10-5 (выигрыш за 3 полуход.), второй 10-4 (+2)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO8.L1#4",
+      "lessonId": "international.MO8.L1",
+      "step": 4,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W8,39,41:B36"
+      },
+      "title": "Не спешите в дамки",
+      "hash": "e0b219d6189f2dab417e9fda6e6536066630190c1e43be4f28934aaf7f989173",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b2-c3 a3-b2 c3:a1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 41-37 (выигрыш за 3 полуход.), второй 39-34 (+1)"
+        }
+      ]
+    },
+    {
+      "ref": "international.MO8.L1#5",
+      "lessonId": "international.MO8.L1",
+      "step": 5,
+      "game": "international",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W22,37,40:B35,36"
+      },
+      "title": "Думаем на каждом ходу",
+      "hash": "e2908c8aac8a8f94debcaf7fe8426046fdff828e4b44e3617a3678bae7f80de3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия i3-h4 j4-i3 h4:j2 a3-b2 c3:a1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: 40-34 (выигрыш за 5 полуход.), второй 22-17 (−1)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO1.L1#1",
+      "lessonId": "russian.RO1.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W29,30,31,32,25,26,27,28,21,22,23,24:B10"
+      },
+      "marks": {
+        "c3": "go",
+        "d4": "go"
+      },
+      "title": "Расстановка белых",
+      "hash": "2cdec32faf93aeda7e5c44e7f0c888f3bae5db9171c02170fd9374c3ba133853",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c3-d4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO1.L1#2",
+      "lessonId": "russian.RO1.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W19,30,31,17:B1"
+      },
+      "marks": {
+        "f4": "go"
+      },
+      "title": "Найдите поле",
+      "hash": "326034b7907f087fa3531d5ad70714402b33db18e145c15816f99d13b6a7425c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f4-g5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO1.L1#3",
+      "lessonId": "russian.RO1.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W29,30,31,32,25,26,27,28,21,22,23,24:B7"
+      },
+      "marks": {
+        "g3": "go"
+      },
+      "title": "Кто может начать",
+      "hash": "87a1aec472411213114af8b580f59e76c0a5ead61810f700ab6a3cba5d0cd04e",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g3-h4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO1.L1#4",
+      "lessonId": "russian.RO1.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "B:W18:B1,2,3,4,5,6,7,8,9,10,11,12"
+      },
+      "title": "Теперь вы играете чёрными",
+      "hash": "517d2c266e9afe08c17d5b3e219c3b5953546d22535d29aae8c15c13d0395a7a",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b6-a5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO1.L1#5",
+      "lessonId": "russian.RO1.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W18,31,32,28:B5"
+      },
+      "title": "Две шашки — одно поле",
+      "hash": "0cee1009bce5ca761c618b739675449afe97ddd3e97f60f3b1ce78ff9caa4c78",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e1-f2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO2.L1#1",
+      "lessonId": "russian.RO2.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK29,32:B5"
+      },
+      "marks": {
+        "a1": "go",
+        "b2": "go",
+        "c3": "go",
+        "d4": "go",
+        "e5": "go",
+        "f6": "go",
+        "g7": "go",
+        "h8": "go"
+      },
+      "title": "Большая дорога",
+      "hash": "383113b0d525d6dd6eb5e1cb371cd2f4ee499ef75c93105fdcbf823bcc9ee2bd",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a1-h8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO2.L1#2",
+      "lessonId": "russian.RO2.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK26,28:B5"
+      },
+      "marks": {
+        "g1": "go",
+        "f2": "go",
+        "e3": "go",
+        "d4": "go",
+        "c5": "go",
+        "b6": "go"
+      },
+      "title": "Двойник",
+      "hash": "82d05bd9262247e3aca6e96bcfc3a31ff0ebdd364859e2ce83825fb560a7fa3e",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d2-e3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO2.L1#3",
+      "lessonId": "russian.RO2.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK13,32:B5"
+      },
+      "marks": {
+        "a3": "go",
+        "f8": "go"
+      },
+      "title": "Тройник",
+      "hash": "67b600e67f6f20fd66533e1d5c11660aa8387f47b2a0eab973bd96c73ce242c4",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a5-b4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO2.L1#4",
+      "lessonId": "russian.RO2.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK4,30:B5"
+      },
+      "title": "Косяк",
+      "hash": "38a93431df01b1650c7ca01c28b9e2a2227c8df55b1537dcc079cf818dbdbe01",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h8-f6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO2.L1#5",
+      "lessonId": "russian.RO2.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK31,32:B5"
+      },
+      "title": "Без подсказок",
+      "hash": "c91a68dd163d5985098de32bdc3726548f043a9601bd5c61d4dd35ca00982749",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e1-c3 — лучшие ходы обеих сторон"
         },
         {
           "id": "V4-claims",
@@ -3425,6 +5146,1162 @@
           "note": "утверждений нет"
         }
       ]
+    },
+    {
+      "ref": "russian.RO4.L1#1",
+      "lessonId": "russian.RO4.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W22,32:B18,11,5"
+      },
+      "marks": {
+        "c3": "go",
+        "e5": "go",
+        "g7": "go",
+        "d4": "hit",
+        "f6": "hit"
+      },
+      "title": "Бьём дальше",
+      "hash": "529c2ebce1e08fd7424cb392f5079563454d592355b6a617d280a6c3a18afdec",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c3:e5:g7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO4.L1#2",
+      "lessonId": "russian.RO4.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W23,27:B9,15,16,24"
+      },
+      "marks": {
+        "f2": "go",
+        "g3": "hit",
+        "g5": "hit",
+        "e5": "hit"
+      },
+      "title": "С поворотами",
+      "hash": "ff1d337a0e94bde0f4338b5a652f6924da71f19ebe3b4c05a76feee075c02bb3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f2:h4:f6:d4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO4.L1#3",
+      "lessonId": "russian.RO4.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W7,15:B10,12,18"
+      },
+      "marks": {
+        "e7": "go",
+        "e5": "go"
+      },
+      "title": "Три пути",
+      "hash": "4bb730588a6122cf0a5e7ae3141b3b48770cbd70911ee4f2195fba9a0950e146",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e7:c5:e3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: e7:c5:e3 (выигрыш за 7 полуход.), второй e5:c7 (+2)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO4.L1#4",
+      "lessonId": "russian.RO4.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W18,19,27:B14,15,21"
+      },
+      "title": "Больше — не всегда лучше",
+      "hash": "8553ca7432ff27b88ce2bdaebcf2efd270eb806179378eda06b40fdf1aab4506",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d4:f6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: d4:f6 (+1), второй d4:b6 (−3)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO4.L1#5",
+      "lessonId": "russian.RO4.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W7,26,29:B1,18,19,25"
+      },
+      "title": "До конца",
+      "hash": "8e90d26dcc72d9fb270e71649a64ec31bef60505c63cebe885476d1ba92493fe",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a1:c3:e5:g3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO5.L1#1",
+      "lessonId": "russian.RO5.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W5:B6,13"
+      },
+      "marks": {
+        "a7": "go",
+        "b8": "go"
+      },
+      "title": "Простая становится дамкой",
+      "hash": "85b23079ea9bf541fdc2a60708910dd875254a502855c848de2b59adefb58ce8",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a7-b8 c7-d6 b8:e5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO5.L1#2",
+      "lessonId": "russian.RO5.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK29:B20"
+      },
+      "marks": {
+        "a1": "go",
+        "e5": "go"
+      },
+      "title": "Дамка ходит далеко",
+      "hash": "90fb4ceb4eaf09ebb91575739ae308411d3fd6a237f1a9b9d9e3094fac2d49e3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия a1-e5 h4-g3 e5:h2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO5.L1#3",
+      "lessonId": "russian.RO5.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK12:B19,24"
+      },
+      "marks": {
+        "h6": "go",
+        "f4": "hit"
+      },
+      "title": "Где остановиться",
+      "hash": "9937b4609e46f3968c248075ccfba286e193623aab8f08d096a9e41db3ad5dae",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:e3 g3-f2 e3:g1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO5.L1#4",
+      "lessonId": "russian.RO5.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK20:B5,19"
+      },
+      "title": "Не дайте пройти",
+      "hash": "a0535ffa2f2d2a6522497158418b8c09ec73571232e2faface8299e1659fd663",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h4-f2 f4-g3 f2:h4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: h4-f2 (выигрыш за 9 полуход.), второй h4-f6 (−1)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO5.L1#5",
+      "lessonId": "russian.RO5.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK24:B9,10,16,19"
+      },
+      "title": "Серия дамкой",
+      "hash": "587e13354ab63aec61f986352b87914a295f1f734673c4b8892541faead38a8c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g3:e5:c7:a5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO6.L1#1",
+      "lessonId": "russian.RO6.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W12:B7,8,24"
+      },
+      "marks": {
+        "h6": "go",
+        "f8": "go",
+        "d6": "go",
+        "h2": "go",
+        "g7": "hit",
+        "e7": "hit",
+        "g3": "hit"
+      },
+      "title": "Стала дамкой — бьёт дальше",
+      "hash": "479150432ffedf677852d1ee6ed7f61cb6cf55ccded2ba41d4adede6a21f7aeb",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:f8:d6:h2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO6.L1#2",
+      "lessonId": "russian.RO6.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W6:B11,15"
+      },
+      "marks": {
+        "c7": "go",
+        "d8": "go"
+      },
+      "title": "Дошла тихо — ход окончен",
+      "hash": "7235a58d739136c95629dbaba06d4e3e545066c12e05e36a8454f0a27f581942",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c7-d8 f6-g5 d8:h4 — лучшие ходы обеих сторон на глубине 8; на глубине 6 вывод другой: перебор на 6 полуходов не различает ход c7-d8 и c7-b8 (оба +2)"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: c7-d8 (выигрыш за 9 полуход.), второй c7-b8 (+1)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO6.L1#3",
+      "lessonId": "russian.RO6.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W12,15,18:B6,8,9,10"
+      },
+      "marks": {
+        "h6": "go",
+        "g7": "hit",
+        "d6": "hit",
+        "b6": "hit"
+      },
+      "title": "Один ход — три шашки",
+      "hash": "a7a60d905259dc160398c33d70f6c6f90297ecc98bb69217e52f960b7c1f3e94",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:f8:c5:a7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO6.L1#4",
+      "lessonId": "russian.RO6.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W8,23:B6,22"
+      },
+      "title": "Какое поле выбрать",
+      "hash": "730e406de5341646d67e1a04812975611a19bf91e5a4f401c65d514cc9258186",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g7-h8 c3-b2 h8:a1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: g7-h8 (выигрыш за 9 полуход.), второй e3-d4 (+2)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO6.L1#5",
+      "lessonId": "russian.RO6.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W12:B5,8,17,25"
+      },
+      "title": "Весь путь сами",
+      "hash": "43ed0158e8a6b9548b7917644f0d62ade1ebcadde8321c86fefdcf76b8012a4f",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h6:f8:a3:c1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO7.L1#1",
+      "lessonId": "russian.RO7.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK2,27:B8,15,23,25"
+      },
+      "marks": {
+        "f2": "go",
+        "d4": "go",
+        "f6": "go",
+        "h8": "go",
+        "e3": "hit",
+        "e5": "hit",
+        "g7": "hit"
+      },
+      "title": "Побитые снимают потом",
+      "hash": "328061b92ca95b685f34cf25f4de768ccb522d90fea0d954d616d3f41948365b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия f2:d4:f6:h8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO7.L1#2",
+      "lessonId": "russian.RO7.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK4,31:B6,7,10,11,14"
+      },
+      "marks": {
+        "h8": "go",
+        "f6": "hit",
+        "c5": "hit",
+        "c7": "hit"
+      },
+      "title": "Стена из побитой",
+      "hash": "192c40704a2350c39a0d291ded422edd68a0a8b27bb7fec41023c0cc1796f638",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h8:d4:b6:d8 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO7.L1#3",
+      "lessonId": "russian.RO7.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK28:B4,7,8,16,19"
+      },
+      "marks": {
+        "h2": "go",
+        "f4": "hit",
+        "e7": "hit",
+        "g7": "hit"
+      },
+      "title": "Найдите остановку",
+      "hash": "4b8995a0f29c037e56d3c21cc526d336f40ad745f3d3b9bbb0d8d3d0cc8daa29",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия h2:d6:f8:h6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO7.L1#4",
+      "lessonId": "russian.RO7.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W5,14,15,21,26,32:BK8"
+      },
+      "title": "Турецкий удар",
+      "hash": "11dc78262111b15aead767c88e219717ac03774a87532daafeab3cd99ea4ab74",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия d2-e3 g7:d4:f2 g1:e3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: d2-e3 (выигрыш за 3 полуход.), второй e5-d6 (+6)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO7.L1#5",
+      "lessonId": "russian.RO7.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W9,13,14,16,27,29:BK12"
+      },
+      "title": "Ловушка в два приёма",
+      "hash": "3df03b85333db89610df218b74c82728f5fd6ac6e7a69b605f45c694ffc2c36b",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b6-a7 h6:e3:g1 a1-b2 g1:b6 a5:c7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: b6-a7 (выигрыш за 5 полуход.), второй g5-f6 (+4)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO8.L1#1",
+      "lessonId": "russian.RO8.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W25:B22,15"
+      },
+      "marks": {
+        "b2": "go",
+        "d4": "go",
+        "f6": "go",
+        "c3": "hit",
+        "e5": "hit"
+      },
+      "title": "У соперника нет шашек",
+      "hash": "2c708e02607e701f6a994b5523edcd5b43d78e6503cb2a2a738ffca3b0a07343",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b2:d4:f6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO8.L1#2",
+      "lessonId": "russian.RO8.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W16,24:B12"
+      },
+      "marks": {
+        "g5": "go",
+        "f4": "go"
+      },
+      "title": "Шашки заперты",
+      "hash": "f1d1a26fe9c519c6ea8715ed0372ad8d9096057f160dcef3c995e35b56f46a61",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g3-f4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO8.L1#3",
+      "lessonId": "russian.RO8.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W22,25,26:B13,17"
+      },
+      "marks": {
+        "b4": "go",
+        "a3": "go"
+      },
+      "title": "Заприте сразу две",
+      "hash": "bee8d3384bfad747bd50a6e33ba5c7bef21bc90f9c60408fa9e39a293c803939",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b2-a3 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: b2-a3 (выигрыш за 1 полуход.), второй c3-d4 (−2)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO8.L1#4",
+      "lessonId": "russian.RO8.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK32:BK5"
+      },
+      "title": "Ничья: дамка против дамки",
+      "hash": "0d4abe28533b3cb133c023d4b69a8463af822c257258469407d0d4cbea62f2d3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия g1-h2 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: g1-h2 (0), второй g1-c5 (проигрыш за 2 полуход.)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO8.L1#5",
+      "lessonId": "russian.RO8.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W5,23,31:B27,28"
+      },
+      "title": "Возьмите и заприте",
+      "hash": "dd5e48dd9c327f531dde6ef44fe84767c2d8aa260a88cfc4ae5152991887ca74",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e3:g1 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: e3:g1 (выигрыш за 1 полуход.), второй e1:g3 (0)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO9.L1#1",
+      "lessonId": "russian.RO9.L1",
+      "step": 1,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W22,23,32,29:B7"
+      },
+      "marks": {
+        "c3": "go",
+        "d4": "go"
+      },
+      "title": "Ход записывают двумя полями",
+      "hash": "48729cfc63856b72b97f2c259a97ac0497e8e38d0c996c1695e8bca6d01fbd34",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия c3-d4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO9.L1#2",
+      "lessonId": "russian.RO9.L1",
+      "step": 2,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W25,28:B22,15,12"
+      },
+      "marks": {
+        "b2": "go"
+      },
+      "title": "Взятие — через двоеточие",
+      "hash": "039a8e895ccac111c2ff3963d573b6fac7e8f148ccb3b4f650c2ca85743670cf",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b2:d4:f6 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO9.L1#3",
+      "lessonId": "russian.RO9.L1",
+      "step": 3,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:W22,23,32:B10"
+      },
+      "marks": {
+        "d4": "go"
+      },
+      "title": "Короткая запись",
+      "hash": "9cde4e48cb4cbaafac0ac5ef88b80a150c25fa49ff92602a341075f24ce4138c",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e3-d4 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "skip",
+          "note": "утверждений нет"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO9.L1#4",
+      "lessonId": "russian.RO9.L1",
+      "step": 4,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK23,30:B1,8,9,10,19"
+      },
+      "title": "Когда двух полей мало",
+      "hash": "3680e58e90d1b84e3a6d5f142a4ea70f14b9e81b4cb2d0f315963f3db3d52b50",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия e3:h6:f8:c5:a7 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: e3:h6:f8:c5:a7 (выигрыш за 5 полуход.), второй e3:a7 (0)"
+        }
+      ]
+    },
+    {
+      "ref": "russian.RO9.L1#5",
+      "lessonId": "russian.RO9.L1",
+      "step": 5,
+      "game": "russian",
+      "position": {
+        "format": "pdn-fen",
+        "value": "W:WK9,29:B6,7,17,19,24"
+      },
+      "title": "Прочитайте путь",
+      "hash": "c7a84a7f67acda260aca943bcc4d1cd37e66ea97c31072c9c184592b5212b8a3",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "V1-schema",
+          "result": "pass"
+        },
+        {
+          "id": "V2-legal",
+          "result": "pass",
+          "by": "ядро шашек src/draughts"
+        },
+        {
+          "id": "V3-solution",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов (контроль 6)",
+          "note": "линия b6:d8:h4:e1:a5 — лучшие ходы обеих сторон"
+        },
+        {
+          "id": "V4-claims",
+          "result": "pass",
+          "by": "draughts-search, 8 полуходов; material: draughts-search, 6 полуходов, до тихой позиции, не больше 18 полуходов",
+          "note": "единственный ход: b6:d8:h4:e1:a5 (выигрыш за 5 полуход.), второй b6:d8:g5:d2:a5 (+1)"
+        }
+      ]
     }
   ],
   "lessons": [
@@ -3573,13 +6450,94 @@
       "hash": "23099ee4f747a10ada35ad78e7f389064d4c938e619bd60ad255f0fa0bda4231"
     },
     {
+      "id": "international.MO1.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "9859f3b436010a50302c27b37394227f72ee16570d317fd62ac1bd6c1662af9f"
+    },
+    {
+      "id": "international.MO2.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "d1f427abb0db8706c921034d95c8a6b84a7d9bb9216510bbac71497ef68a8dc3"
+    },
+    {
       "id": "international.MO3.L1",
       "status": "passed",
       "v5": {
         "id": "V5-license",
         "result": "pass"
       },
-      "hash": "15dfbb5ae68328ec2ebdc22b46522c4d2f6942134c0907cbca6b55663be49d69"
+      "hash": "5f404d5d58c832b9f224d90198c315fee0255079eb4102eb85c41914773cc1c2"
+    },
+    {
+      "id": "international.MO4.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "a59ab185b729ff1ab718dcbaebc2d0eebf44ec66bdcd3f0a2be8ed36e5302eb6"
+    },
+    {
+      "id": "international.MO5.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "d122b4c1c1b676befe90c3d271428a1fa2f754670b12738c15c9ecd7ab5c7d89"
+    },
+    {
+      "id": "international.MO6.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "aaa7a2682f41305cb0061de41a760a02b76a21acfdbef7921f45ec1de6512f8b"
+    },
+    {
+      "id": "international.MO7.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "c589726d4569b8bfab41dc79fe32453a80fbccc26c9aa993f22aff340d4cc5ac"
+    },
+    {
+      "id": "international.MO8.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "f5c98173d1da2c9e7da8045748558936434c9515dcfc9e6fb4b50c011da36f69"
+    },
+    {
+      "id": "russian.RO1.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "eadbd3ee8ce8dbf2bd4d7e12a1a63b30e4bf84a2e29eb529101c0da8b2bc6b16"
+    },
+    {
+      "id": "russian.RO2.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "35e95866dfb9eab63b8309a7bac5a29ad6774636c3e512f1c72c48f4309517c5"
     },
     {
       "id": "russian.RO3.L1",
@@ -3588,7 +6546,61 @@
         "id": "V5-license",
         "result": "pass"
       },
-      "hash": "600edf3920560a7dc84e155c4a12270acd7ca39cde67a80989b90c3e408e6ddf"
+      "hash": "446be86d193ffd14902550f8f8810764ff007e466048479bd5a50279042b5181"
+    },
+    {
+      "id": "russian.RO4.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "b7226772d20a8d513c8645b26f45d16cb5e5251373dc88f8ce65a89e4df4c54c"
+    },
+    {
+      "id": "russian.RO5.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "f5c4fefdf5e0067d9714b5f1b9e0ba0d6205698c08d2eff1eb6295e3efe87f75"
+    },
+    {
+      "id": "russian.RO6.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "1b7eed206cedb9d7ad692ab3d76f39da6127d55ab34f353f5c22eacef80aa9b1"
+    },
+    {
+      "id": "russian.RO7.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "8639860159fcf3692f233d910cd5ff1e43bec5f19e13f538df4bf58626056766"
+    },
+    {
+      "id": "russian.RO8.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "799a74f92d0af51bc7a0214c2eb993eba5dda14c08a3ed0e188cbb5b7649a9df"
+    },
+    {
+      "id": "russian.RO9.L1",
+      "status": "passed",
+      "v5": {
+        "id": "V5-license",
+        "result": "pass"
+      },
+      "hash": "9c26a26b6e1e02c7839b0ada5f3100ee74a8b2a9088877c91f29295529d141dc"
     }
   ]
 }

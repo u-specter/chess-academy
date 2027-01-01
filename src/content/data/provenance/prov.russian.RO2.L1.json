@@ -1,0 +1,35 @@
+{
+  "id": "prov.russian.RO2.L1",
+  "lessonId": "russian.RO2.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.minsport-2022"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, большая дорога a1–h8 по 6.1.2; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, двойник g1–a7 и h2–b8 по 6.1.2 (7 полей); проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, тройник c1–h6 и a3–f8 по 6.1.2 (6 полей); проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, косяк e1–a5 и h4–d8 по 6.1.2 (5 полей); проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, большая дорога a1–h8 по 6.1.2; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

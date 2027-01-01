@@ -1,0 +1,35 @@
+{
+  "id": "prov.international.MO5.L1",
+  "lessonId": "international.MO5.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.fmjd-rules"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, превращение по статье 3.5, новая дамка ждёт по статье 3.8; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, проход через последний ряд по статье 4.15; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, превращение тихим ходом по статье 3.5; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, проход через последний ряд по статье 4.15: шашка остаётся простой; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, превращение по статье 3.5, взятие дамкой следующим ходом по статье 3.8; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}

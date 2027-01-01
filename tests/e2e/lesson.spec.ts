@@ -39,7 +39,7 @@ async function playLesson(page: Page, id: string, count = Infinity): Promise<voi
       await play(page, chess, line[k]!);
     }
     await expect(page.getByTestId('solved')).toBeVisible();
-    if (i < steps.length - 1) await page.getByRole('button', { name: 'Дальше' }).click();
+    if (i < steps.length - 1) await page.getByRole('button', { name: 'Дальше', exact: true }).click();
   }
 }
 
@@ -56,7 +56,7 @@ test('шахматный урок: ошибка опровергается, ур
   await expect(page.getByRole('navigation', { name: 'Разделы' })).toHaveCount(0);
 
   // «Дальше» закрыт, пока шаг не пройден; шаги впереди закрыты.
-  await expect(page.getByRole('button', { name: 'Дальше' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Дальше', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: /^Шаг 2:/ })).toBeDisabled();
 
   // Типичная ошибка: Лd7 — ответ Фa1+ и объяснение.
@@ -132,7 +132,7 @@ test('липкий ряд кнопок виден без прокрутки, д�
 test('ошибка на телефоне: объяснение видно над липким рядом, фокус на «Ещё раз», потом на шаге', async ({ page }) => {
   await page.goto('./#/lesson/chess.T02.L1');
   await playLesson(page, 'chess.T02.L1', 1);
-  await page.getByRole('button', { name: 'Дальше' }).click();
+  await page.getByRole('button', { name: 'Дальше', exact: true }).click();
   await play(page, true, 'd6b5');
   const mistake = page.getByTestId('mistake');
   await expect(mistake).toBeInViewport({ ratio: 1 });
@@ -148,9 +148,9 @@ test('ошибка на телефоне: объяснение видно над
 test('последний шаг: «Дальше» виден, но закрыт, пока шаг не пройден', async ({ page }) => {
   await page.goto('./#/lesson/chess.R05.L1');
   await playLesson(page, 'chess.R05.L1', 4);
-  await page.getByRole('button', { name: 'Дальше' }).click();
+  await page.getByRole('button', { name: 'Дальше', exact: true }).click();
   await expect(stepCard(page)).toHaveAttribute('data-step', '5');
-  await expect(page.getByRole('button', { name: 'Дальше' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Дальше', exact: true })).toBeDisabled();
 });
 
 test('подборка по теме сбрасывается вкладкой «Задачи» и вкладкой игры', async ({ page }) => {
@@ -188,8 +188,9 @@ test('карта курса: «сейчас» сдвигается после у
   // Вкладка игры живёт в адресе: из урока русских шашек «‹ Курс» ведёт на русские шашки.
   await page.getByRole('button', { name: 'Русские шашки' }).click();
   await expect(page).toHaveURL(/game=russian/);
-  // Тема без урока — не ссылка, подписана «готовится».
-  await expect(page.locator('div[data-topic="russian.RO1"]')).toContainText('готовится');
+  // У всех тем русских шашек тоже есть урок: тема без урока была бы div, а не ссылкой.
+  await expect(page.locator('[data-topic="russian.RO1"]')).toBeVisible();
+  await expect(page.locator('div[data-topic^="russian."]')).toHaveCount(0);
   await page.locator('[data-topic="russian.RO3"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ход простой');
   await page.getByRole('link', { name: 'Курс' }).click();
@@ -197,11 +198,24 @@ test('карта курса: «сейчас» сдвигается после у
   await expect(page.getByText('Круг 1 · уровни L0–L1')).toBeVisible();
 });
 
-// Все уроки этапа «Правила» и «Незащищённая фигура» проходятся с доски: рокировка, превращение, взятие на проходе.
-for (const id of ['R01.L1', 'R02.L1', 'R02.L2', 'R03.L1', 'R04.L1', 'R06.L1', 'R07.L1', 'R08.L1', 'R09.L1', 'R10.L1', 'R11.L1', 'T01.L1']) {
-  test(`урок chess.${id} проходится до конца`, async ({ page }) => {
-    await page.goto(`./#/lesson/chess.${id}`);
-    await playLesson(page, `chess.${id}`);
+test('международные шашки: все темы с уроками, поля подписаны номерами', async ({ page }) => {
+  await page.goto('./#/course?game=international');
+  await expect(page.locator('[data-topic="international.MO1"]')).toBeVisible();
+  await expect(page.locator('div[data-topic^="international."]')).toHaveCount(0);
+  await page.locator('[data-topic="international.MO1"]').click();
+  await expect(page.locator('[data-square="e5"]')).toContainText('28');
+});
+
+// Уроки проходятся с доски: рокировка, превращение, взятие на проходе; серии, дамки и турецкий удар в шашках.
+const PLAYED = [
+  ...['R01.L1', 'R02.L1', 'R02.L2', 'R03.L1', 'R04.L1', 'R06.L1', 'R07.L1', 'R08.L1', 'R09.L1', 'R10.L1', 'R11.L1', 'T01.L1'].map((id) => `chess.${id}`),
+  ...[1, 2, 4, 5, 6, 7, 8, 9].map((n) => `russian.RO${n}.L1`),
+  ...[1, 2, 4, 5, 6, 7, 8].map((n) => `international.MO${n}.L1`),
+];
+for (const id of PLAYED) {
+  test(`урок ${id} проходится до конца`, async ({ page }) => {
+    await page.goto(`./#/lesson/${id}`);
+    await playLesson(page, id);
     await expect(page.getByTestId('lesson-done')).toBeVisible();
   });
 }

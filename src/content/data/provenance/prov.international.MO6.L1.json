@@ -1,0 +1,35 @@
+{
+  "id": "prov.international.MO6.L1",
+  "lessonId": "international.MO6.L1",
+  "createdBy": "claude",
+  "sources": [
+    "src.draughts-core",
+    "src.fmjd-rules"
+  ],
+  "positions": [
+    {
+      "step": 1,
+      "from": "gen:draughts-core, ещё не снятые шашки закрывают путь, статьи 4.8 и 4.11; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 2,
+      "from": "gen:draughts-core, ещё не снятая шашка занимает поле, статья 4.11; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 3,
+      "from": "gen:draughts-core, ещё не снятые шашки закрывают путь, статьи 4.8 и 4.11; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 4,
+      "from": "gen:draughts-core, ещё не снятая шашка занимает поле, статья 4.11; проверена ядром и перебором draughts-search на глубине 8"
+    },
+    {
+      "step": 5,
+      "from": "gen:draughts-core, турецкий удар: ещё не снятая g5 (29) не даёт дамке бить дальше, статьи 4.8 и 4.11; проверена ядром и перебором draughts-search на глубине 8"
+    }
+  ],
+  "quotes": [],
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "edits": []
+}
